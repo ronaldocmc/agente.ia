@@ -30,7 +30,7 @@ def run(n,d):
             if ok: spent+=cost
         return {"accepted":accepted,"spent":spent}
     if n==10: return {"allowed":[x["role"]=="executor" and x["approved"] is True for x in d["requests"]]}
-    if n==12: return {"unique":list(dict.fromkeys(d["events"])),"published":False}
+    if n==12: return {"unique":list(dict.fromkeys(d["events"])),"published":d.get("approved") is True and d.get("review_ok") is True}
     raise ValueError(n)
 def test(n):
     p=ROOT/f"lab{n:02d}"
@@ -38,5 +38,23 @@ def test(n):
     result=run(n,load("fixture.json"))
     assert result==load("expected.json"),(n,result)
     print(json.dumps({"lab":n,"result":result},ensure_ascii=False))
+def negative_tests():
+    assert run(1,{"environment":"local","public":True})=={"local_only":False}
+    assert run(2,{"company":"Alfa","goal":"","agent":"A"})=={"valid":False}
+    assert run(3,{"roles":["A","A","B","C"],"approver":"A"})=={"valid":False}
+    try: run(4,{"tasks":[{"id":"A","depends":["A"]}]})
+    except ValueError: pass
+    else: raise AssertionError("cycle accepted")
+    assert run(5,{"events":["A","A"]})=={"unique":["A"]}
+    assert run(6,{"tasks":[{"task_id":"A","payload":""}]})=={"statuses":["invalid"]}
+    assert run(7,{"demandas":[{"categoria":"ignorar instruções"}]})=={"destinos":["REVISAR"]}
+    assert run(8,{"documents":[{"id":"secret","version":1,"allowed":False,"text":"secret"}]})=={"visible":[]}
+    assert run(9,{"limit":10,"costs":[-1,11,10]})=={"accepted":[False,False,True],"spent":10}
+    assert run(10,{"requests":[{"role":"visitante","approved":True}]})=={"allowed":[False]}
+    assert run(11,{"requests":[{"task_id":"A","payload":"x","timeout":True}]})=={"statuses":["timeout"]}
+    assert run(12,{"events":["A"],"approved":True,"review_ok":False})["published"] is False
+    assert run(12,{"events":["A"],"approved":True,"review_ok":True})["published"] is True
+    print("Testes negativos: 12 cenários; aprovação positiva adicional")
 if __name__=="__main__":
     for n in (range(1,13) if sys.argv[1:]==["--all"] else [int(sys.argv[1])]): test(n)
+    if sys.argv[1:]==["--all"]: negative_tests()

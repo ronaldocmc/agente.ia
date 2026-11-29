@@ -11366,6 +11366,650 @@
       "type": "laboratorio",
       "label": "Laboratório — Stripe Link CLI",
       "href": "lab-expansao-stripe-link-cli.html"
+    },
+    {
+      "id": "cat:automacao-visual",
+      "type": "categoria",
+      "label": "Automação visual",
+      "href": "tecnologias/automacao-visual.html",
+      "area": "Automação visual"
+    },
+    {
+      "id": "cat:governanca-e-proveniencia",
+      "type": "categoria",
+      "label": "Governança e proveniência",
+      "href": "tecnologias/governanca-e-proveniencia.html",
+      "area": "Governança e proveniência"
+    },
+    {
+      "id": "cat:infraestrutura-e-serving",
+      "type": "categoria",
+      "label": "Infraestrutura e serving",
+      "href": "tecnologias/infraestrutura-e-serving.html",
+      "area": "Infraestrutura e serving"
+    },
+    {
+      "id": "cat:interfaces-e-metricas",
+      "type": "categoria",
+      "label": "Interfaces e métricas",
+      "href": "tecnologias/interfaces-e-metricas.html",
+      "area": "Interfaces e métricas"
+    },
+    {
+      "id": "cat:llms-por-api",
+      "type": "categoria",
+      "label": "LLMs por API",
+      "href": "tecnologias/llms-por-api.html",
+      "area": "LLMs por API"
+    },
+    {
+      "id": "cat:memoria-dados-e-rag",
+      "type": "categoria",
+      "label": "Memória dados e RAG",
+      "href": "tecnologias/memoria-dados-e-rag.html",
+      "area": "Memória dados e RAG"
+    },
+    {
+      "id": "cat:modelos-com-pesos-disponiveis",
+      "type": "categoria",
+      "label": "Modelos com pesos disponíveis",
+      "href": "tecnologias/modelos-com-pesos-disponiveis.html",
+      "area": "Modelos com pesos disponíveis"
+    },
+    {
+      "id": "cat:modelos-de-decisao",
+      "type": "categoria",
+      "label": "Modelos de decisão",
+      "href": "tecnologias/modelos-de-decisao.html",
+      "area": "Modelos de decisão"
+    },
+    {
+      "id": "cat:multimodalidade-e-canais",
+      "type": "categoria",
+      "label": "Multimodalidade e canais",
+      "href": "tecnologias/multimodalidade-e-canais.html",
+      "area": "Multimodalidade e canais"
+    },
+    {
+      "id": "cat:observabilidade-e-avaliacao",
+      "type": "categoria",
+      "label": "Observabilidade e avaliação",
+      "href": "tecnologias/observabilidade-e-avaliacao.html",
+      "area": "Observabilidade e avaliação"
+    },
+    {
+      "id": "cat:orquestracao-multiagente",
+      "type": "categoria",
+      "label": "Orquestração multiagente",
+      "href": "tecnologias/orquestracao-multiagente.html",
+      "area": "Orquestração multiagente"
+    },
+    {
+      "id": "cat:protocolos-e-interoperabilidade",
+      "type": "categoria",
+      "label": "Protocolos e interoperabilidade",
+      "href": "tecnologias/protocolos-e-interoperabilidade.html",
+      "area": "Protocolos e interoperabilidade"
+    },
+    {
+      "id": "cat:roteamento-de-modelos",
+      "type": "categoria",
+      "label": "Roteamento de modelos",
+      "href": "tecnologias/roteamento-de-modelos.html",
+      "area": "Roteamento de modelos"
+    },
+    {
+      "id": "cat:runtimes-e-assistentes",
+      "type": "categoria",
+      "label": "Runtimes e assistentes",
+      "href": "tecnologias/runtimes-e-assistentes.html",
+      "area": "Runtimes e assistentes"
+    },
+    {
+      "id": "cat:sdks-de-agentes",
+      "type": "categoria",
+      "label": "SDKs de agentes",
+      "href": "tecnologias/sdks-de-agentes.html",
+      "area": "SDKs de agentes"
+    },
+    {
+      "id": "cat:seguranca-e-governanca-de-agentes",
+      "type": "categoria",
+      "label": "Segurança e governança de agentes",
+      "href": "tecnologias/seguranca-e-governanca-de-agentes.html",
+      "area": "Segurança e governança de agentes"
+    },
+    {
+      "id": "s:observar",
+      "type": "estudo",
+      "label": "Observar.IA",
+      "href": "estudos/observar.html",
+      "area": "Casos de estudo"
+    },
+    {
+      "id": "s:assistente-pessoal",
+      "type": "estudo",
+      "label": "Assistente pessoal",
+      "href": "estudos/assistente-pessoal.html",
+      "area": "Casos de estudo"
+    },
+    {
+      "id": "s:escritorio",
+      "type": "estudo",
+      "label": "Escritório virtual",
+      "href": "estudos/escritorio.html",
+      "area": "Casos de estudo"
+    },
+    {
+      "id": "s:varejo",
+      "type": "estudo",
+      "label": "Varejo/CRM",
+      "href": "estudos/varejo.html",
+      "area": "Casos de estudo"
+    },
+    {
+      "id": "l:0",
+      "type": "laboratorio",
+      "label": "Direto × Skill",
+      "href": "laboratorio-comparativo.html",
+      "area": "Laboratórios"
+    },
+    {
+      "id": "l:1",
+      "type": "laboratorio",
+      "label": "Multiplataforma",
+      "href": "laboratorio-v18.html",
+      "area": "Laboratórios"
+    },
+    {
+      "id": "l:2",
+      "type": "laboratorio",
+      "label": "Ollama e plataformas",
+      "href": "laboratorios-plataformas.html",
+      "area": "Laboratórios"
+    },
+    {
+      "id": "l:3",
+      "type": "laboratorio",
+      "label": "Automação × Agente",
+      "href": "aplicacoes-automacao.html",
+      "area": "Laboratórios"
+    },
+    {
+      "id": "r:1",
+      "type": "roadmap",
+      "label": "Etapa 1",
+      "href": "roadmap.html",
+      "area": "Roadmap"
+    },
+    {
+      "id": "r:2",
+      "type": "roadmap",
+      "label": "Etapa 2",
+      "href": "roadmap.html",
+      "area": "Roadmap"
+    },
+    {
+      "id": "r:3",
+      "type": "roadmap",
+      "label": "Etapa 3",
+      "href": "roadmap.html",
+      "area": "Roadmap"
+    },
+    {
+      "id": "r:4",
+      "type": "roadmap",
+      "label": "Etapa 4",
+      "href": "roadmap.html",
+      "area": "Roadmap"
+    },
+    {
+      "id": "r:5",
+      "type": "roadmap",
+      "label": "Etapa 5",
+      "href": "roadmap.html",
+      "area": "Roadmap"
+    },
+    {
+      "id": "r:6",
+      "type": "roadmap",
+      "label": "Etapa 6",
+      "href": "roadmap.html",
+      "area": "Roadmap"
+    },
+    {
+      "id": "r:7",
+      "type": "roadmap",
+      "label": "Etapa 7",
+      "href": "roadmap.html",
+      "area": "Roadmap"
+    },
+    {
+      "id": "r:8",
+      "type": "roadmap",
+      "label": "Etapa 8",
+      "href": "roadmap.html",
+      "area": "Roadmap"
+    },
+    {
+      "id": "c:agentes-construtores",
+      "type": "conceito",
+      "label": "Agentes construtores",
+      "href": "agentes-construtores.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "lab:equipes-cerebro",
+      "type": "laboratorio",
+      "label": "Laboratório: equipes e cérebro",
+      "href": "laboratorio-grok.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "l:n8n-guiado",
+      "type": "laboratorio",
+      "label": "Laboratório n8n guiado",
+      "href": "laboratorio-n8n-passo-a-passo.html",
+      "area": "Laboratórios"
+    },
+    {
+      "id": "c:automacao-ou-agente",
+      "type": "conceito",
+      "label": "Automação ou agente?",
+      "href": "automacao-agentes.html",
+      "area": "Conceitos"
+    },
+    {
+      "id": "l:primeiro-agente",
+      "type": "laboratorio",
+      "label": "Meu primeiro agente",
+      "href": "primeiro-agente.html",
+      "area": "Laboratórios"
+    },
+    {
+      "id": "l:guiados",
+      "type": "laboratorio",
+      "label": "Laboratórios guiados",
+      "href": "laboratorios-guiados.html",
+      "area": "Laboratórios"
+    },
+    {
+      "id": "l:avancados",
+      "type": "laboratorio",
+      "label": "Laboratórios avançados",
+      "href": "laboratorios-avancados.html",
+      "area": "Laboratórios"
+    },
+    {
+      "id": "l:crewai-guiado",
+      "type": "laboratorio",
+      "label": "Lab CrewAI",
+      "href": "laboratorio-crewai-passo-a-passo.html",
+      "area": "Laboratórios"
+    },
+    {
+      "id": "l:langgraph-guiado",
+      "type": "laboratorio",
+      "label": "Lab LangGraph",
+      "href": "laboratorio-langgraph-passo-a-passo.html",
+      "area": "Laboratórios"
+    },
+    {
+      "id": "l:hermes-guiado",
+      "type": "laboratorio",
+      "label": "Lab Hermes",
+      "href": "laboratorio-hermes-passo-a-passo.html",
+      "area": "Laboratórios"
+    },
+    {
+      "id": "l:openclaw-guiado",
+      "type": "laboratorio",
+      "label": "Lab OpenClaw",
+      "href": "laboratorio-openclaw-passo-a-passo.html",
+      "area": "Laboratórios"
+    },
+    {
+      "id": "l:grok-guiado",
+      "type": "laboratorio",
+      "label": "Lab Grok Bot",
+      "href": "laboratorio-grok-passo-a-passo.html",
+      "area": "Laboratórios"
+    },
+    {
+      "id": "s:crm-guia",
+      "type": "estudo",
+      "label": "CRM completo",
+      "href": "caso-crm-completo.html",
+      "area": "Estudos de caso"
+    },
+    {
+      "id": "s:plataforma-guia",
+      "type": "estudo",
+      "label": "Plataforma Base",
+      "href": "caso-plataforma-base.html",
+      "area": "Estudos de caso"
+    },
+    {
+      "id": "s:videos-guia",
+      "type": "estudo",
+      "label": "Fábrica de Vídeos",
+      "href": "caso-fabrica-videos.html",
+      "area": "Estudos de caso"
+    },
+    {
+      "id": "s:financeiro-guia",
+      "type": "estudo",
+      "label": "Dashboard Financeiro",
+      "href": "caso-dashboard-financeiro.html",
+      "area": "Estudos de caso"
+    },
+    {
+      "id": "s:automacao-guia",
+      "type": "estudo",
+      "label": "12 casos de automação",
+      "href": "aplicacoes-automacao.html",
+      "area": "Estudos de caso"
+    },
+    {
+      "id": "s:automacao-1",
+      "type": "estudo",
+      "label": "Critérios gerais para classificação",
+      "href": "aplicacoes-automacao.html#fechamento",
+      "area": "Estudos de caso"
+    },
+    {
+      "id": "lab:n8n-ollama",
+      "type": "laboratorio",
+      "label": "Agente n8n + Ollama",
+      "href": "laboratorio-n8n-ollama-agente.html",
+      "area": "Aplicações e laboratórios"
+    },
+    {
+      "id": "caso:escritorio-arquitetura",
+      "type": "caso",
+      "label": "Escritório Virtual: arquitetura",
+      "href": "escritorio-virtual-arquitetura.html",
+      "area": "Aplicações e laboratórios"
+    },
+    {
+      "id": "didatico:grupo-1",
+      "type": "categoria",
+      "label": "Plataformas prontas",
+      "href": "ecossistema-tecnologias.html#categorias",
+      "area": "Grupo didático"
+    },
+    {
+      "id": "didatico:grupo-2",
+      "type": "categoria",
+      "label": "Modelos e inferência",
+      "href": "ecossistema-tecnologias.html#categorias",
+      "area": "Grupo didático"
+    },
+    {
+      "id": "didatico:grupo-3",
+      "type": "categoria",
+      "label": "SDKs programáveis",
+      "href": "ecossistema-tecnologias.html#categorias",
+      "area": "Grupo didático"
+    },
+    {
+      "id": "didatico:grupo-4",
+      "type": "categoria",
+      "label": "Frameworks e coordenação",
+      "href": "ecossistema-tecnologias.html#categorias",
+      "area": "Grupo didático"
+    },
+    {
+      "id": "didatico:grupo-5",
+      "type": "categoria",
+      "label": "Automação e workflows",
+      "href": "ecossistema-tecnologias.html#categorias",
+      "area": "Grupo didático"
+    },
+    {
+      "id": "didatico:grupo-6",
+      "type": "categoria",
+      "label": "Construção visual de IA",
+      "href": "ecossistema-tecnologias.html#categorias",
+      "area": "Grupo didático"
+    },
+    {
+      "id": "didatico:grupo-7",
+      "type": "categoria",
+      "label": "Runtimes agênticos",
+      "href": "ecossistema-tecnologias.html#categorias",
+      "area": "Grupo didático"
+    },
+    {
+      "id": "didatico:grupo-8",
+      "type": "categoria",
+      "label": "Protocolos e interoperabilidade",
+      "href": "ecossistema-tecnologias.html#categorias",
+      "area": "Grupo didático"
+    },
+    {
+      "id": "didatico:grupo-9",
+      "type": "categoria",
+      "label": "Dados, RAG e memória",
+      "href": "ecossistema-tecnologias.html#categorias",
+      "area": "Grupo didático"
+    },
+    {
+      "id": "didatico:grupo-10",
+      "type": "categoria",
+      "label": "Infraestrutura e governança",
+      "href": "ecossistema-tecnologias.html#categorias",
+      "area": "Grupo didático"
+    },
+    {
+      "id": "laboratorio:guia-n8n",
+      "type": "laboratorio",
+      "label": "Laboratório n8n",
+      "href": "lab-n8n-detalhado.html",
+      "area": "Implementação guiada"
+    },
+    {
+      "id": "laboratorio:guia-langgraph",
+      "type": "laboratorio",
+      "label": "Laboratório LangGraph",
+      "href": "lab-langgraph-detalhado.html",
+      "area": "Implementação guiada"
+    },
+    {
+      "id": "laboratorio:guia-hermes-agent",
+      "type": "laboratorio",
+      "label": "Laboratório Hermes Agent",
+      "href": "lab-hermes-detalhado.html",
+      "area": "Implementação guiada"
+    },
+    {
+      "id": "laboratorio:guia-openclaw",
+      "type": "laboratorio",
+      "label": "Laboratório OpenClaw",
+      "href": "lab-openclaw-detalhado.html",
+      "area": "Implementação guiada"
+    },
+    {
+      "id": "laboratorio:guia-grok-bot",
+      "type": "laboratorio",
+      "label": "Laboratório Grok Bot",
+      "href": "lab-grok-detalhado.html",
+      "area": "Implementação guiada"
+    },
+    {
+      "id": "cat:gestao-organizacional",
+      "type": "categoria",
+      "label": "Gestão e governança organizacional de agentes",
+      "href": "ecossistema-tecnologias.html#gestao-organizacional",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "t:openbot",
+      "type": "tecnologia",
+      "label": "OpenBot",
+      "href": "fichas/openbot.html",
+      "area": "Tecnologias"
+    },
+    {
+      "id": "l:openbot-12",
+      "type": "laboratorio",
+      "label": "OpenBot — tutorial guiado",
+      "href": "formacao-individual-12.html#tutorial-guiado",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "l:paperclip-13",
+      "type": "laboratorio",
+      "label": "Paperclip — tutorial guiado",
+      "href": "formacao-individual-13.html#tutorial-guiado",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "c:arquiteturas-capacidades",
+      "type": "conceito",
+      "label": "Arquiteturas e capacidades",
+      "href": "arquiteturas-capacidades.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "c:harness-de-agentes",
+      "type": "conceito",
+      "label": "Harness de agentes",
+      "href": "conceito-harness-de-agentes.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "c:adaptador-de-agentes",
+      "type": "conceito",
+      "label": "Adaptador de agentes",
+      "href": "conceito-adaptador-de-agentes.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "c:plano-de-controle",
+      "type": "conceito",
+      "label": "Plano de controle de agentes",
+      "href": "conceito-plano-de-controle.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "c:plano-de-execucao",
+      "type": "conceito",
+      "label": "Plano de execução de agentes",
+      "href": "conceito-plano-de-execucao.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "c:heartbeat",
+      "type": "conceito",
+      "label": "Heartbeat",
+      "href": "conceito-heartbeat.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "c:delegacao",
+      "type": "conceito",
+      "label": "Delegação de tarefas",
+      "href": "conceito-delegacao.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "c:organizacao-multiagente",
+      "type": "conceito",
+      "label": "Organização multiagente",
+      "href": "conceito-organizacao-multiagente.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "c:orcamento-de-agentes",
+      "type": "conceito",
+      "label": "Orçamento de agentes",
+      "href": "conceito-orcamento-de-agentes.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "l:paperclip-01",
+      "type": "laboratorio",
+      "label": "Paperclip · Lab 01 — Instalação e configuração",
+      "href": "laboratorios/paperclip-13/lab01/index.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "l:paperclip-02",
+      "type": "laboratorio",
+      "label": "Paperclip · Lab 02 — Organização e primeiro agente",
+      "href": "laboratorios/paperclip-13/lab02/index.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "l:paperclip-03",
+      "type": "laboratorio",
+      "label": "Paperclip · Lab 03 — Organograma e responsabilidades",
+      "href": "laboratorios/paperclip-13/lab03/index.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "l:paperclip-04",
+      "type": "laboratorio",
+      "label": "Paperclip · Lab 04 — Objetivos, projetos e delegação",
+      "href": "laboratorios/paperclip-13/lab04/index.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "l:paperclip-05",
+      "type": "laboratorio",
+      "label": "Paperclip · Lab 05 — Heartbeat e monitoramento",
+      "href": "laboratorios/paperclip-13/lab05/index.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "l:paperclip-06",
+      "type": "laboratorio",
+      "label": "Paperclip · Lab 06 — Adaptadores e executores",
+      "href": "laboratorios/paperclip-13/lab06/index.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "l:paperclip-07",
+      "type": "laboratorio",
+      "label": "Paperclip · Lab 07 — Skills e capacidades",
+      "href": "laboratorios/paperclip-13/lab07/index.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "l:paperclip-08",
+      "type": "laboratorio",
+      "label": "Paperclip · Lab 08 — Memória organizacional e Segundo Cérebro",
+      "href": "laboratorios/paperclip-13/lab08/index.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "l:paperclip-09",
+      "type": "laboratorio",
+      "label": "Paperclip · Lab 09 — Orçamento e recursos",
+      "href": "laboratorios/paperclip-13/lab09/index.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "l:paperclip-10",
+      "type": "laboratorio",
+      "label": "Paperclip · Lab 10 — Governança, aprovações e guardrails",
+      "href": "laboratorios/paperclip-13/lab10/index.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "l:paperclip-11",
+      "type": "laboratorio",
+      "label": "Paperclip · Lab 11 — APIs, Python e automações",
+      "href": "laboratorios/paperclip-13/lab11/index.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "l:paperclip-12",
+      "type": "laboratorio",
+      "label": "Paperclip · Lab 12 — Projeto integrador — Escritório Virtual",
+      "href": "laboratorios/paperclip-13/lab12/index.html",
+      "area": "Integração do grafo"
     }
   ],
   "relations": [
@@ -23359,6 +24003,2876 @@
       "type": "relacionado_a",
       "provenance": "lab-expansao-stripe-link-cli.html",
       "status": "protocolo_nao_executado"
+    },
+    {
+      "source": "t:a2a",
+      "target": "cat:protocolos-e-interoperabilidade",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:a2ui",
+      "target": "cat:protocolos-e-interoperabilidade",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:activepieces",
+      "target": "cat:automacao-visual",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:ag-ui",
+      "target": "cat:protocolos-e-interoperabilidade",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:agno",
+      "target": "cat:orquestracao-multiagente",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:ai21-labs",
+      "target": "cat:llms-por-api",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:amazon-bedrock",
+      "target": "cat:llms-por-api",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:apache-airflow",
+      "target": "cat:automacao-visual",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:apache-kafka",
+      "target": "cat:memoria-dados-e-rag",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:apache-nifi",
+      "target": "cat:automacao-visual",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:arize-phoenix",
+      "target": "cat:observabilidade-e-avaliacao",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:asyncapi",
+      "target": "cat:protocolos-e-interoperabilidade",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:autogen",
+      "target": "cat:orquestracao-multiagente",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:azure-ai-foundry",
+      "target": "cat:llms-por-api",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:beautiful-soup",
+      "target": "cat:multimodalidade-e-canais",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:bertimbau",
+      "target": "cat:modelos-com-pesos-disponiveis",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:bge-embeddings",
+      "target": "cat:modelos-com-pesos-disponiveis",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:ceia-lumi-4b",
+      "target": "cat:modelos-com-pesos-disponiveis",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:celery",
+      "target": "cat:infraestrutura-e-serving",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:chroma",
+      "target": "cat:memoria-dados-e-rag",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:claude-agent-sdk",
+      "target": "cat:sdks-de-agentes",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:claude-anthropic",
+      "target": "cat:llms-por-api",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:claude-code",
+      "target": "cat:runtimes-e-assistentes",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:codex",
+      "target": "cat:runtimes-e-assistentes",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:cohere",
+      "target": "cat:llms-por-api",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:copilotkit",
+      "target": "cat:interfaces-e-metricas",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:crewai",
+      "target": "cat:orquestracao-multiagente",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:dagster",
+      "target": "cat:automacao-visual",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:datahub",
+      "target": "cat:governanca-e-proveniencia",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:deepeval",
+      "target": "cat:observabilidade-e-avaliacao",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:deepseek-api",
+      "target": "cat:llms-por-api",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:deepseek-pesos",
+      "target": "cat:modelos-com-pesos-disponiveis",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:dify",
+      "target": "cat:automacao-visual",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:docker",
+      "target": "cat:infraestrutura-e-serving",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:dots-openai",
+      "target": "cat:runtimes-e-assistentes",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:dspy",
+      "target": "cat:orquestracao-multiagente",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:dvc",
+      "target": "cat:governanca-e-proveniencia",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:elasticsearch",
+      "target": "cat:memoria-dados-e-rag",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:elevenlabs",
+      "target": "cat:multimodalidade-e-canais",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:evidently-ai",
+      "target": "cat:governanca-e-proveniencia",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:faiss",
+      "target": "cat:memoria-dados-e-rag",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:fastapi",
+      "target": "cat:infraestrutura-e-serving",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:flowise",
+      "target": "cat:automacao-visual",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:garak",
+      "target": "cat:seguranca-e-governanca-de-agentes",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:gemini-cli",
+      "target": "cat:runtimes-e-assistentes",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:gemini-google",
+      "target": "cat:llms-por-api",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:gemma-google",
+      "target": "cat:modelos-com-pesos-disponiveis",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:github-copilot",
+      "target": "cat:runtimes-e-assistentes",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:google-adk",
+      "target": "cat:sdks-de-agentes",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:google-news-rss",
+      "target": "cat:multimodalidade-e-canais",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:gpt-6-openai",
+      "target": "cat:llms-por-api",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:gradio",
+      "target": "cat:interfaces-e-metricas",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:grafana",
+      "target": "cat:observabilidade-e-avaliacao",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:great-expectations",
+      "target": "cat:governanca-e-proveniencia",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:grok-xai",
+      "target": "cat:llms-por-api",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:guardrails-ai",
+      "target": "cat:seguranca-e-governanca-de-agentes",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:haystack-agents",
+      "target": "cat:orquestracao-multiagente",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:helicone",
+      "target": "cat:roteamento-de-modelos",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:hermes-agent",
+      "target": "cat:runtimes-e-assistentes",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:hugging-face-tgi",
+      "target": "cat:infraestrutura-e-serving",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:hugging-face-transformers",
+      "target": "cat:infraestrutura-e-serving",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:jev-typesafe-ai",
+      "target": "cat:modelos-de-decisao",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:jina-embeddings",
+      "target": "cat:modelos-com-pesos-disponiveis",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:json-schema",
+      "target": "cat:protocolos-e-interoperabilidade",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:kestra",
+      "target": "cat:automacao-visual",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:kev-system-one",
+      "target": "cat:modelos-de-decisao",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:keycloak",
+      "target": "cat:seguranca-e-governanca-de-agentes",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:kubernetes",
+      "target": "cat:infraestrutura-e-serving",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:lakefs",
+      "target": "cat:governanca-e-proveniencia",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:lakera-guard",
+      "target": "cat:seguranca-e-governanca-de-agentes",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:langchain",
+      "target": "cat:sdks-de-agentes",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:langflow",
+      "target": "cat:automacao-visual",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:langfuse",
+      "target": "cat:observabilidade-e-avaliacao",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:langgraph",
+      "target": "cat:sdks-de-agentes",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:litellm",
+      "target": "cat:roteamento-de-modelos",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:llama-cpp",
+      "target": "cat:infraestrutura-e-serving",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:llama-meta",
+      "target": "cat:modelos-com-pesos-disponiveis",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:llamaindex-workflows",
+      "target": "cat:orquestracao-multiagente",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:mastra",
+      "target": "cat:orquestracao-multiagente",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:matomo",
+      "target": "cat:interfaces-e-metricas",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:mcp",
+      "target": "cat:protocolos-e-interoperabilidade",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:meta-graph-api",
+      "target": "cat:multimodalidade-e-canais",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:microsoft-agent-framework",
+      "target": "cat:orquestracao-multiagente",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:microsoft-presidio",
+      "target": "cat:seguranca-e-governanca-de-agentes",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:milvus",
+      "target": "cat:memoria-dados-e-rag",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:minio",
+      "target": "cat:memoria-dados-e-rag",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:mistral-ai",
+      "target": "cat:llms-por-api",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:mistral-small-pesos",
+      "target": "cat:modelos-com-pesos-disponiveis",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:mitre-atlas",
+      "target": "cat:seguranca-e-governanca-de-agentes",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:mlflow",
+      "target": "cat:governanca-e-proveniencia",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:mongodb",
+      "target": "cat:memoria-dados-e-rag",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:n8n",
+      "target": "cat:automacao-visual",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:nemo-guardrails",
+      "target": "cat:seguranca-e-governanca-de-agentes",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:neo4j",
+      "target": "cat:memoria-dados-e-rag",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:next-js",
+      "target": "cat:interfaces-e-metricas",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:nist-ai-rmf",
+      "target": "cat:seguranca-e-governanca-de-agentes",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:node-red",
+      "target": "cat:automacao-visual",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:oauth-2-1",
+      "target": "cat:protocolos-e-interoperabilidade",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:ollama",
+      "target": "cat:infraestrutura-e-serving",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:olmo-ai2",
+      "target": "cat:modelos-com-pesos-disponiveis",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:opa",
+      "target": "cat:seguranca-e-governanca-de-agentes",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:openai-agents-sdk",
+      "target": "cat:sdks-de-agentes",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:openapi",
+      "target": "cat:protocolos-e-interoperabilidade",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:openclaw",
+      "target": "cat:runtimes-e-assistentes",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:openhands",
+      "target": "cat:runtimes-e-assistentes",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:openlineage",
+      "target": "cat:governanca-e-proveniencia",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:openmetadata",
+      "target": "cat:governanca-e-proveniencia",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:openrouter",
+      "target": "cat:roteamento-de-modelos",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:opensearch",
+      "target": "cat:memoria-dados-e-rag",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:opentelemetry",
+      "target": "cat:observabilidade-e-avaliacao",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:owasp-genai-top-10-2026",
+      "target": "cat:seguranca-e-governanca-de-agentes",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:pgvector",
+      "target": "cat:memoria-dados-e-rag",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:phi-microsoft",
+      "target": "cat:modelos-com-pesos-disponiveis",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:piper-tts",
+      "target": "cat:multimodalidade-e-canais",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:plausible-analytics",
+      "target": "cat:interfaces-e-metricas",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:playwright",
+      "target": "cat:multimodalidade-e-canais",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:portkey",
+      "target": "cat:roteamento-de-modelos",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:postgresql",
+      "target": "cat:memoria-dados-e-rag",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:posthog",
+      "target": "cat:interfaces-e-metricas",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:prefect",
+      "target": "cat:automacao-visual",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:prometheus",
+      "target": "cat:observabilidade-e-avaliacao",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:promptfoo",
+      "target": "cat:observabilidade-e-avaliacao",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:pydantic-evals",
+      "target": "cat:observabilidade-e-avaliacao",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:pydantic",
+      "target": "cat:infraestrutura-e-serving",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:pydanticai",
+      "target": "cat:sdks-de-agentes",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:qdrant",
+      "target": "cat:memoria-dados-e-rag",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:qwen",
+      "target": "cat:modelos-com-pesos-disponiveis",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:rabbitmq",
+      "target": "cat:infraestrutura-e-serving",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:ragas",
+      "target": "cat:observabilidade-e-avaliacao",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:react",
+      "target": "cat:interfaces-e-metricas",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:redis",
+      "target": "cat:memoria-dados-e-rag",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:ro-crate",
+      "target": "cat:governanca-e-proveniencia",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:rss-atom",
+      "target": "cat:multimodalidade-e-canais",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:semantic-kernel",
+      "target": "cat:orquestracao-multiagente",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:sentence-transformers",
+      "target": "cat:modelos-com-pesos-disponiveis",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:smolagents",
+      "target": "cat:orquestracao-multiagente",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:streamlit",
+      "target": "cat:interfaces-e-metricas",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:telegram-bot-api",
+      "target": "cat:multimodalidade-e-canais",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:temporal",
+      "target": "cat:automacao-visual",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:trivy",
+      "target": "cat:seguranca-e-governanca-de-agentes",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:trulens",
+      "target": "cat:observabilidade-e-avaliacao",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:vault-hashicorp",
+      "target": "cat:seguranca-e-governanca-de-agentes",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:vertex-ai",
+      "target": "cat:llms-por-api",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:vllm",
+      "target": "cat:infraestrutura-e-serving",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:w3c-prov",
+      "target": "cat:governanca-e-proveniencia",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:weaviate",
+      "target": "cat:memoria-dados-e-rag",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:webhooks",
+      "target": "cat:protocolos-e-interoperabilidade",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:whatsapp-business-platform",
+      "target": "cat:multimodalidade-e-canais",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:whisper-faster-whisper",
+      "target": "cat:multimodalidade-e-canais",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:youtube-data-api",
+      "target": "cat:multimodalidade-e-canais",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:z-api",
+      "target": "cat:multimodalidade-e-canais",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:ollama",
+      "target": "c:tool-calling",
+      "type": "suporta",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:ollama",
+      "target": "c:agente-de-ia",
+      "type": "serve_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:ollama",
+      "target": "s:assistente-pessoal",
+      "type": "aplicado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:ollama",
+      "target": "l:2",
+      "type": "experimentado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:dots-openai",
+      "target": "c:agentes-persistentes",
+      "type": "implementa",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:dots-openai",
+      "target": "s:assistente-pessoal",
+      "type": "aplicado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:dots-openai",
+      "target": "r:8",
+      "type": "explorado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:openclaw",
+      "target": "c:skills",
+      "type": "usa",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:openclaw",
+      "target": "c:agentes-persistentes",
+      "type": "implementa",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:openclaw",
+      "target": "s:assistente-pessoal",
+      "type": "aplicado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:openclaw",
+      "target": "l:1",
+      "type": "experimentado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:hermes-agent",
+      "target": "c:skills",
+      "type": "usa",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:hermes-agent",
+      "target": "c:agentes-persistentes",
+      "type": "implementa",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:hermes-agent",
+      "target": "s:assistente-pessoal",
+      "type": "aplicado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:hermes-agent",
+      "target": "l:0",
+      "type": "comparado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:n8n",
+      "target": "c:automacao",
+      "type": "implementa",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:n8n",
+      "target": "s:observar",
+      "type": "aplicado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:n8n",
+      "target": "l:3",
+      "type": "experimentado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:langgraph",
+      "target": "c:orquestracao",
+      "type": "suporta",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:langgraph",
+      "target": "c:agentes-persistentes",
+      "type": "suporta",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:langgraph",
+      "target": "s:observar",
+      "type": "aplicado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:crewai",
+      "target": "c:orquestracao",
+      "type": "suporta",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:crewai",
+      "target": "s:observar",
+      "type": "aplicado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:microsoft-agent-framework",
+      "target": "c:orquestracao",
+      "type": "suporta",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:microsoft-agent-framework",
+      "target": "s:escritorio",
+      "type": "aplicado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:pgvector",
+      "target": "c:rag",
+      "type": "suporta",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:pgvector",
+      "target": "s:observar",
+      "type": "aplicado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:mcp",
+      "target": "c:mcp",
+      "type": "implementa",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:mcp",
+      "target": "c:tool-calling",
+      "type": "conecta",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:ceia-lumi-4b",
+      "target": "s:observar",
+      "type": "possivel_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:ceia-lumi-4b",
+      "target": "l:2",
+      "type": "estudar_com",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:openai-agents-sdk",
+      "target": "c:tool-calling",
+      "type": "suporta",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:openai-agents-sdk",
+      "target": "l:1",
+      "type": "experimentado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:google-adk",
+      "target": "c:orquestracao",
+      "type": "suporta",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:google-adk",
+      "target": "s:escritorio",
+      "type": "aplicado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:qdrant",
+      "target": "c:rag",
+      "type": "suporta",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:flowise",
+      "target": "c:rag",
+      "type": "suporta",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:flowise",
+      "target": "c:automacao",
+      "type": "aplicado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:temporal",
+      "target": "c:agentes-persistentes",
+      "type": "auxilia",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:temporal",
+      "target": "c:orquestracao",
+      "type": "suporta",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:pydanticai",
+      "target": "c:tool-calling",
+      "type": "suporta",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:llamaindex-workflows",
+      "target": "c:rag",
+      "type": "suporta",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:haystack-agents",
+      "target": "c:rag",
+      "type": "suporta",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:nemo-guardrails",
+      "target": "c:guardrails",
+      "type": "suporta",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:hermes-agent",
+      "target": "t:openclaw",
+      "type": "alternativa_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:dots-openai",
+      "target": "t:openclaw",
+      "type": "alternativa_gerenciada",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:crewai",
+      "target": "t:langgraph",
+      "type": "alternativa_por_abordagem",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:ollama",
+      "target": "t:ceia-lumi-4b",
+      "type": "pode_executar",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:openai-agents-sdk",
+      "target": "t:google-adk",
+      "type": "alternativa_de_SDK",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:autogen",
+      "target": "t:microsoft-agent-framework",
+      "type": "evolucao_do_ecossistema",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:semantic-kernel",
+      "target": "t:microsoft-agent-framework",
+      "type": "evolucao_do_ecossistema",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:skills",
+      "target": "c:tool-calling",
+      "type": "complementa",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:mcp",
+      "target": "c:tool-calling",
+      "type": "expoe_ferramentas",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:rag",
+      "target": "c:memoria",
+      "type": "complementa",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "s:assistente-pessoal",
+      "target": "l:2",
+      "type": "estudado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "s:observar",
+      "target": "l:3",
+      "type": "estudado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "r:1",
+      "target": "c:agente-de-ia",
+      "type": "introduz",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "r:3",
+      "target": "c:orquestracao",
+      "type": "aprofunda",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "r:4",
+      "target": "c:rag",
+      "type": "aprofunda",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "r:5",
+      "target": "c:tool-calling",
+      "type": "aprofunda",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "r:6",
+      "target": "c:mcp",
+      "type": "aprofunda",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "r:7",
+      "target": "c:guardrails",
+      "type": "aprofunda",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "r:8",
+      "target": "s:observar",
+      "type": "aplica",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:n8n-guiado",
+      "target": "t:n8n",
+      "type": "usa",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:n8n-guiado",
+      "target": "c:automacao-ou-agente",
+      "type": "ensina",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:n8n-guiado",
+      "target": "l:1",
+      "type": "compara_implementacao",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:n8n-guiado",
+      "target": "s:automacao-guia",
+      "type": "aplica",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:automacao-ou-agente",
+      "target": "t:n8n",
+      "type": "exemplifica",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:automacao-ou-agente",
+      "target": "t:make",
+      "type": "compara",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:automacao-ou-agente",
+      "target": "t:zapier",
+      "type": "compara",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:automacao-ou-agente",
+      "target": "t:langgraph",
+      "type": "diferencia",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:primeiro-agente",
+      "target": "t:ollama",
+      "type": "usa",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:primeiro-agente",
+      "target": "c:tool-calling",
+      "type": "ensina",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:crewai-guiado",
+      "target": "t:crewai",
+      "type": "usa",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:langgraph-guiado",
+      "target": "t:langgraph",
+      "type": "usa",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:hermes-guiado",
+      "target": "t:hermes-agent",
+      "type": "usa",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:openclaw-guiado",
+      "target": "t:openclaw",
+      "type": "usa",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:grok-guiado",
+      "target": "t:grok-bot",
+      "type": "usa",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:avancados",
+      "target": "l:crewai-guiado",
+      "type": "contem",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:avancados",
+      "target": "l:langgraph-guiado",
+      "type": "contem",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:avancados",
+      "target": "l:hermes-guiado",
+      "type": "contem",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:avancados",
+      "target": "l:openclaw-guiado",
+      "type": "contem",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:avancados",
+      "target": "l:grok-guiado",
+      "type": "contem",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:guiados",
+      "target": "l:primeiro-agente",
+      "type": "contem",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:guiados",
+      "target": "l:n8n-guiado",
+      "type": "contem",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "s:crm-guia",
+      "target": "t:n8n",
+      "type": "pode_integrar",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "s:plataforma-guia",
+      "target": "t:grok-bot",
+      "type": "pode_usar",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "s:videos-guia",
+      "target": "c:agentes-construtores",
+      "type": "exemplifica",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "s:financeiro-guia",
+      "target": "c:automacao-ou-agente",
+      "type": "exemplifica",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "s:automacao-guia",
+      "target": "l:n8n-guiado",
+      "type": "exemplifica",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "r:3",
+      "target": "c:automacao-ou-agente",
+      "type": "explora",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "r:6",
+      "target": "l:n8n-guiado",
+      "type": "aplica",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "s:automacao-1",
+      "target": "c:automacao-ou-agente",
+      "type": "discute",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "s:automacao-1",
+      "target": "t:n8n",
+      "type": "pode_utilizar",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "lab:n8n-ollama",
+      "target": "t:n8n",
+      "type": "usa",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "lab:n8n-ollama",
+      "target": "t:ollama",
+      "type": "usa",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "caso:escritorio-arquitetura",
+      "target": "lab:n8n-ollama",
+      "type": "usa",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:chatgpt",
+      "target": "didatico:grupo-1",
+      "type": "atua_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:grok-bot",
+      "target": "didatico:grupo-1",
+      "type": "atua_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:ollama",
+      "target": "didatico:grupo-2",
+      "type": "atua_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:openai-agents-sdk",
+      "target": "didatico:grupo-3",
+      "type": "atua_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:google-adk",
+      "target": "didatico:grupo-3",
+      "type": "atua_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:pydanticai",
+      "target": "didatico:grupo-3",
+      "type": "atua_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:claude-agent-sdk",
+      "target": "didatico:grupo-3",
+      "type": "atua_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:langgraph",
+      "target": "didatico:grupo-4",
+      "type": "atua_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:crewai",
+      "target": "didatico:grupo-4",
+      "type": "atua_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:microsoft-agent-framework",
+      "target": "didatico:grupo-4",
+      "type": "atua_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:agno",
+      "target": "didatico:grupo-4",
+      "type": "atua_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:n8n",
+      "target": "didatico:grupo-5",
+      "type": "atua_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:make",
+      "target": "didatico:grupo-5",
+      "type": "atua_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:zapier",
+      "target": "didatico:grupo-5",
+      "type": "atua_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:temporal",
+      "target": "didatico:grupo-5",
+      "type": "atua_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:langflow",
+      "target": "didatico:grupo-6",
+      "type": "atua_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:flowise",
+      "target": "didatico:grupo-6",
+      "type": "atua_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:dify",
+      "target": "didatico:grupo-6",
+      "type": "atua_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:botpress",
+      "target": "didatico:grupo-6",
+      "type": "atua_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:openclaw",
+      "target": "didatico:grupo-7",
+      "type": "atua_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:hermes-agent",
+      "target": "didatico:grupo-7",
+      "type": "atua_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:grok-bot",
+      "target": "didatico:grupo-7",
+      "type": "atua_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:mcp",
+      "target": "didatico:grupo-8",
+      "type": "atua_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:a2a",
+      "target": "didatico:grupo-8",
+      "type": "atua_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:webhooks",
+      "target": "didatico:grupo-8",
+      "type": "atua_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:openapi",
+      "target": "didatico:grupo-8",
+      "type": "atua_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:postgresql",
+      "target": "didatico:grupo-9",
+      "type": "atua_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:pgvector",
+      "target": "didatico:grupo-9",
+      "type": "atua_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:qdrant",
+      "target": "didatico:grupo-9",
+      "type": "atua_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:neo4j",
+      "target": "didatico:grupo-9",
+      "type": "atua_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:fastapi",
+      "target": "didatico:grupo-10",
+      "type": "atua_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:docker",
+      "target": "didatico:grupo-10",
+      "type": "atua_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:langfuse",
+      "target": "didatico:grupo-10",
+      "type": "atua_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:opentelemetry",
+      "target": "didatico:grupo-10",
+      "type": "atua_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:n8n",
+      "target": "laboratorio:guia-n8n",
+      "type": "implementado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:langgraph",
+      "target": "laboratorio:guia-langgraph",
+      "type": "implementado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:hermes-agent",
+      "target": "laboratorio:guia-hermes-agent",
+      "type": "implementado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:openclaw",
+      "target": "laboratorio:guia-openclaw",
+      "type": "implementado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:grok-bot",
+      "target": "laboratorio:guia-grok-bot",
+      "type": "implementado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:agent-zero",
+      "target": "cat:runtimes-e-assistentes",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:nanobot",
+      "target": "cat:runtimes-e-assistentes",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:nanoclaw",
+      "target": "cat:runtimes-e-assistentes",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:zeroclaw",
+      "target": "cat:runtimes-e-assistentes",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:picoclaw",
+      "target": "cat:runtimes-e-assistentes",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:ironclaw",
+      "target": "cat:runtimes-e-assistentes",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:letta",
+      "target": "cat:memoria-dados-e-rag",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:mem0",
+      "target": "cat:memoria-dados-e-rag",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:graphiti",
+      "target": "cat:memoria-dados-e-rag",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:cognee",
+      "target": "cat:memoria-dados-e-rag",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:deep-agents",
+      "target": "cat:orquestracao-multiagente",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:vercel-ai-sdk",
+      "target": "cat:sdks-de-agentes",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:strands-agents",
+      "target": "cat:sdks-de-agentes",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:e2b",
+      "target": "cat:seguranca-e-governanca-de-agentes",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:daytona",
+      "target": "cat:seguranca-e-governanca-de-agentes",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:browser-use",
+      "target": "cat:automacao-visual",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:stagehand",
+      "target": "cat:automacao-visual",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:dbos",
+      "target": "cat:automacao-visual",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:restate",
+      "target": "cat:automacao-visual",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:livekit-agents",
+      "target": "cat:multimodalidade-e-canais",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:pipecat",
+      "target": "cat:multimodalidade-e-canais",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:docling",
+      "target": "cat:memoria-dados-e-rag",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:inspect-ai",
+      "target": "cat:observabilidade-e-avaliacao",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:opencode",
+      "target": "cat:runtimes-e-assistentes",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:firecrawl",
+      "target": "cat:memoria-dados-e-rag",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:crawl4ai",
+      "target": "cat:memoria-dados-e-rag",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:opensandbox",
+      "target": "cat:infraestrutura-e-serving",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:fastmcp",
+      "target": "cat:protocolos-e-interoperabilidade",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:toolhive",
+      "target": "cat:protocolos-e-interoperabilidade",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:openfga",
+      "target": "cat:seguranca-e-governanca-de-agentes",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:stripe-link-cli",
+      "target": "cat:protocolos-e-interoperabilidade",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:paperclip",
+      "target": "cat:gestao-organizacional",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:openbot",
+      "target": "cat:gestao-organizacional",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:paperclip",
+      "target": "l:paperclip-13",
+      "type": "ensinado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:openbot",
+      "target": "l:openbot-12",
+      "type": "ensinado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:paperclip",
+      "target": "c:governanca",
+      "type": "apoia",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:paperclip",
+      "target": "s:escritorio",
+      "type": "candidato_para",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:openbot",
+      "target": "c:orquestracao",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:arquiteturas-capacidades",
+      "target": "c:skills",
+      "type": "abrange",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:arquiteturas-capacidades",
+      "target": "c:memoria",
+      "type": "abrange",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:arquiteturas-capacidades",
+      "target": "c:rag",
+      "type": "abrange",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:arquiteturas-capacidades",
+      "target": "c:segundo-cerebro",
+      "type": "abrange",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:arquiteturas-capacidades",
+      "target": "c:guardrails",
+      "type": "abrange",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:arquiteturas-capacidades",
+      "target": "c:governanca",
+      "type": "abrange",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:arquiteturas-capacidades",
+      "target": "c:autonomia",
+      "type": "abrange",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:harness-de-agentes",
+      "target": "c:runtime",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:harness-de-agentes",
+      "target": "c:ferramenta",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:harness-de-agentes",
+      "target": "c:guardrails",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:harness-de-agentes",
+      "target": "c:observabilidade",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:arquiteturas-capacidades",
+      "target": "c:harness-de-agentes",
+      "type": "abrange",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:adaptador-de-agentes",
+      "target": "c:runtime",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:adaptador-de-agentes",
+      "target": "c:api",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:adaptador-de-agentes",
+      "target": "c:interoperabilidade",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:adaptador-de-agentes",
+      "target": "c:identidade-agentes",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:arquiteturas-capacidades",
+      "target": "c:adaptador-de-agentes",
+      "type": "abrange",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:plano-de-controle",
+      "target": "c:governanca",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:plano-de-controle",
+      "target": "c:orquestracao",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:plano-de-controle",
+      "target": "c:autorizacao",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:plano-de-controle",
+      "target": "c:estado",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:arquiteturas-capacidades",
+      "target": "c:plano-de-controle",
+      "type": "abrange",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:plano-de-execucao",
+      "target": "c:runtime",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:plano-de-execucao",
+      "target": "c:ferramenta",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:plano-de-execucao",
+      "target": "c:sandbox",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:plano-de-execucao",
+      "target": "c:observabilidade",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:arquiteturas-capacidades",
+      "target": "c:plano-de-execucao",
+      "type": "abrange",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:heartbeat",
+      "target": "c:agendamento",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:heartbeat",
+      "target": "c:evento",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:heartbeat",
+      "target": "c:idempotencia",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:heartbeat",
+      "target": "c:runtime",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:arquiteturas-capacidades",
+      "target": "c:heartbeat",
+      "type": "abrange",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:delegacao",
+      "target": "c:handoff",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:delegacao",
+      "target": "c:sistema-multiagente",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:delegacao",
+      "target": "c:orquestracao",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:delegacao",
+      "target": "c:aprovacao-humana",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:arquiteturas-capacidades",
+      "target": "c:delegacao",
+      "type": "abrange",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:organizacao-multiagente",
+      "target": "c:sistema-multiagente",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:organizacao-multiagente",
+      "target": "c:delegacao",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:organizacao-multiagente",
+      "target": "c:governanca",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:organizacao-multiagente",
+      "target": "c:identidade-agentes",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:arquiteturas-capacidades",
+      "target": "c:organizacao-multiagente",
+      "type": "abrange",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:orcamento-de-agentes",
+      "target": "c:tokens",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:orcamento-de-agentes",
+      "target": "c:governanca",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:orcamento-de-agentes",
+      "target": "c:observabilidade",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:orcamento-de-agentes",
+      "target": "c:metrica",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:arquiteturas-capacidades",
+      "target": "c:orcamento-de-agentes",
+      "type": "abrange",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:plano-de-controle",
+      "target": "c:plano-de-execucao",
+      "type": "coordena",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:adaptador-de-agentes",
+      "target": "c:plano-de-execucao",
+      "type": "integra",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:harness-de-agentes",
+      "target": "c:plano-de-execucao",
+      "type": "estrutura",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:organizacao-multiagente",
+      "target": "c:plano-de-controle",
+      "type": "pode_utilizar",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:paperclip",
+      "target": "c:plano-de-controle",
+      "type": "exemplifica",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:paperclip",
+      "target": "c:adaptador-de-agentes",
+      "type": "utiliza",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:paperclip",
+      "target": "c:heartbeat",
+      "type": "utiliza",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:paperclip",
+      "target": "c:delegacao",
+      "type": "apoia",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:paperclip",
+      "target": "c:orcamento-de-agentes",
+      "type": "apoia",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:openbot",
+      "target": "c:organizacao-multiagente",
+      "type": "apoia",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "s:escritorio",
+      "target": "c:organizacao-multiagente",
+      "type": "pode_utilizar",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:paperclip-13",
+      "target": "c:delegacao",
+      "type": "ensina",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:paperclip-13",
+      "target": "c:heartbeat",
+      "type": "ensina",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:paperclip",
+      "target": "l:paperclip-01",
+      "type": "ensinado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:paperclip-01",
+      "target": "c:runtime",
+      "type": "ensina",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:paperclip",
+      "target": "l:paperclip-02",
+      "type": "ensinado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:paperclip-02",
+      "target": "c:identidade-agentes",
+      "type": "ensina",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:paperclip",
+      "target": "l:paperclip-03",
+      "type": "ensinado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:paperclip-03",
+      "target": "c:organizacao-multiagente",
+      "type": "ensina",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:paperclip",
+      "target": "l:paperclip-04",
+      "type": "ensinado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:paperclip-04",
+      "target": "c:delegacao",
+      "type": "ensina",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:paperclip",
+      "target": "l:paperclip-05",
+      "type": "ensinado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:paperclip-05",
+      "target": "c:heartbeat",
+      "type": "ensina",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:paperclip",
+      "target": "l:paperclip-06",
+      "type": "ensinado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:paperclip-06",
+      "target": "c:adaptador-de-agentes",
+      "type": "ensina",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:paperclip",
+      "target": "l:paperclip-07",
+      "type": "ensinado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:paperclip-07",
+      "target": "c:skills",
+      "type": "ensina",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:paperclip",
+      "target": "l:paperclip-08",
+      "type": "ensinado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:paperclip-08",
+      "target": "c:segundo-cerebro",
+      "type": "ensina",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:paperclip",
+      "target": "l:paperclip-09",
+      "type": "ensinado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:paperclip-09",
+      "target": "c:orcamento-de-agentes",
+      "type": "ensina",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:paperclip",
+      "target": "l:paperclip-10",
+      "type": "ensinado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:paperclip-10",
+      "target": "c:governanca",
+      "type": "ensina",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:paperclip",
+      "target": "l:paperclip-11",
+      "type": "ensinado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:paperclip-11",
+      "target": "c:api",
+      "type": "ensina",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:paperclip",
+      "target": "l:paperclip-12",
+      "type": "ensinado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:paperclip-12",
+      "target": "c:sistema-multiagente",
+      "type": "ensina",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:paperclip-12",
+      "target": "s:escritorio",
+      "type": "exemplifica",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
     }
   ],
   "technologies": [
@@ -23995,7 +27509,7 @@
     "persist": "Sessões persistentes",
     "local": "Execução em infraestrutura própria"
   },
-  "scope": "201 tecnologias; produção e governança; protocolos propostos, não executados.",
+  "scope": "Base histórica preservada e complementada pelo registro central do grafo. Relações didáticas não comprovam compatibilidade ou execução experimental.",
   "implantacao_custos": {
     "fields": {
       "categoria": "Categoria",

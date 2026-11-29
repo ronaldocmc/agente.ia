@@ -15,6 +15,13 @@ jobs:
           python-version: '3.12'
       - name: Check generated knowledge views
         run: python scripts/sync_knowledge.py --check
+      - name: Check semantic registry coverage
+        run: python scripts/merge_semantics.py --check
+      - name: Check JavaScript syntax
+        run: |
+          node --check assets/site.js
+          node --check assets/grafo-data.js
+          node --check assets/base-semantica.js
       - name: Test Paperclip deterministic labs
         run: python laboratorios/paperclip-13/simular.py --all
       - name: Package Paperclip materials
