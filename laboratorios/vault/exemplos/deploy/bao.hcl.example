@@ -1,0 +1,16 @@
+# Adaptar antes de usar. Apenas laboratório privado.
+ui = false
+storage "raft" {
+  path = "/var/lib/openbao-lab"
+  node_id = "vault-lab-1"
+}
+listener "tcp" {
+  address = "10.0.0.10:8200"
+  cluster_address = "10.0.0.10:8201"
+  tls_cert_file = "/etc/openbao-lab/tls/server.crt"
+  tls_key_file = "/etc/openbao-lab/tls/server.key"
+  tls_min_version = "tls12"
+}
+api_addr = "https://vault.lab.example:8200"
+cluster_addr = "https://vault.lab.example:8201"
+# Validar requisitos de mlock/limites e swap para a versão e host.
