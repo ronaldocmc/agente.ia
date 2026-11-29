@@ -4512,6 +4512,90 @@
         "kind": "laboratorio",
         "href": "voz-interativa.html",
         "summary": "Gravação local, síntese do navegador e latência simulada."
+      },
+      {
+        "id": "l:voz-01",
+        "kind": "laboratorio",
+        "label": "Voz · Lab 01 — Captura de áudio no navegador",
+        "href": "laboratorios/voz/lab01/index.html",
+        "summary": "Baseline determinístico e prática técnica proposta."
+      },
+      {
+        "id": "l:voz-02",
+        "kind": "laboratorio",
+        "label": "Voz · Lab 02 — Transcrição local com Whisper",
+        "href": "laboratorios/voz/lab02/index.html",
+        "summary": "Baseline determinístico e prática técnica proposta."
+      },
+      {
+        "id": "l:voz-03",
+        "kind": "laboratorio",
+        "label": "Voz · Lab 03 — Síntese local com Piper",
+        "href": "laboratorios/voz/lab03/index.html",
+        "summary": "Baseline determinístico e prática técnica proposta."
+      },
+      {
+        "id": "l:voz-04",
+        "kind": "laboratorio",
+        "label": "Voz · Lab 04 — Conversação por voz com Ollama",
+        "href": "laboratorios/voz/lab04/index.html",
+        "summary": "Baseline determinístico e prática técnica proposta."
+      },
+      {
+        "id": "l:voz-05",
+        "kind": "laboratorio",
+        "label": "Voz · Lab 05 — Agente de voz com ferramentas Python",
+        "href": "laboratorios/voz/lab05/index.html",
+        "summary": "Baseline determinístico e prática técnica proposta."
+      },
+      {
+        "id": "l:voz-06",
+        "kind": "laboratorio",
+        "label": "Voz · Lab 06 — Áudio assíncrono pelo WhatsApp",
+        "href": "laboratorios/voz/lab06/index.html",
+        "summary": "Baseline determinístico e prática técnica proposta."
+      },
+      {
+        "id": "l:voz-07",
+        "kind": "laboratorio",
+        "label": "Voz · Lab 07 — Detecção de atividade vocal",
+        "href": "laboratorios/voz/lab07/index.html",
+        "summary": "Baseline determinístico e prática técnica proposta."
+      },
+      {
+        "id": "l:voz-08",
+        "kind": "laboratorio",
+        "label": "Voz · Lab 08 — Streaming de áudio com WebSocket",
+        "href": "laboratorios/voz/lab08/index.html",
+        "summary": "Baseline determinístico e prática técnica proposta."
+      },
+      {
+        "id": "l:voz-09",
+        "kind": "laboratorio",
+        "label": "Voz · Lab 09 — Agente em tempo real com LiveKit",
+        "href": "laboratorios/voz/lab09/index.html",
+        "summary": "Baseline determinístico e prática técnica proposta."
+      },
+      {
+        "id": "l:voz-10",
+        "kind": "laboratorio",
+        "label": "Voz · Lab 10 — Agente em tempo real com Pipecat",
+        "href": "laboratorios/voz/lab10/index.html",
+        "summary": "Baseline determinístico e prática técnica proposta."
+      },
+      {
+        "id": "l:voz-11",
+        "kind": "laboratorio",
+        "label": "Voz · Lab 11 — Speech-to-Speech nativo",
+        "href": "laboratorios/voz/lab11/index.html",
+        "summary": "Baseline determinístico e prática técnica proposta."
+      },
+      {
+        "id": "l:voz-12",
+        "kind": "laboratorio",
+        "label": "Voz · Lab 12 — Projeto integrador — Assistente por voz",
+        "href": "laboratorios/voz/lab12/index.html",
+        "summary": "Baseline determinístico e prática técnica proposta."
       }
     ],
     "edges": [
@@ -7569,6 +7653,66 @@
         "source": "l:voz-interativa",
         "target": "c:tts",
         "relation": "ensina"
+      },
+      {
+        "source": "c:agentes-voz",
+        "target": "l:voz-01",
+        "relation": "estudado em"
+      },
+      {
+        "source": "c:agentes-voz",
+        "target": "l:voz-02",
+        "relation": "estudado em"
+      },
+      {
+        "source": "c:agentes-voz",
+        "target": "l:voz-03",
+        "relation": "estudado em"
+      },
+      {
+        "source": "c:agentes-voz",
+        "target": "l:voz-04",
+        "relation": "estudado em"
+      },
+      {
+        "source": "c:agentes-voz",
+        "target": "l:voz-05",
+        "relation": "estudado em"
+      },
+      {
+        "source": "c:agentes-voz",
+        "target": "l:voz-06",
+        "relation": "estudado em"
+      },
+      {
+        "source": "c:agentes-voz",
+        "target": "l:voz-07",
+        "relation": "estudado em"
+      },
+      {
+        "source": "c:agentes-voz",
+        "target": "l:voz-08",
+        "relation": "estudado em"
+      },
+      {
+        "source": "c:agentes-voz",
+        "target": "l:voz-09",
+        "relation": "estudado em"
+      },
+      {
+        "source": "c:agentes-voz",
+        "target": "l:voz-10",
+        "relation": "estudado em"
+      },
+      {
+        "source": "c:agentes-voz",
+        "target": "l:voz-11",
+        "relation": "estudado em"
+      },
+      {
+        "source": "c:agentes-voz",
+        "target": "l:voz-12",
+        "relation": "estudado em"
       }
     ],
     "version": "integrada-automacao",
@@ -10194,6 +10338,71 @@
     {
       "title": "Bancada interativa de voz",
       "url": "voz-interativa.html",
+      "type": "Laboratório"
+    },
+    {
+      "title": "Voz · Lab 01 — Captura de áudio no navegador",
+      "url": "laboratorios/voz/lab01/index.html",
+      "type": "Laboratório"
+    },
+    {
+      "title": "Voz · Lab 02 — Transcrição local com Whisper",
+      "url": "laboratorios/voz/lab02/index.html",
+      "type": "Laboratório"
+    },
+    {
+      "title": "Voz · Lab 03 — Síntese local com Piper",
+      "url": "laboratorios/voz/lab03/index.html",
+      "type": "Laboratório"
+    },
+    {
+      "title": "Voz · Lab 04 — Conversação por voz com Ollama",
+      "url": "laboratorios/voz/lab04/index.html",
+      "type": "Laboratório"
+    },
+    {
+      "title": "Voz · Lab 05 — Agente de voz com ferramentas Python",
+      "url": "laboratorios/voz/lab05/index.html",
+      "type": "Laboratório"
+    },
+    {
+      "title": "Voz · Lab 06 — Áudio assíncrono pelo WhatsApp",
+      "url": "laboratorios/voz/lab06/index.html",
+      "type": "Laboratório"
+    },
+    {
+      "title": "Voz · Lab 07 — Detecção de atividade vocal",
+      "url": "laboratorios/voz/lab07/index.html",
+      "type": "Laboratório"
+    },
+    {
+      "title": "Voz · Lab 08 — Streaming de áudio com WebSocket",
+      "url": "laboratorios/voz/lab08/index.html",
+      "type": "Laboratório"
+    },
+    {
+      "title": "Voz · Lab 09 — Agente em tempo real com LiveKit",
+      "url": "laboratorios/voz/lab09/index.html",
+      "type": "Laboratório"
+    },
+    {
+      "title": "Voz · Lab 10 — Agente em tempo real com Pipecat",
+      "url": "laboratorios/voz/lab10/index.html",
+      "type": "Laboratório"
+    },
+    {
+      "title": "Voz · Lab 11 — Speech-to-Speech nativo",
+      "url": "laboratorios/voz/lab11/index.html",
+      "type": "Laboratório"
+    },
+    {
+      "title": "Voz · Lab 12 — Projeto integrador — Assistente por voz",
+      "url": "laboratorios/voz/lab12/index.html",
+      "type": "Laboratório"
+    },
+    {
+      "title": "Agentes de voz — 12 laboratórios",
+      "url": "laboratorios/voz/index.html",
       "type": "Laboratório"
     }
   ]

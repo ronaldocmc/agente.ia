@@ -12444,6 +12444,90 @@
       "label": "Bancada interativa de voz",
       "href": "voz-interativa.html",
       "area": "Integração do grafo"
+    },
+    {
+      "id": "l:voz-01",
+      "type": "laboratorio",
+      "label": "Voz · Lab 01 — Captura de áudio no navegador",
+      "href": "laboratorios/voz/lab01/index.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "l:voz-02",
+      "type": "laboratorio",
+      "label": "Voz · Lab 02 — Transcrição local com Whisper",
+      "href": "laboratorios/voz/lab02/index.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "l:voz-03",
+      "type": "laboratorio",
+      "label": "Voz · Lab 03 — Síntese local com Piper",
+      "href": "laboratorios/voz/lab03/index.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "l:voz-04",
+      "type": "laboratorio",
+      "label": "Voz · Lab 04 — Conversação por voz com Ollama",
+      "href": "laboratorios/voz/lab04/index.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "l:voz-05",
+      "type": "laboratorio",
+      "label": "Voz · Lab 05 — Agente de voz com ferramentas Python",
+      "href": "laboratorios/voz/lab05/index.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "l:voz-06",
+      "type": "laboratorio",
+      "label": "Voz · Lab 06 — Áudio assíncrono pelo WhatsApp",
+      "href": "laboratorios/voz/lab06/index.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "l:voz-07",
+      "type": "laboratorio",
+      "label": "Voz · Lab 07 — Detecção de atividade vocal",
+      "href": "laboratorios/voz/lab07/index.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "l:voz-08",
+      "type": "laboratorio",
+      "label": "Voz · Lab 08 — Streaming de áudio com WebSocket",
+      "href": "laboratorios/voz/lab08/index.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "l:voz-09",
+      "type": "laboratorio",
+      "label": "Voz · Lab 09 — Agente em tempo real com LiveKit",
+      "href": "laboratorios/voz/lab09/index.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "l:voz-10",
+      "type": "laboratorio",
+      "label": "Voz · Lab 10 — Agente em tempo real com Pipecat",
+      "href": "laboratorios/voz/lab10/index.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "l:voz-11",
+      "type": "laboratorio",
+      "label": "Voz · Lab 11 — Speech-to-Speech nativo",
+      "href": "laboratorios/voz/lab11/index.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "l:voz-12",
+      "type": "laboratorio",
+      "label": "Voz · Lab 12 — Projeto integrador — Assistente por voz",
+      "href": "laboratorios/voz/lab12/index.html",
+      "area": "Integração do grafo"
     }
   ],
   "relations": [
@@ -28544,6 +28628,90 @@
       "source": "l:voz-interativa",
       "target": "c:tts",
       "type": "ensina",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:agentes-voz",
+      "target": "l:voz-01",
+      "type": "estudado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:agentes-voz",
+      "target": "l:voz-02",
+      "type": "estudado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:agentes-voz",
+      "target": "l:voz-03",
+      "type": "estudado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:agentes-voz",
+      "target": "l:voz-04",
+      "type": "estudado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:agentes-voz",
+      "target": "l:voz-05",
+      "type": "estudado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:agentes-voz",
+      "target": "l:voz-06",
+      "type": "estudado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:agentes-voz",
+      "target": "l:voz-07",
+      "type": "estudado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:agentes-voz",
+      "target": "l:voz-08",
+      "type": "estudado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:agentes-voz",
+      "target": "l:voz-09",
+      "type": "estudado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:agentes-voz",
+      "target": "l:voz-10",
+      "type": "estudado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:agentes-voz",
+      "target": "l:voz-11",
+      "type": "estudado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:agentes-voz",
+      "target": "l:voz-12",
+      "type": "estudado_em",
       "provenance": "knowledge/registry.json",
       "status": "curadoria_didatica"
     }

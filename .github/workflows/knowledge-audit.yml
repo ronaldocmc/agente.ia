@@ -29,6 +29,12 @@ jobs:
           python -m unittest discover -s laboratorios/openbao -p 'test_*.py' -v
           python laboratorios/openbao/simular.py --all
           python -m py_compile laboratorios/openbao/cliente.py
+      - name: Test voice agent deterministic labs
+        run: |
+          node --check assets/voz-interativa.js
+          python -m unittest discover -s laboratorios/voz -p 'test_*.py' -v
+          python laboratorios/voz/simular.py --all
+          python -m py_compile laboratorios/voz/stt.py laboratorios/voz/stream.py
       - name: Package OpenBao materials
         run: python scripts/package_openbao.py
       - name: Package Paperclip materials
