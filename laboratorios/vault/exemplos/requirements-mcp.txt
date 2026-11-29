@@ -1,0 +1,2 @@
+# API estável da linha 1.x, não compatível diretamente com a linha 2.x.
+mcp>=1.12,<2

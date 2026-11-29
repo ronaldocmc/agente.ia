@@ -46,3 +46,6 @@ Registre versões, modo, operação, resultado esperado/observado, teste nominal
 
 ## Ciclo de vida e comparação
 Veja [OPERACAO.md](OPERACAO.md) para AppRole, renovação sob demanda, revogação, rotação e auditoria, e [PROTOCOLO.md](PROTOCOLO.md) para o plano de experimentação. Registre resultados em [resultados.csv](resultados.csv). Execute `python -m unittest -v test_backend test_lifecycle`.
+
+## MCP e homologação
+Consulte [MCP.md](MCP.md), [INSTANCIACAO.md](INSTANCIACAO.md) e [homologacao.md](homologacao.md). O MCP usa SDK 1.x separado e não recebe credenciais.

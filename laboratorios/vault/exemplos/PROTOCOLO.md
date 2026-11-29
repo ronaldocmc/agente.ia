@@ -24,3 +24,6 @@ Fixar versões, hardware, configuração, modo, política, modelo quando aplicá
 Aprovação didática exige execução nominal e negativa, sem vazamento observado e evidências reproduzíveis. Aprovação institucional exige revisão independente, identidade por workload, isolamento, TLS, autorização por operação, auditoria protegida, recuperação, gestão de incidentes e testes reais. Não executar testes contra FCT.IA, PTEUC.IA ou Observar.IA sem ambiente autorizado.
 
 Estado: protocolo proposto, sem resultados experimentais ou homologação institucional.
+
+### Extensão MCP
+Inclua MCP como oitava modalidade de integração, não como framework de agente. Execute o cliente stdio e registre os estados observados. O cenário C10 é N/A no cliente determinístico; avalie separadamente o host que utiliza LLM.
