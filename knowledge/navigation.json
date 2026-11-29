@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "groups": [
+    {
+      "label": "INÍCIO E ORIENTAÇÃO",
+      "paths": [
+        "index.html",
+        "guia-de-navegacao.html",
+        "minha-aprendizagem.html",
+        "formacao-inicial-agentes.html"
+      ]
+    },
+    {
+      "label": "FORMAÇÃO PROGRESSIVA",
+      "paths": [
+        "percurso.html",
+        "roadmap.html",
+        "adaptativo.html",
+        "interativo.html"
+      ]
+    },
+    {
+      "label": "FUNDAMENTOS",
+      "paths": [
+        "aplicacoes-automacao.html",
+        "tipos-de-agentes.html",
+        "decisao-dos-agentes.html",
+        "implementacao-dos-agentes.html",
+        "autonomia-dos-agentes.html",
+        "organizacao-dos-agentes.html",
+        "tipos-de-workflows.html"
+      ]
+    },
+    {
+      "label": "ARQUITETURAS E CAPACIDADES",
+      "paths": [
+        "arquiteturas-capacidades.html",
+        "skills.html",
+        "segundo-cerebro.html",
+        "seguranca.html"
+      ]
+    },
+    {
+      "label": "ECOSSISTEMA TECNOLÓGICO",
+      "paths": [
+        "ecossistema-tecnologias.html",
+        "catalogo-integral.html",
+        "comparar-tecnologias.html",
+        "matriz.html",
+        "decisao-orientada-a-problemas.html",
+        "orientador-aprendizagem.html"
+      ]
+    },
+    {
+      "label": "LABORATÓRIOS E EXPERIMENTAÇÃO",
+      "paths": [
+        "formacao-individual.html",
+        "laboratorios-completos.html",
+        "percursos-tecnologia.html",
+        "atividades-progressivas.html",
+        "fases-aprendizagem.html",
+        "qualidade-laboratorios.html",
+        "experimento-comparativo-grupos.html",
+        "simuladores.html"
+      ]
+    },
+    {
+      "label": "ENGENHARIA DE AGENTES",
+      "paths": [
+        "ciclo-engenharia.html",
+        "expansao-tecnologica.html",
+        "agentes-producao.html",
+        "implantacao-custos.html"
+      ]
+    },
+    {
+      "label": "APLICAÇÕES E PROJETOS",
+      "paths": [
+        "casos-integrados.html",
+        "aplicacoes-setoriais.html",
+        "guia-aplicacoes-exploratorias.html",
+        "escritorio-virtual-decisao.html",
+        "estudos/assistente-pessoal.html"
+      ]
+    },
+    {
+      "label": "BASE DE CONHECIMENTO",
+      "paths": [
+        "conceitos.html",
+        "grafo.html",
+        "grafo-perguntas.html",
+        "base-semantica.html"
+      ]
+    },
+    {
+      "label": "PESQUISA E PUBLICAÇÕES",
+      "paths": [
+        "framework-pesquisa.html",
+        "trabalhos-relacionados.html",
+        "formacao-aprofundada.html",
+        "integracao-modulos.html",
+        "publicacoes-tecnicas.html"
+      ]
+    }
+  ],
+  "overrides": {
+    "segundo-cerebro.html": {
+      "type": "Capacidade",
+      "title": "Segundo Cérebro — arquitetura de conhecimento"
+    },
+    "aplicacoes-automacao.html": {
+      "type": "Fundamentos",
+      "title": "Automação, IA e agentes — diferenças e exemplos"
+    },
+    "arquiteturas-capacidades.html": {
+      "type": "Capacidade",
+      "title": "Arquiteturas e capacidades dos agentes"
+    },
+    "formacao-individual-12.html": {
+      "type": "Laboratório",
+      "title": "OpenBot — tutorial guiado"
+    },
+    "formacao-individual-13.html": {
+      "type": "Laboratório",
+      "title": "Paperclip — tutorial guiado"
+    }
+  }
+}
