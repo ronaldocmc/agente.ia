@@ -12010,6 +12010,160 @@
       "label": "Paperclip · Lab 12 — Projeto integrador — Escritório Virtual",
       "href": "laboratorios/paperclip-13/lab12/index.html",
       "area": "Integração do grafo"
+    },
+    {
+      "id": "c:secret-management",
+      "type": "conceito",
+      "label": "Gerenciamento de segredos",
+      "href": "conceito-secret-management.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "c:cofre-credenciais",
+      "type": "conceito",
+      "label": "Cofre de credenciais (Credential Vault)",
+      "href": "conceito-cofre-credenciais.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "c:cofre-distribuido",
+      "type": "conceito",
+      "label": "Cofre distribuído",
+      "href": "conceito-cofre-distribuido.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "c:segredos-estaticos",
+      "type": "conceito",
+      "label": "Segredos estáticos",
+      "href": "conceito-segredos-estaticos.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "c:segredos-dinamicos",
+      "type": "conceito",
+      "label": "Segredos dinâmicos",
+      "href": "conceito-segredos-dinamicos.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "c:rotacao-segredos",
+      "type": "conceito",
+      "label": "Rotação de segredos",
+      "href": "conceito-rotacao-segredos.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "c:lease-ttl",
+      "type": "conceito",
+      "label": "Lease e TTL",
+      "href": "conceito-lease-ttl.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "c:revogacao-segredos",
+      "type": "conceito",
+      "label": "Revogação de segredos",
+      "href": "conceito-revogacao-segredos.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "c:identidade-workload",
+      "type": "conceito",
+      "label": "Workload Identity",
+      "href": "conceito-identidade-workload.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "c:secret-injection",
+      "type": "conceito",
+      "label": "Secret Injection",
+      "href": "conceito-secret-injection.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "c:secret-provider",
+      "type": "conceito",
+      "label": "Secret Provider",
+      "href": "conceito-secret-provider.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "c:bootstrap-trust",
+      "type": "conceito",
+      "label": "Bootstrap Trust",
+      "href": "conceito-bootstrap-trust.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "c:raft",
+      "type": "conceito",
+      "label": "Raft",
+      "href": "conceito-raft.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "c:quorum",
+      "type": "conceito",
+      "label": "Quórum",
+      "href": "conceito-quorum.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "c:alta-disponibilidade",
+      "type": "conceito",
+      "label": "Alta disponibilidade",
+      "href": "conceito-alta-disponibilidade.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "c:ai-gateway",
+      "type": "conceito",
+      "label": "AI Gateway",
+      "href": "conceito-ai-gateway.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "c:api-gateway",
+      "type": "conceito",
+      "label": "API Gateway",
+      "href": "conceito-api-gateway.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "c:secret-zero",
+      "type": "conceito",
+      "label": "Secret Zero",
+      "href": "conceito-secret-zero.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "t:openbao",
+      "type": "tecnologia",
+      "label": "OpenBao",
+      "href": "fichas/openbao.html",
+      "area": "Tecnologias"
+    },
+    {
+      "id": "t:infisical",
+      "type": "tecnologia",
+      "label": "Infisical",
+      "href": "fichas/infisical.html",
+      "area": "Tecnologias"
+    },
+    {
+      "id": "t:docker-compose-secrets",
+      "type": "tecnologia",
+      "label": "Docker Compose Secrets",
+      "href": "fichas/docker-compose-secrets.html",
+      "area": "Tecnologias"
+    },
+    {
+      "id": "c:gestao-segredos-arquitetura",
+      "type": "conceito",
+      "label": "Gestão de segredos — arquitetura",
+      "href": "gestao-segredos.html",
+      "area": "Integração do grafo"
     }
   ],
   "relations": [
@@ -26871,6 +27025,517 @@
       "source": "l:paperclip-12",
       "target": "s:escritorio",
       "type": "exemplifica",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:gestao-segredos-arquitetura",
+      "target": "c:secret-management",
+      "type": "abrange",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:secret-management",
+      "target": "c:gestao-credenciais",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:secret-management",
+      "target": "c:cofre-credenciais",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:secret-management",
+      "target": "c:rotacao-segredos",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:gestao-segredos-arquitetura",
+      "target": "c:cofre-credenciais",
+      "type": "abrange",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:cofre-credenciais",
+      "target": "c:secret-management",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:cofre-credenciais",
+      "target": "c:identidade-workload",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:cofre-credenciais",
+      "target": "c:secret-zero",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:gestao-segredos-arquitetura",
+      "target": "c:cofre-distribuido",
+      "type": "abrange",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:cofre-distribuido",
+      "target": "c:cofre-credenciais",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:cofre-distribuido",
+      "target": "c:raft",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:cofre-distribuido",
+      "target": "c:quorum",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:cofre-distribuido",
+      "target": "c:alta-disponibilidade",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:gestao-segredos-arquitetura",
+      "target": "c:segredos-estaticos",
+      "type": "abrange",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:segredos-estaticos",
+      "target": "c:cofre-credenciais",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:segredos-estaticos",
+      "target": "c:rotacao-segredos",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:segredos-estaticos",
+      "target": "c:revogacao-segredos",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:gestao-segredos-arquitetura",
+      "target": "c:segredos-dinamicos",
+      "type": "abrange",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:segredos-dinamicos",
+      "target": "c:cofre-credenciais",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:segredos-dinamicos",
+      "target": "c:lease-ttl",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:segredos-dinamicos",
+      "target": "c:revogacao-segredos",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:gestao-segredos-arquitetura",
+      "target": "c:rotacao-segredos",
+      "type": "abrange",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:rotacao-segredos",
+      "target": "c:segredos-estaticos",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:rotacao-segredos",
+      "target": "c:revogacao-segredos",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:gestao-segredos-arquitetura",
+      "target": "c:lease-ttl",
+      "type": "abrange",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:lease-ttl",
+      "target": "c:segredos-dinamicos",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:lease-ttl",
+      "target": "c:revogacao-segredos",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:gestao-segredos-arquitetura",
+      "target": "c:revogacao-segredos",
+      "type": "abrange",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:revogacao-segredos",
+      "target": "c:rotacao-segredos",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:revogacao-segredos",
+      "target": "c:lease-ttl",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:gestao-segredos-arquitetura",
+      "target": "c:identidade-workload",
+      "type": "abrange",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:identidade-workload",
+      "target": "c:identidade-agentes",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:identidade-workload",
+      "target": "c:autenticacao",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:identidade-workload",
+      "target": "c:autorizacao",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:gestao-segredos-arquitetura",
+      "target": "c:secret-injection",
+      "type": "abrange",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:secret-injection",
+      "target": "c:cofre-credenciais",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:secret-injection",
+      "target": "c:menor-privilegio",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:gestao-segredos-arquitetura",
+      "target": "c:secret-provider",
+      "type": "abrange",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:secret-provider",
+      "target": "c:cofre-credenciais",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:secret-provider",
+      "target": "c:adaptador-de-agentes",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:gestao-segredos-arquitetura",
+      "target": "c:bootstrap-trust",
+      "type": "abrange",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:bootstrap-trust",
+      "target": "c:secret-zero",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:bootstrap-trust",
+      "target": "c:identidade-workload",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:gestao-segredos-arquitetura",
+      "target": "c:raft",
+      "type": "abrange",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:raft",
+      "target": "c:quorum",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:raft",
+      "target": "c:alta-disponibilidade",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:gestao-segredos-arquitetura",
+      "target": "c:quorum",
+      "type": "abrange",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:quorum",
+      "target": "c:raft",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:quorum",
+      "target": "c:cofre-distribuido",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:gestao-segredos-arquitetura",
+      "target": "c:alta-disponibilidade",
+      "type": "abrange",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:alta-disponibilidade",
+      "target": "c:cofre-distribuido",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:alta-disponibilidade",
+      "target": "c:raft",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:gestao-segredos-arquitetura",
+      "target": "c:ai-gateway",
+      "type": "abrange",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:ai-gateway",
+      "target": "c:gateway",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:ai-gateway",
+      "target": "c:cofre-credenciais",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:ai-gateway",
+      "target": "c:roteamento",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:gestao-segredos-arquitetura",
+      "target": "c:api-gateway",
+      "type": "abrange",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:api-gateway",
+      "target": "c:gateway",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:api-gateway",
+      "target": "c:ai-gateway",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:api-gateway",
+      "target": "c:autorizacao",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:gestao-segredos-arquitetura",
+      "target": "c:secret-zero",
+      "type": "abrange",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:secret-zero",
+      "target": "c:bootstrap-trust",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:secret-zero",
+      "target": "c:identidade-workload",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:secret-zero",
+      "target": "c:cofre-credenciais",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:openbao",
+      "target": "cat:seguranca-e-governanca-de-agentes",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:openbao",
+      "target": "c:secret-management",
+      "type": "apoia",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:infisical",
+      "target": "cat:seguranca-e-governanca-de-agentes",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:infisical",
+      "target": "c:secret-management",
+      "type": "apoia",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:docker-compose-secrets",
+      "target": "cat:seguranca-e-governanca-de-agentes",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:docker-compose-secrets",
+      "target": "c:secret-management",
+      "type": "apoia",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:openbao",
+      "target": "c:cofre-distribuido",
+      "type": "pode_implementar",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:vault-hashicorp",
+      "target": "c:cofre-credenciais",
+      "type": "implementa",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:arquiteturas-capacidades",
+      "target": "c:gestao-segredos-arquitetura",
+      "type": "abrange",
       "provenance": "knowledge/registry.json",
       "status": "curadoria_didatica"
     }

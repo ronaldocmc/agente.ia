@@ -4033,6 +4033,169 @@
         "href": "laboratorios/paperclip-13/lab12/index.html",
         "kind": "laboratorio",
         "summary": "Simulação local e roteiro de execução supervisionada."
+      },
+      {
+        "id": "c:secret-management",
+        "label": "Gerenciamento de segredos",
+        "kind": "conceito",
+        "href": "conceito-secret-management.html",
+        "summary": "Disciplina que controla criação, armazenamento, distribuição, uso, rotação e revogação de informações sigilosas."
+      },
+      {
+        "id": "c:cofre-credenciais",
+        "label": "Cofre de credenciais (Credential Vault)",
+        "kind": "conceito",
+        "href": "conceito-cofre-credenciais.html",
+        "summary": "Serviço que protege e fornece segredos a identidades autorizadas."
+      },
+      {
+        "id": "c:cofre-distribuido",
+        "label": "Cofre distribuído",
+        "kind": "conceito",
+        "href": "conceito-cofre-distribuido.html",
+        "summary": "Serviço de segredos cuja própria infraestrutura utiliza múltiplos nós, com mecanismos de replicação e coordenação."
+      },
+      {
+        "id": "c:segredos-estaticos",
+        "label": "Segredos estáticos",
+        "kind": "conceito",
+        "href": "conceito-segredos-estaticos.html",
+        "summary": "Credenciais existentes no serviço de origem, armazenadas para recuperação autorizada."
+      },
+      {
+        "id": "c:segredos-dinamicos",
+        "label": "Segredos dinâmicos",
+        "kind": "conceito",
+        "href": "conceito-segredos-dinamicos.html",
+        "summary": "Credenciais criadas sob demanda para um serviço que suporta emissão e revogação."
+      },
+      {
+        "id": "c:rotacao-segredos",
+        "label": "Rotação de segredos",
+        "kind": "conceito",
+        "href": "conceito-rotacao-segredos.html",
+        "summary": "Substituição controlada de credenciais, reduzindo o período de exposição de um segredo."
+      },
+      {
+        "id": "c:lease-ttl",
+        "label": "Lease e TTL",
+        "kind": "conceito",
+        "href": "conceito-lease-ttl.html",
+        "summary": "Lease é um vínculo gerenciado com uma credencial ou autorização; TTL é seu prazo de validade."
+      },
+      {
+        "id": "c:revogacao-segredos",
+        "label": "Revogação de segredos",
+        "kind": "conceito",
+        "href": "conceito-revogacao-segredos.html",
+        "summary": "Invalidação de uma credencial ou autorização para impedir usos posteriores."
+      },
+      {
+        "id": "c:identidade-workload",
+        "label": "Workload Identity",
+        "kind": "conceito",
+        "href": "conceito-identidade-workload.html",
+        "summary": "Identidade verificável atribuída a uma aplicação, serviço ou execução, em vez de depender da identidade pessoal de um usuário."
+      },
+      {
+        "id": "c:secret-injection",
+        "label": "Secret Injection",
+        "kind": "conceito",
+        "href": "conceito-secret-injection.html",
+        "summary": "Disponibilização de um segredo ao componente autorizado durante a execução."
+      },
+      {
+        "id": "c:secret-provider",
+        "label": "Secret Provider",
+        "kind": "conceito",
+        "href": "conceito-secret-provider.html",
+        "summary": "Abstração de software responsável por recuperar segredos de uma origem configurada."
+      },
+      {
+        "id": "c:bootstrap-trust",
+        "label": "Bootstrap Trust",
+        "kind": "conceito",
+        "href": "conceito-bootstrap-trust.html",
+        "summary": "Estabelecimento da confiança inicial entre componentes antes da recuperação de credenciais."
+      },
+      {
+        "id": "c:raft",
+        "label": "Raft",
+        "kind": "conceito",
+        "href": "conceito-raft.html",
+        "summary": "Algoritmo de consenso para manter um log replicado entre nós, com eleição de líder e compromisso por maioria."
+      },
+      {
+        "id": "c:quorum",
+        "label": "Quórum",
+        "kind": "conceito",
+        "href": "conceito-quorum.html",
+        "summary": "Conjunto mínimo de participantes exigido para determinada decisão distribuída; em Raft, a maioria dos votantes."
+      },
+      {
+        "id": "c:alta-disponibilidade",
+        "label": "Alta disponibilidade",
+        "kind": "conceito",
+        "href": "conceito-alta-disponibilidade.html",
+        "summary": "Capacidade de manter ou recuperar um serviço dentro de objetivos definidos diante de falhas."
+      },
+      {
+        "id": "c:ai-gateway",
+        "label": "AI Gateway",
+        "kind": "conceito",
+        "href": "conceito-ai-gateway.html",
+        "summary": "Componente intermediário especializado em acesso a modelos e serviços de inferência."
+      },
+      {
+        "id": "c:api-gateway",
+        "label": "API Gateway",
+        "kind": "conceito",
+        "href": "conceito-api-gateway.html",
+        "summary": "Ponto de entrada e encaminhamento de chamadas a APIs autorizadas."
+      },
+      {
+        "id": "c:secret-zero",
+        "label": "Secret Zero",
+        "kind": "conceito",
+        "href": "conceito-secret-zero.html",
+        "summary": "Problema de proteger a credencial ou identidade inicial que permite acessar um gerenciador de segredos."
+      },
+      {
+        "id": "t:openbao",
+        "label": "OpenBao",
+        "kind": "tecnologia",
+        "href": "fichas/openbao.html",
+        "cat": "Tecnologias",
+        "catId": "cat:seguranca-e-governanca-de-agentes",
+        "summary": "Serviço de gerenciamento de segredos, políticas, mecanismos de autenticação e armazenamento integrado. Verificar suporte dos plugins, edição e versão.",
+        "maturity": "não avaliada experimentalmente"
+      },
+      {
+        "id": "t:infisical",
+        "label": "Infisical",
+        "kind": "tecnologia",
+        "href": "fichas/infisical.html",
+        "cat": "Tecnologias",
+        "catId": "cat:seguranca-e-governanca-de-agentes",
+        "summary": "Plataforma de gerenciamento centralizado de segredos e identidades de máquina; recursos e disponibilidade dependem da edição e implantação.",
+        "maturity": "não avaliada experimentalmente"
+      },
+      {
+        "id": "t:docker-compose-secrets",
+        "label": "Docker Compose Secrets",
+        "kind": "tecnologia",
+        "href": "fichas/docker-compose-secrets.html",
+        "cat": "Tecnologias",
+        "catId": "cat:seguranca-e-governanca-de-agentes",
+        "summary": "Mecanismo de disponibilização de segredos por arquivos montados em containers; não constitui por si só um cofre distribuído.",
+        "maturity": "não avaliada experimentalmente"
+      },
+      {
+        "id": "c:gestao-segredos-arquitetura",
+        "label": "Gestão de segredos — arquitetura",
+        "kind": "conceito",
+        "href": "gestao-segredos.html",
+        "summary": "Guia de arquitetura, identidade e disponibilidade."
       }
     ],
     "edges": [
@@ -6205,6 +6368,371 @@
         "source": "l:paperclip-12",
         "target": "s:escritorio",
         "relation": "exemplifica"
+      },
+      {
+        "source": "c:gestao-segredos-arquitetura",
+        "target": "c:secret-management",
+        "relation": "abrange"
+      },
+      {
+        "source": "c:secret-management",
+        "target": "c:gestao-credenciais",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:secret-management",
+        "target": "c:cofre-credenciais",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:secret-management",
+        "target": "c:rotacao-segredos",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:gestao-segredos-arquitetura",
+        "target": "c:cofre-credenciais",
+        "relation": "abrange"
+      },
+      {
+        "source": "c:cofre-credenciais",
+        "target": "c:secret-management",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:cofre-credenciais",
+        "target": "c:identidade-workload",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:cofre-credenciais",
+        "target": "c:secret-zero",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:gestao-segredos-arquitetura",
+        "target": "c:cofre-distribuido",
+        "relation": "abrange"
+      },
+      {
+        "source": "c:cofre-distribuido",
+        "target": "c:cofre-credenciais",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:cofre-distribuido",
+        "target": "c:raft",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:cofre-distribuido",
+        "target": "c:quorum",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:cofre-distribuido",
+        "target": "c:alta-disponibilidade",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:gestao-segredos-arquitetura",
+        "target": "c:segredos-estaticos",
+        "relation": "abrange"
+      },
+      {
+        "source": "c:segredos-estaticos",
+        "target": "c:cofre-credenciais",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:segredos-estaticos",
+        "target": "c:rotacao-segredos",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:segredos-estaticos",
+        "target": "c:revogacao-segredos",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:gestao-segredos-arquitetura",
+        "target": "c:segredos-dinamicos",
+        "relation": "abrange"
+      },
+      {
+        "source": "c:segredos-dinamicos",
+        "target": "c:cofre-credenciais",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:segredos-dinamicos",
+        "target": "c:lease-ttl",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:segredos-dinamicos",
+        "target": "c:revogacao-segredos",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:gestao-segredos-arquitetura",
+        "target": "c:rotacao-segredos",
+        "relation": "abrange"
+      },
+      {
+        "source": "c:rotacao-segredos",
+        "target": "c:segredos-estaticos",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:rotacao-segredos",
+        "target": "c:revogacao-segredos",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:gestao-segredos-arquitetura",
+        "target": "c:lease-ttl",
+        "relation": "abrange"
+      },
+      {
+        "source": "c:lease-ttl",
+        "target": "c:segredos-dinamicos",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:lease-ttl",
+        "target": "c:revogacao-segredos",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:gestao-segredos-arquitetura",
+        "target": "c:revogacao-segredos",
+        "relation": "abrange"
+      },
+      {
+        "source": "c:revogacao-segredos",
+        "target": "c:rotacao-segredos",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:revogacao-segredos",
+        "target": "c:lease-ttl",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:gestao-segredos-arquitetura",
+        "target": "c:identidade-workload",
+        "relation": "abrange"
+      },
+      {
+        "source": "c:identidade-workload",
+        "target": "c:identidade-agentes",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:identidade-workload",
+        "target": "c:autenticacao",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:identidade-workload",
+        "target": "c:autorizacao",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:gestao-segredos-arquitetura",
+        "target": "c:secret-injection",
+        "relation": "abrange"
+      },
+      {
+        "source": "c:secret-injection",
+        "target": "c:cofre-credenciais",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:secret-injection",
+        "target": "c:menor-privilegio",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:gestao-segredos-arquitetura",
+        "target": "c:secret-provider",
+        "relation": "abrange"
+      },
+      {
+        "source": "c:secret-provider",
+        "target": "c:cofre-credenciais",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:secret-provider",
+        "target": "c:adaptador-de-agentes",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:gestao-segredos-arquitetura",
+        "target": "c:bootstrap-trust",
+        "relation": "abrange"
+      },
+      {
+        "source": "c:bootstrap-trust",
+        "target": "c:secret-zero",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:bootstrap-trust",
+        "target": "c:identidade-workload",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:gestao-segredos-arquitetura",
+        "target": "c:raft",
+        "relation": "abrange"
+      },
+      {
+        "source": "c:raft",
+        "target": "c:quorum",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:raft",
+        "target": "c:alta-disponibilidade",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:gestao-segredos-arquitetura",
+        "target": "c:quorum",
+        "relation": "abrange"
+      },
+      {
+        "source": "c:quorum",
+        "target": "c:raft",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:quorum",
+        "target": "c:cofre-distribuido",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:gestao-segredos-arquitetura",
+        "target": "c:alta-disponibilidade",
+        "relation": "abrange"
+      },
+      {
+        "source": "c:alta-disponibilidade",
+        "target": "c:cofre-distribuido",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:alta-disponibilidade",
+        "target": "c:raft",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:gestao-segredos-arquitetura",
+        "target": "c:ai-gateway",
+        "relation": "abrange"
+      },
+      {
+        "source": "c:ai-gateway",
+        "target": "c:gateway",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:ai-gateway",
+        "target": "c:cofre-credenciais",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:ai-gateway",
+        "target": "c:roteamento",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:gestao-segredos-arquitetura",
+        "target": "c:api-gateway",
+        "relation": "abrange"
+      },
+      {
+        "source": "c:api-gateway",
+        "target": "c:gateway",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:api-gateway",
+        "target": "c:ai-gateway",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:api-gateway",
+        "target": "c:autorizacao",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:gestao-segredos-arquitetura",
+        "target": "c:secret-zero",
+        "relation": "abrange"
+      },
+      {
+        "source": "c:secret-zero",
+        "target": "c:bootstrap-trust",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:secret-zero",
+        "target": "c:identidade-workload",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:secret-zero",
+        "target": "c:cofre-credenciais",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "t:openbao",
+        "target": "cat:seguranca-e-governanca-de-agentes",
+        "relation": "classificado em"
+      },
+      {
+        "source": "t:openbao",
+        "target": "c:secret-management",
+        "relation": "apoia"
+      },
+      {
+        "source": "t:infisical",
+        "target": "cat:seguranca-e-governanca-de-agentes",
+        "relation": "classificado em"
+      },
+      {
+        "source": "t:infisical",
+        "target": "c:secret-management",
+        "relation": "apoia"
+      },
+      {
+        "source": "t:docker-compose-secrets",
+        "target": "cat:seguranca-e-governanca-de-agentes",
+        "relation": "classificado em"
+      },
+      {
+        "source": "t:docker-compose-secrets",
+        "target": "c:secret-management",
+        "relation": "apoia"
+      },
+      {
+        "source": "t:openbao",
+        "target": "c:cofre-distribuido",
+        "relation": "pode implementar"
+      },
+      {
+        "source": "t:vault-hashicorp",
+        "target": "c:cofre-credenciais",
+        "relation": "implementa"
+      },
+      {
+        "source": "c:arquiteturas-capacidades",
+        "target": "c:gestao-segredos-arquitetura",
+        "relation": "abrange"
       }
     ],
     "version": "integrada-automacao",
@@ -8521,6 +9049,116 @@
       "title": "Paperclip · Lab 12 — Projeto integrador — Escritório Virtual",
       "url": "laboratorios/paperclip-13/lab12/index.html",
       "type": "Laboratório"
+    },
+    {
+      "title": "Gerenciamento de segredos",
+      "url": "conceito-secret-management.html",
+      "type": "Conceito"
+    },
+    {
+      "title": "Cofre de credenciais (Credential Vault)",
+      "url": "conceito-cofre-credenciais.html",
+      "type": "Conceito"
+    },
+    {
+      "title": "Cofre distribuído",
+      "url": "conceito-cofre-distribuido.html",
+      "type": "Conceito"
+    },
+    {
+      "title": "Segredos estáticos",
+      "url": "conceito-segredos-estaticos.html",
+      "type": "Conceito"
+    },
+    {
+      "title": "Segredos dinâmicos",
+      "url": "conceito-segredos-dinamicos.html",
+      "type": "Conceito"
+    },
+    {
+      "title": "Rotação de segredos",
+      "url": "conceito-rotacao-segredos.html",
+      "type": "Conceito"
+    },
+    {
+      "title": "Lease e TTL",
+      "url": "conceito-lease-ttl.html",
+      "type": "Conceito"
+    },
+    {
+      "title": "Revogação de segredos",
+      "url": "conceito-revogacao-segredos.html",
+      "type": "Conceito"
+    },
+    {
+      "title": "Workload Identity",
+      "url": "conceito-identidade-workload.html",
+      "type": "Conceito"
+    },
+    {
+      "title": "Secret Injection",
+      "url": "conceito-secret-injection.html",
+      "type": "Conceito"
+    },
+    {
+      "title": "Secret Provider",
+      "url": "conceito-secret-provider.html",
+      "type": "Conceito"
+    },
+    {
+      "title": "Bootstrap Trust",
+      "url": "conceito-bootstrap-trust.html",
+      "type": "Conceito"
+    },
+    {
+      "title": "Raft",
+      "url": "conceito-raft.html",
+      "type": "Conceito"
+    },
+    {
+      "title": "Quórum",
+      "url": "conceito-quorum.html",
+      "type": "Conceito"
+    },
+    {
+      "title": "Alta disponibilidade",
+      "url": "conceito-alta-disponibilidade.html",
+      "type": "Conceito"
+    },
+    {
+      "title": "AI Gateway",
+      "url": "conceito-ai-gateway.html",
+      "type": "Conceito"
+    },
+    {
+      "title": "API Gateway",
+      "url": "conceito-api-gateway.html",
+      "type": "Conceito"
+    },
+    {
+      "title": "Secret Zero",
+      "url": "conceito-secret-zero.html",
+      "type": "Conceito"
+    },
+    {
+      "title": "OpenBao",
+      "url": "fichas/openbao.html",
+      "type": "Ficha tecnológica"
+    },
+    {
+      "title": "Infisical",
+      "url": "fichas/infisical.html",
+      "type": "Ficha tecnológica"
+    },
+    {
+      "title": "Docker Compose Secrets",
+      "url": "fichas/docker-compose-secrets.html",
+      "type": "Ficha tecnológica"
+    },
+    {
+      "title": "Gestão de segredos — arquitetura",
+      "url": "gestao-segredos.html",
+      "type": "Conceito"
     }
   ]
 }
