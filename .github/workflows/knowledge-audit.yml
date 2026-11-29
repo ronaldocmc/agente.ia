@@ -24,6 +24,13 @@ jobs:
           node --check assets/base-semantica.js
       - name: Test Paperclip deterministic labs
         run: python laboratorios/paperclip-13/simular.py --all
+      - name: Test OpenBao deterministic labs
+        run: |
+          python -m unittest discover -s laboratorios/openbao -p 'test_*.py' -v
+          python laboratorios/openbao/simular.py --all
+          python -m py_compile laboratorios/openbao/cliente.py
+      - name: Package OpenBao materials
+        run: python scripts/package_openbao.py
       - name: Package Paperclip materials
         run: python scripts/package_paperclip.py
       - name: Build knowledge inventory
@@ -37,3 +44,4 @@ jobs:
             assets/knowledge-index.json
             knowledge/audit.json
             laboratorios/paperclip-13/kit-laboratorios.zip
+            laboratorios/openbao/kit-laboratorios.zip
