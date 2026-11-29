@@ -49,11 +49,19 @@ def main():
             target=(ROOT/rel).parent/unquote(u.path)
             if target.is_dir(): target=target/"index.html"
             if not target.exists(): broken.append({"source":rel,"href":href})
+    graph_path=ROOT/"assets/grafo-data.js"
+    graph=json.loads(graph_path.read_text(encoding="utf-8").split("=",1)[1].strip().rstrip(";"))
+    nodes=graph["nodes"]; edges=graph["edges"]; ids={n["id"] for n in nodes}
+    duplicate_nodes=len(nodes)-len(ids)
+    dangling=[e for e in edges if e["source"] not in ids or e["target"] not in ids]
+    graph_pages={n.get("href","").split("#")[0] for n in nodes}
+    missing_graph=[e["url"] for e in entries if e["type"] in {"Conceito","Tecnologia"} and e["url"] not in graph_pages and not any(n["id"]==("c:"+Path(e["url"]).stem.removeprefix("conceito-") if e["type"]=="Conceito" else "t:"+Path(e["url"]).stem) for n in nodes)]
+    graph_audit={"nodes":len(nodes),"edges":len(edges),"duplicate_ids":duplicate_nodes,"dangling_edges":dangling,"unindexed_concepts_and_technologies":missing_graph}
     counts={}
     for e in entries: counts[e["type"]]=counts.get(e["type"],0)+1
     data={"version":1,"entries":entries,"groups":config["groups"],"counts":counts}
     (ROOT/"assets/knowledge-index.json").write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    (ROOT/"knowledge/audit.json").write_text(json.dumps({"counts":counts,"missing_navigation":missing,"broken_relative_links":broken},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    print(json.dumps({"counts":counts,"missing_navigation":missing,"broken_relative_links":len(broken)},ensure_ascii=False))
-    if missing or (args.strict and broken): raise SystemExit(1)
+    (ROOT/"knowledge/audit.json").write_text(json.dumps({"counts":counts,"missing_navigation":missing,"broken_relative_links":broken,"graph":graph_audit},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    print(json.dumps({"counts":counts,"missing_navigation":missing,"broken_relative_links":len(broken),"graph_nodes":len(nodes),"graph_edges":len(edges),"missing_graph":len(missing_graph)},ensure_ascii=False))
+    if missing or duplicate_nodes or dangling or (args.strict and (broken or missing_graph)): raise SystemExit(1)
 if __name__=="__main__": main()
