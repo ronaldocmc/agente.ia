@@ -1,0 +1,5 @@
+# Instale em ambiente virtual descartável; registre pip freeze após validação.
+pydantic-ai
+agno
+langgraph
+ollama
