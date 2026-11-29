@@ -4783,6 +4783,20 @@
         "kind": "laboratorio",
         "href": "laboratorios/vault/index.html",
         "summary": "Trilha complementar de formação e integração."
+      },
+      {
+        "id": "l:vault-comparativo",
+        "label": "Vault — bancada comparativa de integrações MCP e agentes",
+        "kind": "laboratorio",
+        "href": "laboratorios/vault/comparativo.html",
+        "summary": "Simulação de expectativas em oito modalidades; não mede desempenho nem comprova homologação."
+      },
+      {
+        "id": "l:vault-implantacao",
+        "label": "Vault — implantação em servidor independente",
+        "kind": "laboratorio",
+        "href": "laboratorios/vault/implantacao-independente.html",
+        "summary": "Roteiro de dois servidores privados, TLS, AppRole, isolamento e critérios de homologação."
       }
     ],
     "edges": [
@@ -8130,6 +8144,46 @@
         "source": "p:unesp-ia-vault",
         "target": "l:vault-trilha",
         "relation": "estudado em"
+      },
+      {
+        "source": "l:vault-trilha",
+        "target": "l:vault-comparativo",
+        "relation": "inclui"
+      },
+      {
+        "source": "l:vault-comparativo",
+        "target": "t:mcp",
+        "relation": "usa como referência"
+      },
+      {
+        "source": "l:vault-comparativo",
+        "target": "l:vault-10",
+        "relation": "complementa"
+      },
+      {
+        "source": "l:vault-comparativo",
+        "target": "l:vault-06",
+        "relation": "complementa"
+      },
+      {
+        "source": "l:vault-trilha",
+        "target": "l:vault-implantacao",
+        "relation": "inclui"
+      },
+      {
+        "source": "l:vault-implantacao",
+        "target": "l:vault-16",
+        "relation": "complementa"
+      },
+      {
+        "source": "l:vault-implantacao",
+        "target": "t:openbao",
+        "relation": "usa como referência"
+      },
+      {
+        "source": "p:unesp-ia-vault",
+        "target": "l:vault-implantacao",
+        "relation": "estudado em"
       }
     ],
     "version": "integrada-automacao",
@@ -10945,6 +10999,16 @@
     {
       "title": "unesp.IA Vault — 16 laboratórios",
       "url": "laboratorios/vault/index.html",
+      "type": "Laboratório"
+    },
+    {
+      "title": "Vault — bancada comparativa de integrações MCP e agentes",
+      "url": "laboratorios/vault/comparativo.html",
+      "type": "Laboratório"
+    },
+    {
+      "title": "Vault — implantação em servidor independente",
+      "url": "laboratorios/vault/implantacao-independente.html",
       "type": "Laboratório"
     }
   ]

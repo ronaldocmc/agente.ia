@@ -12703,6 +12703,20 @@
       "label": "unesp.IA Vault — 16 laboratórios",
       "href": "laboratorios/vault/index.html",
       "area": "Integração do grafo"
+    },
+    {
+      "id": "l:vault-comparativo",
+      "type": "laboratorio",
+      "label": "Vault — bancada comparativa de integrações MCP e agentes",
+      "href": "laboratorios/vault/comparativo.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "l:vault-implantacao",
+      "type": "laboratorio",
+      "label": "Vault — implantação em servidor independente",
+      "href": "laboratorios/vault/implantacao-independente.html",
+      "area": "Integração do grafo"
     }
   ],
   "relations": [
@@ -29208,6 +29222,62 @@
     {
       "source": "p:unesp-ia-vault",
       "target": "l:vault-trilha",
+      "type": "estudado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:vault-trilha",
+      "target": "l:vault-comparativo",
+      "type": "inclui",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:vault-comparativo",
+      "target": "t:mcp",
+      "type": "usa_como_referencia",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:vault-comparativo",
+      "target": "l:vault-10",
+      "type": "complementa",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:vault-comparativo",
+      "target": "l:vault-06",
+      "type": "complementa",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:vault-trilha",
+      "target": "l:vault-implantacao",
+      "type": "inclui",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:vault-implantacao",
+      "target": "l:vault-16",
+      "type": "complementa",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:vault-implantacao",
+      "target": "t:openbao",
+      "type": "usa_como_referencia",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "p:unesp-ia-vault",
+      "target": "l:vault-implantacao",
       "type": "estudado_em",
       "provenance": "knowledge/registry.json",
       "status": "curadoria_didatica"

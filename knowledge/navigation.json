@@ -73,6 +73,8 @@
         "expansao-tecnologica.html",
         "gestao-segredos.html",
         "unesp-ia-vault.html",
+        "laboratorios/vault/comparativo.html",
+        "laboratorios/vault/implantacao-independente.html",
         "agentes-producao.html",
         "implantacao-custos.html"
       ]
@@ -127,6 +129,14 @@
     "formacao-individual-13.html": {
       "type": "Laboratório",
       "title": "Paperclip — tutorial guiado"
+    },
+    "laboratorios/vault/comparativo.html": {
+      "type": "Laboratório",
+      "title": "Vault — bancada comparativa de integrações MCP e agentes"
+    },
+    "laboratorios/vault/implantacao-independente.html": {
+      "type": "Laboratório",
+      "title": "Vault — implantação em servidor independente"
     }
   },
   "labels": {
@@ -184,6 +194,8 @@
     "laboratorios/paperclip-13/index.html": "Paperclip — 12 laboratórios",
     "gestao-segredos.html": "Gestão de segredos e credenciais",
     "agentes-voz.html": "Agentes de voz e comunicação multimodal",
-    "unesp-ia-vault.html": "unesp.IA Vault — estudo de caso"
+    "unesp-ia-vault.html": "unesp.IA Vault — estudo de caso",
+    "laboratorios/vault/comparativo.html": "Vault — bancada comparativa de integrações MCP e agentes",
+    "laboratorios/vault/implantacao-independente.html": "Vault — implantação em servidor independente"
   }
 }
