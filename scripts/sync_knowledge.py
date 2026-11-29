@@ -19,5 +19,11 @@ def main():
     m=re.search(r"const index=(\[[\s\S]*?\]);",old);assert m
     if a.check: assert json.loads(m.group(1))==data["search"],"Busca desatualizada"
     else: path.write_text(old[:m.start(1)]+json.dumps(data["search"],ensure_ascii=False,separators=(",",":"))+old[m.end(1):],encoding="utf-8")
+    cfg=json.loads((ROOT/"knowledge/navigation.json").read_text(encoding="utf-8"))
+    groups=[{"label":g["label"],"links":[{"url":u,"title":cfg["labels"].get(u,u)} for u in g["paths"]]} for g in cfg["groups"]]
+    old=path.read_text(encoding="utf-8")
+    m=re.search(r"const sharedNavigation=(\[[\s\S]*?\]);",old);assert m
+    if a.check: assert json.loads(m.group(1))==groups,"Navegação desatualizada"
+    else: path.write_text(old[:m.start(1)]+json.dumps(groups,ensure_ascii=False,separators=(",",":"))+old[m.end(1):],encoding="utf-8")
     print(f"{len(ids)} nós; {len(g['edges'])} relações; {len(data['search'])} entradas de busca")
 if __name__=="__main__": main()
