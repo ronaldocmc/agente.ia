@@ -21,7 +21,7 @@ bao kv put secret/agenteia-lab/fctia api_key=agenteia-lab-sintetico
 bao policy write agenteia-lab-read policy.hcl
 bao token create -policy=agenteia-lab-read -no-default-policy -ttl=15m
 ```
-Transfira o token por mecanismo seguro para o ambiente **somente do processo backend**, não ao agente, ao prompt, à skill, ao histórico de comandos ou ao n8n. Em Bash local, use `read -rs BAO_TOKEN; export BAO_TOKEN`, inicie `python backend.py --mode openbao` e remova a variável da sessão após parar o processo. Não utilize token administrativo. O modo OpenBao não faz fallback para demo. Troque a credencial sintética por outro valor e confirme DENIED; revogue o token em sessão administrativa e confirme DENIED. Pare o cofre e confirme UNAVAILABLE. Ao concluir revogue o token e descarte o ambiente. HTTPS é obrigatório fora de loopback; use CA confiável. Este laboratório não cobre AppRole/renovação, tratados nas práticas existentes.
+Transfira o token por mecanismo seguro para o ambiente **somente do processo backend**, não ao agente, ao prompt, à skill, ao histórico de comandos ou ao n8n. Em Bash local, use `read -rs BAO_TOKEN; export BAO_TOKEN`, inicie `python backend.py --mode openbao` e remova a variável da sessão após parar o processo. Não utilize token administrativo. O modo OpenBao não faz fallback para demo. Troque a credencial sintética por outro valor e confirme DENIED; revogue o token em sessão administrativa e confirme DENIED. Pare o cofre e confirme UNAVAILABLE. Ao concluir revogue o token e descarte o ambiente. HTTPS é obrigatório fora de loopback; use CA confiável. Para AppRole e renovação, utilize o modo approle descrito em [OPERACAO.md](OPERACAO.md).
 
 ## LAB07 n8n
 Execute n8n local no mesmo namespace de rede (não n8n Cloud). Importe workflow-n8n.json ou crie Manual Trigger → HTTP Request GET http://127.0.0.1:8765/consulta. Não adicione token Vault. Execute e verifique status; com backend parado, o nó HTTP deve falhar. Em Docker comum, localhost é o próprio contêiner: não publique a porta do backend para contornar isso. Use laboratório local isolado ou planeje rede e autenticação em exercício separado.
@@ -43,3 +43,6 @@ Copie o SKILL.md específico para um diretório de skills de teste conforme a ve
 
 ## Evidências
 Registre versões, modo, operação, resultado esperado/observado, teste nominal/negativo, tempo, presença de tool call e revisão redigida de logs, prompts e estados. Não capture valores de credenciais. Testes unitários não comprovam isolamento real, funcionamento de framework ou homologação institucional. Estado inicial: código proposto para execução e validação local.
+
+## Ciclo de vida e comparação
+Veja [OPERACAO.md](OPERACAO.md) para AppRole, renovação sob demanda, revogação, rotação e auditoria, e [PROTOCOLO.md](PROTOCOLO.md) para o plano de experimentação. Registre resultados em [resultados.csv](resultados.csv). Execute `python -m unittest -v test_backend test_lifecycle`.
