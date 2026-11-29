@@ -45,10 +45,17 @@ def main():
     for rel,page in pages.items():
         for href in page.links:
             u=urlsplit(href)
-            if u.scheme or u.netloc or not u.path or u.path.startswith("/"): continue
+            if u.scheme or u.netloc or u.path.startswith("/"): continue
+            if not u.path:
+                if u.fragment and unquote(u.fragment) not in page.ids: broken.append({"source":rel,"href":href,"reason":"anchor"})
+                continue
             target=(ROOT/rel).parent/unquote(u.path)
             if target.is_dir(): target=target/"index.html"
-            if not target.exists(): broken.append({"source":rel,"href":href})
+            if not target.exists(): broken.append({"source":rel,"href":href,"reason":"missing"})
+            elif u.fragment and target.suffix==".html":
+                try: target_rel=target.resolve().relative_to(ROOT).as_posix()
+                except ValueError: continue
+                if target_rel in pages and unquote(u.fragment) not in pages[target_rel].ids: broken.append({"source":rel,"href":href,"reason":"anchor"})
     graph_path=ROOT/"assets/grafo-data.js"
     graph=json.loads(graph_path.read_text(encoding="utf-8").split("=",1)[1].strip().rstrip(";"))
     nodes=graph["nodes"]; edges=graph["edges"]; ids={n["id"] for n in nodes}

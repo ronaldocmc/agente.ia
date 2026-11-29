@@ -1,3 +1,10 @@
-# Base de conhecimento — etapa inicial
+# Base de conhecimento do Agente.IA
 
-`navigation.json` registra grupos e correções editoriais. `python3 scripts/build_knowledge.py` inventaria páginas HTML, gera `assets/knowledge-index.json` e `knowledge/audit.json`. O modo `--strict` também reprova links relativos ausentes. A auditoria não valida âncoras, links externos nem equivalência semântica. Nesta fase, o grafo e a base semântica existentes permanecem intactos. A fonte editorial dos relacionamentos será migrada em etapa posterior. Não confundir presença de página com validação experimental.
+O registro editorial `registry.json` concentra as relações curadas do grafo e os metadados de pesquisa. `navigation.json` contém os grupos de navegação. Execute:
+
+    python scripts/sync_knowledge.py
+    python scripts/package_paperclip.py
+    python scripts/build_knowledge.py
+    python laboratorios/paperclip-13/simular.py --all
+
+O catálogo e a Wiki exibem índices derivados do grafo, preservando os textos editoriais. A busca possui fallback estático e pode complementar o índice com o inventário HTML publicado. O modo --check verifica divergência entre registro e arquivos gerados. A auditoria verifica links relativos, âncoras, IDs do grafo, relações e cobertura. O modo --strict também reprova links ausentes e lacunas de cobertura. O workflow produz o ZIP e o inventário como artefatos; publicação no Pages exige que os arquivos gerados sejam incluídos na implantação. A base semântica histórica e as relações científicas ainda requerem migração e curadoria. A presença de uma entidade não comprova validação experimental.

@@ -13,6 +13,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Check generated knowledge views
+        run: python scripts/sync_knowledge.py --check
+      - name: Test Paperclip deterministic labs
+        run: python laboratorios/paperclip-13/simular.py --all
+      - name: Package Paperclip materials
+        run: python scripts/package_paperclip.py
       - name: Build knowledge inventory
         run: python scripts/build_knowledge.py
       - name: Upload knowledge audit
@@ -23,3 +29,4 @@ jobs:
           path: |
             assets/knowledge-index.json
             knowledge/audit.json
+            laboratorios/paperclip-13/kit-laboratorios.zip
