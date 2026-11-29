@@ -4280,6 +4280,238 @@
         "label": "OpenBao · Lab 12 — Projeto integrador multiaplicação",
         "href": "laboratorios/openbao/lab12/index.html",
         "summary": "Roteiro técnico e baseline local; execução real pendente."
+      },
+      {
+        "id": "c:stt",
+        "label": "STT / ASR — reconhecimento de fala",
+        "kind": "conceito",
+        "href": "conceito-stt.html",
+        "summary": "Converte sinais de fala em texto e, conforme o sistema, marcas temporais e confiança."
+      },
+      {
+        "id": "c:tts",
+        "label": "TTS — síntese de fala",
+        "kind": "conceito",
+        "href": "conceito-tts.html",
+        "summary": "Transforma texto em sinal de áudio sintetizado."
+      },
+      {
+        "id": "c:vad",
+        "label": "VAD — detecção de atividade vocal",
+        "kind": "conceito",
+        "href": "conceito-vad.html",
+        "summary": "Identifica segmentos de provável fala em uma sequência de áudio."
+      },
+      {
+        "id": "c:speech-to-speech",
+        "label": "Speech-to-Speech",
+        "kind": "conceito",
+        "href": "conceito-speech-to-speech.html",
+        "summary": "Processamento de voz que recebe e produz áudio, podendo usar um modelo nativo ou um pipeline composto."
+      },
+      {
+        "id": "c:streaming-audio",
+        "label": "Streaming de áudio",
+        "kind": "conceito",
+        "href": "conceito-streaming-audio.html",
+        "summary": "Transferência e processamento de áudio em partes sucessivas durante uma sessão."
+      },
+      {
+        "id": "c:webrtc",
+        "label": "WebRTC",
+        "kind": "conceito",
+        "href": "conceito-webrtc.html",
+        "summary": "Conjunto de tecnologias para comunicação de mídia e dados em tempo real, com negociação, segurança e controle de transporte."
+      },
+      {
+        "id": "c:websocket-audio",
+        "label": "WebSocket para áudio",
+        "kind": "conceito",
+        "href": "conceito-websocket-audio.html",
+        "summary": "Canal bidirecional persistente que pode transportar frames de áudio e eventos de uma aplicação."
+      },
+      {
+        "id": "c:turn-taking",
+        "label": "Turn-taking — gestão de turnos",
+        "kind": "conceito",
+        "href": "conceito-turn-taking.html",
+        "summary": "Coordenação de quando usuário e agente podem falar e quando uma fala deve ser considerada concluída."
+      },
+      {
+        "id": "c:barge-in",
+        "label": "Barge-in — interrupção de fala",
+        "kind": "conceito",
+        "href": "conceito-barge-in.html",
+        "summary": "Capacidade de interromper a reprodução do agente quando chega nova fala relevante do usuário."
+      },
+      {
+        "id": "c:latencia-voz",
+        "label": "Latência conversacional",
+        "kind": "conceito",
+        "href": "conceito-latencia-voz.html",
+        "summary": "Tempo entre eventos definidos da conversa, como fim da fala do usuário e primeiro áudio da resposta."
+      },
+      {
+        "id": "c:cancelamento-eco",
+        "label": "Cancelamento de eco acústico",
+        "kind": "conceito",
+        "href": "conceito-cancelamento-eco.html",
+        "summary": "Redução do áudio reproduzido que retorna ao microfone e interfere no reconhecimento."
+      },
+      {
+        "id": "c:voice-gateway",
+        "label": "Voice Gateway",
+        "kind": "conceito",
+        "href": "conceito-voice-gateway.html",
+        "summary": "Abstração arquitetural para disponibilizar serviços de reconhecimento, síntese e sessões de voz a aplicações autorizadas."
+      },
+      {
+        "id": "c:wer",
+        "label": "WER — Word Error Rate",
+        "kind": "conceito",
+        "href": "conceito-wer.html",
+        "summary": "Taxa de erro de palavras: substituições, inserções e exclusões divididas pelo número de palavras da referência."
+      },
+      {
+        "id": "c:audio-consentimento",
+        "label": "Privacidade e consentimento de áudio",
+        "kind": "conceito",
+        "href": "conceito-audio-consentimento.html",
+        "summary": "Controles de captura, finalidade, transparência, base legal, retenção e acesso a registros de voz."
+      },
+      {
+        "id": "t:whisper-cpp",
+        "label": "whisper.cpp",
+        "kind": "tecnologia",
+        "href": "fichas/whisper-cpp.html",
+        "cat": "Tecnologias",
+        "catId": "cat:multimodalidade-e-canais",
+        "summary": "Implementação de inferência Whisper em C/C++; transcrição local conforme modelo e hardware.",
+        "maturity": "não avaliada experimentalmente"
+      },
+      {
+        "id": "t:vosk",
+        "label": "Vosk",
+        "kind": "tecnologia",
+        "href": "fichas/vosk.html",
+        "cat": "Tecnologias",
+        "catId": "cat:multimodalidade-e-canais",
+        "summary": "Reconhecimento de fala offline e streaming, com modelos por idioma; avaliar qualidade em português.",
+        "maturity": "não avaliada experimentalmente"
+      },
+      {
+        "id": "t:silero-vad",
+        "label": "Silero VAD",
+        "kind": "tecnologia",
+        "href": "fichas/silero-vad.html",
+        "cat": "Tecnologias",
+        "catId": "cat:multimodalidade-e-canais",
+        "summary": "Detecção de atividade vocal; componente de segmentação, não transcrição.",
+        "maturity": "não avaliada experimentalmente"
+      },
+      {
+        "id": "t:webrtc-vad",
+        "label": "WebRTC VAD",
+        "kind": "tecnologia",
+        "href": "fichas/webrtc-vad.html",
+        "cat": "Tecnologias",
+        "catId": "cat:multimodalidade-e-canais",
+        "summary": "Detector de atividade vocal com requisitos de formato e tamanho de frame específicos da implementação.",
+        "maturity": "não avaliada experimentalmente"
+      },
+      {
+        "id": "t:kokoro",
+        "label": "Kokoro TTS",
+        "kind": "tecnologia",
+        "href": "fichas/kokoro.html",
+        "cat": "Tecnologias",
+        "catId": "cat:multimodalidade-e-canais",
+        "summary": "Modelo de síntese de fala; verificar idiomas, vozes, licença e hardware da implementação selecionada.",
+        "maturity": "não avaliada experimentalmente"
+      },
+      {
+        "id": "t:coqui-tts",
+        "label": "Coqui TTS",
+        "kind": "tecnologia",
+        "href": "fichas/coqui-tts.html",
+        "cat": "Tecnologias",
+        "catId": "cat:multimodalidade-e-canais",
+        "summary": "Ecossistema de síntese de fala; verificar manutenção da distribuição, modelos, licenças e idiomas.",
+        "maturity": "não avaliada experimentalmente"
+      },
+      {
+        "id": "t:openai-realtime",
+        "label": "OpenAI Realtime",
+        "kind": "tecnologia",
+        "href": "fichas/openai-realtime.html",
+        "cat": "Tecnologias",
+        "catId": "cat:multimodalidade-e-canais",
+        "summary": "Serviço de interação multimodal em tempo real; verificar modelos, custos, transporte e autorização no backend.",
+        "maturity": "não avaliada experimentalmente"
+      },
+      {
+        "id": "t:gemini-live",
+        "label": "Gemini Live",
+        "kind": "tecnologia",
+        "href": "fichas/gemini-live.html",
+        "cat": "Tecnologias",
+        "catId": "cat:multimodalidade-e-canais",
+        "summary": "API de conversação multimodal de baixa latência; verificar modelos e modalidades disponíveis na versão.",
+        "maturity": "não avaliada experimentalmente"
+      },
+      {
+        "id": "t:moshi",
+        "label": "Moshi",
+        "kind": "tecnologia",
+        "href": "fichas/moshi.html",
+        "cat": "Tecnologias",
+        "catId": "cat:multimodalidade-e-canais",
+        "summary": "Modelo de diálogo falado com pesquisa em conversação de áudio; avaliar hardware, idioma, ferramentas e licença.",
+        "maturity": "não avaliada experimentalmente"
+      },
+      {
+        "id": "t:mediarecorder",
+        "label": "MediaRecorder",
+        "kind": "tecnologia",
+        "href": "fichas/mediarecorder.html",
+        "cat": "Tecnologias",
+        "catId": "cat:multimodalidade-e-canais",
+        "summary": "API web de gravação de mídia, com formatos dependentes do navegador e consentimento de captura.",
+        "maturity": "não avaliada experimentalmente"
+      },
+      {
+        "id": "t:webrtc",
+        "label": "WebRTC",
+        "kind": "tecnologia",
+        "href": "fichas/webrtc.html",
+        "cat": "Tecnologias",
+        "catId": "cat:multimodalidade-e-canais",
+        "summary": "Tecnologia de transporte e comunicação multimídia em tempo real; requer sinalização e configuração de rede.",
+        "maturity": "não avaliada experimentalmente"
+      },
+      {
+        "id": "t:web-audio-api",
+        "label": "Web Audio API",
+        "kind": "tecnologia",
+        "href": "fichas/web-audio-api.html",
+        "cat": "Tecnologias",
+        "catId": "cat:multimodalidade-e-canais",
+        "summary": "API de processamento e roteamento de áudio no navegador; não é por si só um transcritor.",
+        "maturity": "não avaliada experimentalmente"
+      },
+      {
+        "id": "c:agentes-voz",
+        "label": "Agentes de voz e comunicação multimodal",
+        "kind": "conceito",
+        "href": "agentes-voz.html",
+        "summary": "Arquiteturas modulares e nativas de voz."
+      },
+      {
+        "id": "l:voz-interativa",
+        "label": "Bancada interativa de voz",
+        "kind": "laboratorio",
+        "href": "voz-interativa.html",
+        "summary": "Gravação local, síntese do navegador e latência simulada."
       }
     ],
     "edges": [
@@ -6937,6 +7169,406 @@
         "source": "l:openbao-12",
         "target": "c:cofre-distribuido",
         "relation": "ensina"
+      },
+      {
+        "source": "c:agentes-voz",
+        "target": "c:stt",
+        "relation": "abrange"
+      },
+      {
+        "source": "c:stt",
+        "target": "c:multimodalidade",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:stt",
+        "target": "c:vad",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:stt",
+        "target": "c:wer",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:agentes-voz",
+        "target": "c:tts",
+        "relation": "abrange"
+      },
+      {
+        "source": "c:tts",
+        "target": "c:stt",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:tts",
+        "target": "c:latencia-voz",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:agentes-voz",
+        "target": "c:vad",
+        "relation": "abrange"
+      },
+      {
+        "source": "c:vad",
+        "target": "c:stt",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:vad",
+        "target": "c:turn-taking",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:agentes-voz",
+        "target": "c:speech-to-speech",
+        "relation": "abrange"
+      },
+      {
+        "source": "c:speech-to-speech",
+        "target": "c:stt",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:speech-to-speech",
+        "target": "c:tts",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:speech-to-speech",
+        "target": "c:agente-multimodal",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:agentes-voz",
+        "target": "c:streaming-audio",
+        "relation": "abrange"
+      },
+      {
+        "source": "c:streaming-audio",
+        "target": "c:webrtc",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:streaming-audio",
+        "target": "c:websocket-audio",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:streaming-audio",
+        "target": "c:latencia-voz",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:agentes-voz",
+        "target": "c:webrtc",
+        "relation": "abrange"
+      },
+      {
+        "source": "c:webrtc",
+        "target": "c:streaming-audio",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:webrtc",
+        "target": "c:cancelamento-eco",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:agentes-voz",
+        "target": "c:websocket-audio",
+        "relation": "abrange"
+      },
+      {
+        "source": "c:websocket-audio",
+        "target": "c:streaming-audio",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:websocket-audio",
+        "target": "c:webrtc",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:agentes-voz",
+        "target": "c:turn-taking",
+        "relation": "abrange"
+      },
+      {
+        "source": "c:turn-taking",
+        "target": "c:vad",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:turn-taking",
+        "target": "c:barge-in",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:agentes-voz",
+        "target": "c:barge-in",
+        "relation": "abrange"
+      },
+      {
+        "source": "c:barge-in",
+        "target": "c:turn-taking",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:barge-in",
+        "target": "c:cancelamento-eco",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:agentes-voz",
+        "target": "c:latencia-voz",
+        "relation": "abrange"
+      },
+      {
+        "source": "c:latencia-voz",
+        "target": "c:streaming-audio",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:latencia-voz",
+        "target": "c:observabilidade",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:agentes-voz",
+        "target": "c:cancelamento-eco",
+        "relation": "abrange"
+      },
+      {
+        "source": "c:cancelamento-eco",
+        "target": "c:webrtc",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:cancelamento-eco",
+        "target": "c:vad",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:cancelamento-eco",
+        "target": "c:barge-in",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:agentes-voz",
+        "target": "c:voice-gateway",
+        "relation": "abrange"
+      },
+      {
+        "source": "c:voice-gateway",
+        "target": "c:ai-gateway",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:voice-gateway",
+        "target": "c:cofre-credenciais",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:voice-gateway",
+        "target": "c:stt",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:voice-gateway",
+        "target": "c:tts",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:agentes-voz",
+        "target": "c:wer",
+        "relation": "abrange"
+      },
+      {
+        "source": "c:wer",
+        "target": "c:stt",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:wer",
+        "target": "c:metrica",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:agentes-voz",
+        "target": "c:audio-consentimento",
+        "relation": "abrange"
+      },
+      {
+        "source": "c:audio-consentimento",
+        "target": "c:governanca",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:audio-consentimento",
+        "target": "c:autorizacao",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:audio-consentimento",
+        "target": "c:agente-multimodal",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "t:whisper-cpp",
+        "target": "cat:multimodalidade-e-canais",
+        "relation": "classificado em"
+      },
+      {
+        "source": "t:whisper-cpp",
+        "target": "c:stt",
+        "relation": "apoia"
+      },
+      {
+        "source": "t:vosk",
+        "target": "cat:multimodalidade-e-canais",
+        "relation": "classificado em"
+      },
+      {
+        "source": "t:vosk",
+        "target": "c:stt",
+        "relation": "apoia"
+      },
+      {
+        "source": "t:silero-vad",
+        "target": "cat:multimodalidade-e-canais",
+        "relation": "classificado em"
+      },
+      {
+        "source": "t:silero-vad",
+        "target": "c:vad",
+        "relation": "apoia"
+      },
+      {
+        "source": "t:webrtc-vad",
+        "target": "cat:multimodalidade-e-canais",
+        "relation": "classificado em"
+      },
+      {
+        "source": "t:webrtc-vad",
+        "target": "c:vad",
+        "relation": "apoia"
+      },
+      {
+        "source": "t:kokoro",
+        "target": "cat:multimodalidade-e-canais",
+        "relation": "classificado em"
+      },
+      {
+        "source": "t:kokoro",
+        "target": "c:tts",
+        "relation": "apoia"
+      },
+      {
+        "source": "t:coqui-tts",
+        "target": "cat:multimodalidade-e-canais",
+        "relation": "classificado em"
+      },
+      {
+        "source": "t:coqui-tts",
+        "target": "c:tts",
+        "relation": "apoia"
+      },
+      {
+        "source": "t:openai-realtime",
+        "target": "cat:multimodalidade-e-canais",
+        "relation": "classificado em"
+      },
+      {
+        "source": "t:openai-realtime",
+        "target": "c:speech-to-speech",
+        "relation": "apoia"
+      },
+      {
+        "source": "t:gemini-live",
+        "target": "cat:multimodalidade-e-canais",
+        "relation": "classificado em"
+      },
+      {
+        "source": "t:gemini-live",
+        "target": "c:speech-to-speech",
+        "relation": "apoia"
+      },
+      {
+        "source": "t:moshi",
+        "target": "cat:multimodalidade-e-canais",
+        "relation": "classificado em"
+      },
+      {
+        "source": "t:moshi",
+        "target": "c:speech-to-speech",
+        "relation": "apoia"
+      },
+      {
+        "source": "t:mediarecorder",
+        "target": "cat:multimodalidade-e-canais",
+        "relation": "classificado em"
+      },
+      {
+        "source": "t:mediarecorder",
+        "target": "c:streaming-audio",
+        "relation": "apoia"
+      },
+      {
+        "source": "t:webrtc",
+        "target": "cat:multimodalidade-e-canais",
+        "relation": "classificado em"
+      },
+      {
+        "source": "t:webrtc",
+        "target": "c:webrtc",
+        "relation": "apoia"
+      },
+      {
+        "source": "t:web-audio-api",
+        "target": "cat:multimodalidade-e-canais",
+        "relation": "classificado em"
+      },
+      {
+        "source": "t:web-audio-api",
+        "target": "c:streaming-audio",
+        "relation": "apoia"
+      },
+      {
+        "source": "t:whisper-faster-whisper",
+        "target": "c:stt",
+        "relation": "apoia"
+      },
+      {
+        "source": "t:piper-tts",
+        "target": "c:tts",
+        "relation": "apoia"
+      },
+      {
+        "source": "t:livekit-agents",
+        "target": "c:agentes-voz",
+        "relation": "apoia"
+      },
+      {
+        "source": "t:pipecat",
+        "target": "c:agentes-voz",
+        "relation": "apoia"
+      },
+      {
+        "source": "c:arquiteturas-capacidades",
+        "target": "c:agentes-voz",
+        "relation": "abrange"
+      },
+      {
+        "source": "l:voz-interativa",
+        "target": "c:agentes-voz",
+        "relation": "ensina"
+      },
+      {
+        "source": "l:voz-interativa",
+        "target": "c:tts",
+        "relation": "ensina"
       }
     ],
     "version": "integrada-automacao",
@@ -9422,6 +10054,146 @@
     {
       "title": "OpenBao · Lab 12 — Projeto integrador multiaplicação",
       "url": "laboratorios/openbao/lab12/index.html",
+      "type": "Laboratório"
+    },
+    {
+      "title": "STT / ASR — reconhecimento de fala",
+      "url": "conceito-stt.html",
+      "type": "Conceito"
+    },
+    {
+      "title": "TTS — síntese de fala",
+      "url": "conceito-tts.html",
+      "type": "Conceito"
+    },
+    {
+      "title": "VAD — detecção de atividade vocal",
+      "url": "conceito-vad.html",
+      "type": "Conceito"
+    },
+    {
+      "title": "Speech-to-Speech",
+      "url": "conceito-speech-to-speech.html",
+      "type": "Conceito"
+    },
+    {
+      "title": "Streaming de áudio",
+      "url": "conceito-streaming-audio.html",
+      "type": "Conceito"
+    },
+    {
+      "title": "WebRTC",
+      "url": "conceito-webrtc.html",
+      "type": "Conceito"
+    },
+    {
+      "title": "WebSocket para áudio",
+      "url": "conceito-websocket-audio.html",
+      "type": "Conceito"
+    },
+    {
+      "title": "Turn-taking — gestão de turnos",
+      "url": "conceito-turn-taking.html",
+      "type": "Conceito"
+    },
+    {
+      "title": "Barge-in — interrupção de fala",
+      "url": "conceito-barge-in.html",
+      "type": "Conceito"
+    },
+    {
+      "title": "Latência conversacional",
+      "url": "conceito-latencia-voz.html",
+      "type": "Conceito"
+    },
+    {
+      "title": "Cancelamento de eco acústico",
+      "url": "conceito-cancelamento-eco.html",
+      "type": "Conceito"
+    },
+    {
+      "title": "Voice Gateway",
+      "url": "conceito-voice-gateway.html",
+      "type": "Conceito"
+    },
+    {
+      "title": "WER — Word Error Rate",
+      "url": "conceito-wer.html",
+      "type": "Conceito"
+    },
+    {
+      "title": "Privacidade e consentimento de áudio",
+      "url": "conceito-audio-consentimento.html",
+      "type": "Conceito"
+    },
+    {
+      "title": "whisper.cpp",
+      "url": "fichas/whisper-cpp.html",
+      "type": "Ficha tecnológica"
+    },
+    {
+      "title": "Vosk",
+      "url": "fichas/vosk.html",
+      "type": "Ficha tecnológica"
+    },
+    {
+      "title": "Silero VAD",
+      "url": "fichas/silero-vad.html",
+      "type": "Ficha tecnológica"
+    },
+    {
+      "title": "WebRTC VAD",
+      "url": "fichas/webrtc-vad.html",
+      "type": "Ficha tecnológica"
+    },
+    {
+      "title": "Kokoro TTS",
+      "url": "fichas/kokoro.html",
+      "type": "Ficha tecnológica"
+    },
+    {
+      "title": "Coqui TTS",
+      "url": "fichas/coqui-tts.html",
+      "type": "Ficha tecnológica"
+    },
+    {
+      "title": "OpenAI Realtime",
+      "url": "fichas/openai-realtime.html",
+      "type": "Ficha tecnológica"
+    },
+    {
+      "title": "Gemini Live",
+      "url": "fichas/gemini-live.html",
+      "type": "Ficha tecnológica"
+    },
+    {
+      "title": "Moshi",
+      "url": "fichas/moshi.html",
+      "type": "Ficha tecnológica"
+    },
+    {
+      "title": "MediaRecorder",
+      "url": "fichas/mediarecorder.html",
+      "type": "Ficha tecnológica"
+    },
+    {
+      "title": "WebRTC",
+      "url": "fichas/webrtc.html",
+      "type": "Ficha tecnológica"
+    },
+    {
+      "title": "Web Audio API",
+      "url": "fichas/web-audio-api.html",
+      "type": "Ficha tecnológica"
+    },
+    {
+      "title": "Agentes de voz e comunicação multimodal",
+      "url": "agentes-voz.html",
+      "type": "Conceito"
+    },
+    {
+      "title": "Bancada interativa de voz",
+      "url": "voz-interativa.html",
       "type": "Laboratório"
     }
   ]

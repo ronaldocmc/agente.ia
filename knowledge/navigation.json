@@ -37,7 +37,9 @@
         "arquiteturas-capacidades.html",
         "skills.html",
         "segundo-cerebro.html",
-        "seguranca.html"
+        "seguranca.html",
+        "gestao-segredos.html",
+        "agentes-voz.html"
       ]
     },
     {
@@ -178,6 +180,8 @@
     "formacao-aprofundada.html": "Formação aprofundada",
     "integracao-modulos.html": "Integração curricular M11 M12 ferramentas",
     "publicacoes-tecnicas.html": "Publicações Técnicas unesp.IA",
-    "laboratorios/paperclip-13/index.html": "Paperclip — 12 laboratórios"
+    "laboratorios/paperclip-13/index.html": "Paperclip — 12 laboratórios",
+    "gestao-segredos.html": "Gestão de segredos e credenciais",
+    "agentes-voz.html": "Agentes de voz e comunicação multimodal"
   }
 }

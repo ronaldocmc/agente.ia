@@ -12248,6 +12248,202 @@
       "label": "OpenBao · Lab 12 — Projeto integrador multiaplicação",
       "href": "laboratorios/openbao/lab12/index.html",
       "area": "Integração do grafo"
+    },
+    {
+      "id": "c:stt",
+      "type": "conceito",
+      "label": "STT / ASR — reconhecimento de fala",
+      "href": "conceito-stt.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "c:tts",
+      "type": "conceito",
+      "label": "TTS — síntese de fala",
+      "href": "conceito-tts.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "c:vad",
+      "type": "conceito",
+      "label": "VAD — detecção de atividade vocal",
+      "href": "conceito-vad.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "c:speech-to-speech",
+      "type": "conceito",
+      "label": "Speech-to-Speech",
+      "href": "conceito-speech-to-speech.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "c:streaming-audio",
+      "type": "conceito",
+      "label": "Streaming de áudio",
+      "href": "conceito-streaming-audio.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "c:webrtc",
+      "type": "conceito",
+      "label": "WebRTC",
+      "href": "conceito-webrtc.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "c:websocket-audio",
+      "type": "conceito",
+      "label": "WebSocket para áudio",
+      "href": "conceito-websocket-audio.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "c:turn-taking",
+      "type": "conceito",
+      "label": "Turn-taking — gestão de turnos",
+      "href": "conceito-turn-taking.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "c:barge-in",
+      "type": "conceito",
+      "label": "Barge-in — interrupção de fala",
+      "href": "conceito-barge-in.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "c:latencia-voz",
+      "type": "conceito",
+      "label": "Latência conversacional",
+      "href": "conceito-latencia-voz.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "c:cancelamento-eco",
+      "type": "conceito",
+      "label": "Cancelamento de eco acústico",
+      "href": "conceito-cancelamento-eco.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "c:voice-gateway",
+      "type": "conceito",
+      "label": "Voice Gateway",
+      "href": "conceito-voice-gateway.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "c:wer",
+      "type": "conceito",
+      "label": "WER — Word Error Rate",
+      "href": "conceito-wer.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "c:audio-consentimento",
+      "type": "conceito",
+      "label": "Privacidade e consentimento de áudio",
+      "href": "conceito-audio-consentimento.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "t:whisper-cpp",
+      "type": "tecnologia",
+      "label": "whisper.cpp",
+      "href": "fichas/whisper-cpp.html",
+      "area": "Tecnologias"
+    },
+    {
+      "id": "t:vosk",
+      "type": "tecnologia",
+      "label": "Vosk",
+      "href": "fichas/vosk.html",
+      "area": "Tecnologias"
+    },
+    {
+      "id": "t:silero-vad",
+      "type": "tecnologia",
+      "label": "Silero VAD",
+      "href": "fichas/silero-vad.html",
+      "area": "Tecnologias"
+    },
+    {
+      "id": "t:webrtc-vad",
+      "type": "tecnologia",
+      "label": "WebRTC VAD",
+      "href": "fichas/webrtc-vad.html",
+      "area": "Tecnologias"
+    },
+    {
+      "id": "t:kokoro",
+      "type": "tecnologia",
+      "label": "Kokoro TTS",
+      "href": "fichas/kokoro.html",
+      "area": "Tecnologias"
+    },
+    {
+      "id": "t:coqui-tts",
+      "type": "tecnologia",
+      "label": "Coqui TTS",
+      "href": "fichas/coqui-tts.html",
+      "area": "Tecnologias"
+    },
+    {
+      "id": "t:openai-realtime",
+      "type": "tecnologia",
+      "label": "OpenAI Realtime",
+      "href": "fichas/openai-realtime.html",
+      "area": "Tecnologias"
+    },
+    {
+      "id": "t:gemini-live",
+      "type": "tecnologia",
+      "label": "Gemini Live",
+      "href": "fichas/gemini-live.html",
+      "area": "Tecnologias"
+    },
+    {
+      "id": "t:moshi",
+      "type": "tecnologia",
+      "label": "Moshi",
+      "href": "fichas/moshi.html",
+      "area": "Tecnologias"
+    },
+    {
+      "id": "t:mediarecorder",
+      "type": "tecnologia",
+      "label": "MediaRecorder",
+      "href": "fichas/mediarecorder.html",
+      "area": "Tecnologias"
+    },
+    {
+      "id": "t:webrtc",
+      "type": "tecnologia",
+      "label": "WebRTC",
+      "href": "fichas/webrtc.html",
+      "area": "Tecnologias"
+    },
+    {
+      "id": "t:web-audio-api",
+      "type": "tecnologia",
+      "label": "Web Audio API",
+      "href": "fichas/web-audio-api.html",
+      "area": "Tecnologias"
+    },
+    {
+      "id": "c:agentes-voz",
+      "type": "conceito",
+      "label": "Agentes de voz e comunicação multimodal",
+      "href": "agentes-voz.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "l:voz-interativa",
+      "type": "laboratorio",
+      "label": "Bancada interativa de voz",
+      "href": "voz-interativa.html",
+      "area": "Integração do grafo"
     }
   ],
   "relations": [
@@ -27787,6 +27983,566 @@
     {
       "source": "l:openbao-12",
       "target": "c:cofre-distribuido",
+      "type": "ensina",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:agentes-voz",
+      "target": "c:stt",
+      "type": "abrange",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:stt",
+      "target": "c:multimodalidade",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:stt",
+      "target": "c:vad",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:stt",
+      "target": "c:wer",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:agentes-voz",
+      "target": "c:tts",
+      "type": "abrange",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:tts",
+      "target": "c:stt",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:tts",
+      "target": "c:latencia-voz",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:agentes-voz",
+      "target": "c:vad",
+      "type": "abrange",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:vad",
+      "target": "c:stt",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:vad",
+      "target": "c:turn-taking",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:agentes-voz",
+      "target": "c:speech-to-speech",
+      "type": "abrange",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:speech-to-speech",
+      "target": "c:stt",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:speech-to-speech",
+      "target": "c:tts",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:speech-to-speech",
+      "target": "c:agente-multimodal",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:agentes-voz",
+      "target": "c:streaming-audio",
+      "type": "abrange",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:streaming-audio",
+      "target": "c:webrtc",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:streaming-audio",
+      "target": "c:websocket-audio",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:streaming-audio",
+      "target": "c:latencia-voz",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:agentes-voz",
+      "target": "c:webrtc",
+      "type": "abrange",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:webrtc",
+      "target": "c:streaming-audio",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:webrtc",
+      "target": "c:cancelamento-eco",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:agentes-voz",
+      "target": "c:websocket-audio",
+      "type": "abrange",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:websocket-audio",
+      "target": "c:streaming-audio",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:websocket-audio",
+      "target": "c:webrtc",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:agentes-voz",
+      "target": "c:turn-taking",
+      "type": "abrange",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:turn-taking",
+      "target": "c:vad",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:turn-taking",
+      "target": "c:barge-in",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:agentes-voz",
+      "target": "c:barge-in",
+      "type": "abrange",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:barge-in",
+      "target": "c:turn-taking",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:barge-in",
+      "target": "c:cancelamento-eco",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:agentes-voz",
+      "target": "c:latencia-voz",
+      "type": "abrange",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:latencia-voz",
+      "target": "c:streaming-audio",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:latencia-voz",
+      "target": "c:observabilidade",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:agentes-voz",
+      "target": "c:cancelamento-eco",
+      "type": "abrange",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:cancelamento-eco",
+      "target": "c:webrtc",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:cancelamento-eco",
+      "target": "c:vad",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:cancelamento-eco",
+      "target": "c:barge-in",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:agentes-voz",
+      "target": "c:voice-gateway",
+      "type": "abrange",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:voice-gateway",
+      "target": "c:ai-gateway",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:voice-gateway",
+      "target": "c:cofre-credenciais",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:voice-gateway",
+      "target": "c:stt",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:voice-gateway",
+      "target": "c:tts",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:agentes-voz",
+      "target": "c:wer",
+      "type": "abrange",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:wer",
+      "target": "c:stt",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:wer",
+      "target": "c:metrica",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:agentes-voz",
+      "target": "c:audio-consentimento",
+      "type": "abrange",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:audio-consentimento",
+      "target": "c:governanca",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:audio-consentimento",
+      "target": "c:autorizacao",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:audio-consentimento",
+      "target": "c:agente-multimodal",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:whisper-cpp",
+      "target": "cat:multimodalidade-e-canais",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:whisper-cpp",
+      "target": "c:stt",
+      "type": "apoia",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:vosk",
+      "target": "cat:multimodalidade-e-canais",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:vosk",
+      "target": "c:stt",
+      "type": "apoia",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:silero-vad",
+      "target": "cat:multimodalidade-e-canais",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:silero-vad",
+      "target": "c:vad",
+      "type": "apoia",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:webrtc-vad",
+      "target": "cat:multimodalidade-e-canais",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:webrtc-vad",
+      "target": "c:vad",
+      "type": "apoia",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:kokoro",
+      "target": "cat:multimodalidade-e-canais",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:kokoro",
+      "target": "c:tts",
+      "type": "apoia",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:coqui-tts",
+      "target": "cat:multimodalidade-e-canais",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:coqui-tts",
+      "target": "c:tts",
+      "type": "apoia",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:openai-realtime",
+      "target": "cat:multimodalidade-e-canais",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:openai-realtime",
+      "target": "c:speech-to-speech",
+      "type": "apoia",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:gemini-live",
+      "target": "cat:multimodalidade-e-canais",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:gemini-live",
+      "target": "c:speech-to-speech",
+      "type": "apoia",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:moshi",
+      "target": "cat:multimodalidade-e-canais",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:moshi",
+      "target": "c:speech-to-speech",
+      "type": "apoia",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:mediarecorder",
+      "target": "cat:multimodalidade-e-canais",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:mediarecorder",
+      "target": "c:streaming-audio",
+      "type": "apoia",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:webrtc",
+      "target": "cat:multimodalidade-e-canais",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:webrtc",
+      "target": "c:webrtc",
+      "type": "apoia",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:web-audio-api",
+      "target": "cat:multimodalidade-e-canais",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:web-audio-api",
+      "target": "c:streaming-audio",
+      "type": "apoia",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:whisper-faster-whisper",
+      "target": "c:stt",
+      "type": "apoia",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:piper-tts",
+      "target": "c:tts",
+      "type": "apoia",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:livekit-agents",
+      "target": "c:agentes-voz",
+      "type": "apoia",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:pipecat",
+      "target": "c:agentes-voz",
+      "type": "apoia",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:arquiteturas-capacidades",
+      "target": "c:agentes-voz",
+      "type": "abrange",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:voz-interativa",
+      "target": "c:agentes-voz",
+      "type": "ensina",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:voz-interativa",
+      "target": "c:tts",
       "type": "ensina",
       "provenance": "knowledge/registry.json",
       "status": "curadoria_didatica"
