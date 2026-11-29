@@ -1,0 +1,16 @@
+{
+  "demandas": [
+    {
+      "id": "D01",
+      "categoria": "tecnologia"
+    },
+    {
+      "id": "D02",
+      "categoria": "documento"
+    },
+    {
+      "id": "D03",
+      "categoria": "outra"
+    }
+  ]
+}

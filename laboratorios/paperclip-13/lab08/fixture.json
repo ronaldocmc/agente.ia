@@ -1,0 +1,22 @@
+{
+  "documents": [
+    {
+      "id": "ata",
+      "version": 1,
+      "allowed": true,
+      "text": "antiga"
+    },
+    {
+      "id": "ata",
+      "version": 2,
+      "allowed": true,
+      "text": "vigente"
+    },
+    {
+      "id": "sigilo",
+      "version": 3,
+      "allowed": false,
+      "text": "restrito"
+    }
+  ]
+}

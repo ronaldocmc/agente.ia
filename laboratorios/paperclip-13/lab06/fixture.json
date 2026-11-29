@@ -1,0 +1,13 @@
+{
+  "tasks": [
+    {
+      "task_id": "A",
+      "payload": "teste"
+    },
+    {
+      "task_id": "B",
+      "payload": "",
+      "timeout": true
+    }
+  ]
+}

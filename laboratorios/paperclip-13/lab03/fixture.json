@@ -1,0 +1,9 @@
+{
+  "roles": [
+    "Coordenador",
+    "Triagem",
+    "Analista",
+    "Revisor"
+  ],
+  "approver": "Humano"
+}

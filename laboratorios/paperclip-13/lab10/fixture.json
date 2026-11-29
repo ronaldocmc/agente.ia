@@ -1,0 +1,16 @@
+{
+  "requests": [
+    {
+      "role": "executor",
+      "approved": false
+    },
+    {
+      "role": "executor",
+      "approved": true
+    },
+    {
+      "role": "visitante",
+      "approved": true
+    }
+  ]
+}
