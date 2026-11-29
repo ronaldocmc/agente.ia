@@ -12164,6 +12164,90 @@
       "label": "Gestão de segredos — arquitetura",
       "href": "gestao-segredos.html",
       "area": "Integração do grafo"
+    },
+    {
+      "id": "l:openbao-01",
+      "type": "laboratorio",
+      "label": "OpenBao · Lab 01 — Instalação e ambiente isolado",
+      "href": "laboratorios/openbao/lab01/index.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "l:openbao-02",
+      "type": "laboratorio",
+      "label": "OpenBao · Lab 02 — Segredos estáticos e KV v2",
+      "href": "laboratorios/openbao/lab02/index.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "l:openbao-03",
+      "type": "laboratorio",
+      "label": "OpenBao · Lab 03 — Identidades AppRole",
+      "href": "laboratorios/openbao/lab03/index.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "l:openbao-04",
+      "type": "laboratorio",
+      "label": "OpenBao · Lab 04 — Políticas e menor privilégio",
+      "href": "laboratorios/openbao/lab04/index.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "l:openbao-05",
+      "type": "laboratorio",
+      "label": "OpenBao · Lab 05 — Integração Python com Secret Provider",
+      "href": "laboratorios/openbao/lab05/index.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "l:openbao-06",
+      "type": "laboratorio",
+      "label": "OpenBao · Lab 06 — Credenciais dinâmicas PostgreSQL",
+      "href": "laboratorios/openbao/lab06/index.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "l:openbao-07",
+      "type": "laboratorio",
+      "label": "OpenBao · Lab 07 — Rotação, expiração e revogação",
+      "href": "laboratorios/openbao/lab07/index.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "l:openbao-08",
+      "type": "laboratorio",
+      "label": "OpenBao · Lab 08 — n8n e serviços externos",
+      "href": "laboratorios/openbao/lab08/index.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "l:openbao-09",
+      "type": "laboratorio",
+      "label": "OpenBao · Lab 09 — Integração com AI Gateway",
+      "href": "laboratorios/openbao/lab09/index.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "l:openbao-10",
+      "type": "laboratorio",
+      "label": "OpenBao · Lab 10 — Auditoria e monitoramento",
+      "href": "laboratorios/openbao/lab10/index.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "l:openbao-11",
+      "type": "laboratorio",
+      "label": "OpenBao · Lab 11 — Cluster Raft e disponibilidade",
+      "href": "laboratorios/openbao/lab11/index.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "l:openbao-12",
+      "type": "laboratorio",
+      "label": "OpenBao · Lab 12 — Projeto integrador multiaplicação",
+      "href": "laboratorios/openbao/lab12/index.html",
+      "area": "Integração do grafo"
     }
   ],
   "relations": [
@@ -27536,6 +27620,174 @@
       "source": "c:arquiteturas-capacidades",
       "target": "c:gestao-segredos-arquitetura",
       "type": "abrange",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:openbao",
+      "target": "l:openbao-01",
+      "type": "ensinado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:openbao-01",
+      "target": "c:cofre-credenciais",
+      "type": "ensina",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:openbao",
+      "target": "l:openbao-02",
+      "type": "ensinado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:openbao-02",
+      "target": "c:segredos-estaticos",
+      "type": "ensina",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:openbao",
+      "target": "l:openbao-03",
+      "type": "ensinado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:openbao-03",
+      "target": "c:identidade-workload",
+      "type": "ensina",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:openbao",
+      "target": "l:openbao-04",
+      "type": "ensinado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:openbao-04",
+      "target": "c:autorizacao",
+      "type": "ensina",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:openbao",
+      "target": "l:openbao-05",
+      "type": "ensinado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:openbao-05",
+      "target": "c:secret-provider",
+      "type": "ensina",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:openbao",
+      "target": "l:openbao-06",
+      "type": "ensinado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:openbao-06",
+      "target": "c:segredos-dinamicos",
+      "type": "ensina",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:openbao",
+      "target": "l:openbao-07",
+      "type": "ensinado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:openbao-07",
+      "target": "c:revogacao-segredos",
+      "type": "ensina",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:openbao",
+      "target": "l:openbao-08",
+      "type": "ensinado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:openbao-08",
+      "target": "c:secret-injection",
+      "type": "ensina",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:openbao",
+      "target": "l:openbao-09",
+      "type": "ensinado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:openbao-09",
+      "target": "c:ai-gateway",
+      "type": "ensina",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:openbao",
+      "target": "l:openbao-10",
+      "type": "ensinado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:openbao-10",
+      "target": "c:observabilidade",
+      "type": "ensina",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:openbao",
+      "target": "l:openbao-11",
+      "type": "ensinado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:openbao-11",
+      "target": "c:raft",
+      "type": "ensina",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:openbao",
+      "target": "l:openbao-12",
+      "type": "ensinado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:openbao-12",
+      "target": "c:cofre-distribuido",
+      "type": "ensina",
       "provenance": "knowledge/registry.json",
       "status": "curadoria_didatica"
     }

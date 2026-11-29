@@ -4196,6 +4196,90 @@
         "kind": "conceito",
         "href": "gestao-segredos.html",
         "summary": "Guia de arquitetura, identidade e disponibilidade."
+      },
+      {
+        "id": "l:openbao-01",
+        "kind": "laboratorio",
+        "label": "OpenBao · Lab 01 — Instalação e ambiente isolado",
+        "href": "laboratorios/openbao/lab01/index.html",
+        "summary": "Roteiro técnico e baseline local; execução real pendente."
+      },
+      {
+        "id": "l:openbao-02",
+        "kind": "laboratorio",
+        "label": "OpenBao · Lab 02 — Segredos estáticos e KV v2",
+        "href": "laboratorios/openbao/lab02/index.html",
+        "summary": "Roteiro técnico e baseline local; execução real pendente."
+      },
+      {
+        "id": "l:openbao-03",
+        "kind": "laboratorio",
+        "label": "OpenBao · Lab 03 — Identidades AppRole",
+        "href": "laboratorios/openbao/lab03/index.html",
+        "summary": "Roteiro técnico e baseline local; execução real pendente."
+      },
+      {
+        "id": "l:openbao-04",
+        "kind": "laboratorio",
+        "label": "OpenBao · Lab 04 — Políticas e menor privilégio",
+        "href": "laboratorios/openbao/lab04/index.html",
+        "summary": "Roteiro técnico e baseline local; execução real pendente."
+      },
+      {
+        "id": "l:openbao-05",
+        "kind": "laboratorio",
+        "label": "OpenBao · Lab 05 — Integração Python com Secret Provider",
+        "href": "laboratorios/openbao/lab05/index.html",
+        "summary": "Roteiro técnico e baseline local; execução real pendente."
+      },
+      {
+        "id": "l:openbao-06",
+        "kind": "laboratorio",
+        "label": "OpenBao · Lab 06 — Credenciais dinâmicas PostgreSQL",
+        "href": "laboratorios/openbao/lab06/index.html",
+        "summary": "Roteiro técnico e baseline local; execução real pendente."
+      },
+      {
+        "id": "l:openbao-07",
+        "kind": "laboratorio",
+        "label": "OpenBao · Lab 07 — Rotação, expiração e revogação",
+        "href": "laboratorios/openbao/lab07/index.html",
+        "summary": "Roteiro técnico e baseline local; execução real pendente."
+      },
+      {
+        "id": "l:openbao-08",
+        "kind": "laboratorio",
+        "label": "OpenBao · Lab 08 — n8n e serviços externos",
+        "href": "laboratorios/openbao/lab08/index.html",
+        "summary": "Roteiro técnico e baseline local; execução real pendente."
+      },
+      {
+        "id": "l:openbao-09",
+        "kind": "laboratorio",
+        "label": "OpenBao · Lab 09 — Integração com AI Gateway",
+        "href": "laboratorios/openbao/lab09/index.html",
+        "summary": "Roteiro técnico e baseline local; execução real pendente."
+      },
+      {
+        "id": "l:openbao-10",
+        "kind": "laboratorio",
+        "label": "OpenBao · Lab 10 — Auditoria e monitoramento",
+        "href": "laboratorios/openbao/lab10/index.html",
+        "summary": "Roteiro técnico e baseline local; execução real pendente."
+      },
+      {
+        "id": "l:openbao-11",
+        "kind": "laboratorio",
+        "label": "OpenBao · Lab 11 — Cluster Raft e disponibilidade",
+        "href": "laboratorios/openbao/lab11/index.html",
+        "summary": "Roteiro técnico e baseline local; execução real pendente."
+      },
+      {
+        "id": "l:openbao-12",
+        "kind": "laboratorio",
+        "label": "OpenBao · Lab 12 — Projeto integrador multiaplicação",
+        "href": "laboratorios/openbao/lab12/index.html",
+        "summary": "Roteiro técnico e baseline local; execução real pendente."
       }
     ],
     "edges": [
@@ -6733,6 +6817,126 @@
         "source": "c:arquiteturas-capacidades",
         "target": "c:gestao-segredos-arquitetura",
         "relation": "abrange"
+      },
+      {
+        "source": "t:openbao",
+        "target": "l:openbao-01",
+        "relation": "ensinado em"
+      },
+      {
+        "source": "l:openbao-01",
+        "target": "c:cofre-credenciais",
+        "relation": "ensina"
+      },
+      {
+        "source": "t:openbao",
+        "target": "l:openbao-02",
+        "relation": "ensinado em"
+      },
+      {
+        "source": "l:openbao-02",
+        "target": "c:segredos-estaticos",
+        "relation": "ensina"
+      },
+      {
+        "source": "t:openbao",
+        "target": "l:openbao-03",
+        "relation": "ensinado em"
+      },
+      {
+        "source": "l:openbao-03",
+        "target": "c:identidade-workload",
+        "relation": "ensina"
+      },
+      {
+        "source": "t:openbao",
+        "target": "l:openbao-04",
+        "relation": "ensinado em"
+      },
+      {
+        "source": "l:openbao-04",
+        "target": "c:autorizacao",
+        "relation": "ensina"
+      },
+      {
+        "source": "t:openbao",
+        "target": "l:openbao-05",
+        "relation": "ensinado em"
+      },
+      {
+        "source": "l:openbao-05",
+        "target": "c:secret-provider",
+        "relation": "ensina"
+      },
+      {
+        "source": "t:openbao",
+        "target": "l:openbao-06",
+        "relation": "ensinado em"
+      },
+      {
+        "source": "l:openbao-06",
+        "target": "c:segredos-dinamicos",
+        "relation": "ensina"
+      },
+      {
+        "source": "t:openbao",
+        "target": "l:openbao-07",
+        "relation": "ensinado em"
+      },
+      {
+        "source": "l:openbao-07",
+        "target": "c:revogacao-segredos",
+        "relation": "ensina"
+      },
+      {
+        "source": "t:openbao",
+        "target": "l:openbao-08",
+        "relation": "ensinado em"
+      },
+      {
+        "source": "l:openbao-08",
+        "target": "c:secret-injection",
+        "relation": "ensina"
+      },
+      {
+        "source": "t:openbao",
+        "target": "l:openbao-09",
+        "relation": "ensinado em"
+      },
+      {
+        "source": "l:openbao-09",
+        "target": "c:ai-gateway",
+        "relation": "ensina"
+      },
+      {
+        "source": "t:openbao",
+        "target": "l:openbao-10",
+        "relation": "ensinado em"
+      },
+      {
+        "source": "l:openbao-10",
+        "target": "c:observabilidade",
+        "relation": "ensina"
+      },
+      {
+        "source": "t:openbao",
+        "target": "l:openbao-11",
+        "relation": "ensinado em"
+      },
+      {
+        "source": "l:openbao-11",
+        "target": "c:raft",
+        "relation": "ensina"
+      },
+      {
+        "source": "t:openbao",
+        "target": "l:openbao-12",
+        "relation": "ensinado em"
+      },
+      {
+        "source": "l:openbao-12",
+        "target": "c:cofre-distribuido",
+        "relation": "ensina"
       }
     ],
     "version": "integrada-automacao",
@@ -9159,6 +9363,66 @@
       "title": "Gestão de segredos — arquitetura",
       "url": "gestao-segredos.html",
       "type": "Conceito"
+    },
+    {
+      "title": "OpenBao · Lab 01 — Instalação e ambiente isolado",
+      "url": "laboratorios/openbao/lab01/index.html",
+      "type": "Laboratório"
+    },
+    {
+      "title": "OpenBao · Lab 02 — Segredos estáticos e KV v2",
+      "url": "laboratorios/openbao/lab02/index.html",
+      "type": "Laboratório"
+    },
+    {
+      "title": "OpenBao · Lab 03 — Identidades AppRole",
+      "url": "laboratorios/openbao/lab03/index.html",
+      "type": "Laboratório"
+    },
+    {
+      "title": "OpenBao · Lab 04 — Políticas e menor privilégio",
+      "url": "laboratorios/openbao/lab04/index.html",
+      "type": "Laboratório"
+    },
+    {
+      "title": "OpenBao · Lab 05 — Integração Python com Secret Provider",
+      "url": "laboratorios/openbao/lab05/index.html",
+      "type": "Laboratório"
+    },
+    {
+      "title": "OpenBao · Lab 06 — Credenciais dinâmicas PostgreSQL",
+      "url": "laboratorios/openbao/lab06/index.html",
+      "type": "Laboratório"
+    },
+    {
+      "title": "OpenBao · Lab 07 — Rotação, expiração e revogação",
+      "url": "laboratorios/openbao/lab07/index.html",
+      "type": "Laboratório"
+    },
+    {
+      "title": "OpenBao · Lab 08 — n8n e serviços externos",
+      "url": "laboratorios/openbao/lab08/index.html",
+      "type": "Laboratório"
+    },
+    {
+      "title": "OpenBao · Lab 09 — Integração com AI Gateway",
+      "url": "laboratorios/openbao/lab09/index.html",
+      "type": "Laboratório"
+    },
+    {
+      "title": "OpenBao · Lab 10 — Auditoria e monitoramento",
+      "url": "laboratorios/openbao/lab10/index.html",
+      "type": "Laboratório"
+    },
+    {
+      "title": "OpenBao · Lab 11 — Cluster Raft e disponibilidade",
+      "url": "laboratorios/openbao/lab11/index.html",
+      "type": "Laboratório"
+    },
+    {
+      "title": "OpenBao · Lab 12 — Projeto integrador multiaplicação",
+      "url": "laboratorios/openbao/lab12/index.html",
+      "type": "Laboratório"
     }
   ]
 }
