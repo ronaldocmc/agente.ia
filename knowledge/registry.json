@@ -4596,6 +4596,193 @@
         "label": "Voz · Lab 12 — Projeto integrador — Assistente por voz",
         "href": "laboratorios/voz/lab12/index.html",
         "summary": "Baseline determinístico e prática técnica proposta."
+      },
+      {
+        "id": "t:cyberark",
+        "label": "CyberArk",
+        "kind": "tecnologia",
+        "href": "fichas/cyberark.html",
+        "cat": "Tecnologias",
+        "catId": "cat:seguranca-e-governanca-de-agentes",
+        "summary": "Gestão de acesso privilegiado e segredos de aplicações; avaliar produto e modalidade específicos.",
+        "maturity": "não avaliada experimentalmente"
+      },
+      {
+        "id": "t:aws-secrets-manager",
+        "label": "AWS Secrets Manager",
+        "kind": "tecnologia",
+        "href": "fichas/aws-secrets-manager.html",
+        "cat": "Tecnologias",
+        "catId": "cat:seguranca-e-governanca-de-agentes",
+        "summary": "Serviço gerenciado de segredos com integração IAM e rotação conforme configuração.",
+        "maturity": "não avaliada experimentalmente"
+      },
+      {
+        "id": "t:azure-key-vault",
+        "label": "Azure Key Vault",
+        "kind": "tecnologia",
+        "href": "fichas/azure-key-vault.html",
+        "cat": "Tecnologias",
+        "catId": "cat:seguranca-e-governanca-de-agentes",
+        "summary": "Serviço gerenciado para segredos, chaves e certificados, integrado à identidade Azure.",
+        "maturity": "não avaliada experimentalmente"
+      },
+      {
+        "id": "t:google-secret-manager",
+        "label": "Google Secret Manager",
+        "kind": "tecnologia",
+        "href": "fichas/google-secret-manager.html",
+        "cat": "Tecnologias",
+        "catId": "cat:seguranca-e-governanca-de-agentes",
+        "summary": "Serviço gerenciado de segredos versionados, com controle IAM e auditoria configurável.",
+        "maturity": "não avaliada experimentalmente"
+      },
+      {
+        "id": "c:zero-trust",
+        "label": "Zero Trust",
+        "kind": "conceito",
+        "href": "conceito-zero-trust.html",
+        "summary": "Não conceder confiança implícita por localização de rede; verificar identidade, contexto e autorização de cada acesso."
+      },
+      {
+        "id": "c:privilegio-minimo",
+        "label": "Privilégio mínimo",
+        "kind": "conceito",
+        "href": "conceito-privilegio-minimo.html",
+        "summary": "Conceder somente as permissões necessárias à tarefa, pelo tempo necessário."
+      },
+      {
+        "id": "p:unesp-ia-vault",
+        "label": "unesp.IA Vault — candidato à homologação",
+        "kind": "projeto",
+        "href": "unesp-ia-vault.html",
+        "summary": "Infraestrutura de segurança independente; não é agente de IA."
+      },
+      {
+        "id": "l:vault-interativo",
+        "label": "Bancada interativa de segurança — Vault",
+        "kind": "laboratorio",
+        "href": "vault-interativo.html",
+        "summary": "Simulação de identidade, política, expiração, rotação e indisponibilidade."
+      },
+      {
+        "id": "l:vault-01",
+        "label": "Vault · LAB01 — Variáveis de ambiente versus cofres digitais",
+        "kind": "laboratorio",
+        "href": "laboratorios/vault/lab01.html",
+        "summary": "Prática complementar com referência OpenBao e evidências."
+      },
+      {
+        "id": "l:vault-02",
+        "label": "Vault · LAB02 — Instalação local do OpenBao",
+        "kind": "laboratorio",
+        "href": "laboratorios/vault/lab02.html",
+        "summary": "Prática complementar com referência OpenBao e evidências."
+      },
+      {
+        "id": "l:vault-03",
+        "label": "Vault · LAB03 — Armazenamento e recuperação de segredos",
+        "kind": "laboratorio",
+        "href": "laboratorios/vault/lab03.html",
+        "summary": "Prática complementar com referência OpenBao e evidências."
+      },
+      {
+        "id": "l:vault-04",
+        "label": "Vault · LAB04 — Identidade e autenticação AppRole",
+        "kind": "laboratorio",
+        "href": "laboratorios/vault/lab04.html",
+        "summary": "Prática complementar com referência OpenBao e evidências."
+      },
+      {
+        "id": "l:vault-05",
+        "label": "Vault · LAB05 — Isolamento entre agentes e aplicações",
+        "kind": "laboratorio",
+        "href": "laboratorios/vault/lab05.html",
+        "summary": "Prática complementar com referência OpenBao e evidências."
+      },
+      {
+        "id": "l:vault-06",
+        "label": "Vault · LAB06 — Integração com agentes Python",
+        "kind": "laboratorio",
+        "href": "laboratorios/vault/lab06.html",
+        "summary": "Prática complementar com referência OpenBao e evidências."
+      },
+      {
+        "id": "l:vault-07",
+        "label": "Vault · LAB07 — Integração com n8n",
+        "kind": "laboratorio",
+        "href": "laboratorios/vault/lab07.html",
+        "summary": "Prática complementar com referência OpenBao e evidências."
+      },
+      {
+        "id": "l:vault-08",
+        "label": "Vault · LAB08 — Integração com PydanticAI",
+        "kind": "laboratorio",
+        "href": "laboratorios/vault/lab08.html",
+        "summary": "Prática complementar com referência OpenBao e evidências."
+      },
+      {
+        "id": "l:vault-09",
+        "label": "Vault · LAB09 — Integração com Agno e LangGraph",
+        "kind": "laboratorio",
+        "href": "laboratorios/vault/lab09.html",
+        "summary": "Prática complementar com referência OpenBao e evidências."
+      },
+      {
+        "id": "l:vault-10",
+        "label": "Vault · LAB10 — Integração com OpenClaw e Hermes",
+        "kind": "laboratorio",
+        "href": "laboratorios/vault/lab10.html",
+        "summary": "Prática complementar com referência OpenBao e evidências."
+      },
+      {
+        "id": "l:vault-11",
+        "label": "Vault · LAB11 — Renovação e revogação de tokens",
+        "kind": "laboratorio",
+        "href": "laboratorios/vault/lab11.html",
+        "summary": "Prática complementar com referência OpenBao e evidências."
+      },
+      {
+        "id": "l:vault-12",
+        "label": "Vault · LAB12 — Rotação de credenciais",
+        "kind": "laboratorio",
+        "href": "laboratorios/vault/lab12.html",
+        "summary": "Prática complementar com referência OpenBao e evidências."
+      },
+      {
+        "id": "l:vault-13",
+        "label": "Vault · LAB13 — Auditoria e monitoramento",
+        "kind": "laboratorio",
+        "href": "laboratorios/vault/lab13.html",
+        "summary": "Prática complementar com referência OpenBao e evidências."
+      },
+      {
+        "id": "l:vault-14",
+        "label": "Vault · LAB14 — Backup e recuperação",
+        "kind": "laboratorio",
+        "href": "laboratorios/vault/lab14.html",
+        "summary": "Prática complementar com referência OpenBao e evidências."
+      },
+      {
+        "id": "l:vault-15",
+        "label": "Vault · LAB15 — Cofre distribuído e tolerância a falhas",
+        "kind": "laboratorio",
+        "href": "laboratorios/vault/lab15.html",
+        "summary": "Prática complementar com referência OpenBao e evidências."
+      },
+      {
+        "id": "l:vault-16",
+        "label": "Vault · LAB16 — Instanciação do unesp.IA Vault",
+        "kind": "laboratorio",
+        "href": "laboratorios/vault/lab16.html",
+        "summary": "Prática complementar com referência OpenBao e evidências."
+      },
+      {
+        "id": "l:vault-trilha",
+        "label": "unesp.IA Vault — 16 laboratórios",
+        "kind": "laboratorio",
+        "href": "laboratorios/vault/index.html",
+        "summary": "Trilha complementar de formação e integração."
       }
     ],
     "edges": [
@@ -7713,6 +7900,236 @@
         "source": "c:agentes-voz",
         "target": "l:voz-12",
         "relation": "estudado em"
+      },
+      {
+        "source": "t:cyberark",
+        "target": "cat:seguranca-e-governanca-de-agentes",
+        "relation": "classificado em"
+      },
+      {
+        "source": "t:cyberark",
+        "target": "c:cofre-credenciais",
+        "relation": "apoia"
+      },
+      {
+        "source": "t:aws-secrets-manager",
+        "target": "cat:seguranca-e-governanca-de-agentes",
+        "relation": "classificado em"
+      },
+      {
+        "source": "t:aws-secrets-manager",
+        "target": "c:cofre-credenciais",
+        "relation": "apoia"
+      },
+      {
+        "source": "t:azure-key-vault",
+        "target": "cat:seguranca-e-governanca-de-agentes",
+        "relation": "classificado em"
+      },
+      {
+        "source": "t:azure-key-vault",
+        "target": "c:cofre-credenciais",
+        "relation": "apoia"
+      },
+      {
+        "source": "t:google-secret-manager",
+        "target": "cat:seguranca-e-governanca-de-agentes",
+        "relation": "classificado em"
+      },
+      {
+        "source": "t:google-secret-manager",
+        "target": "c:cofre-credenciais",
+        "relation": "apoia"
+      },
+      {
+        "source": "c:zero-trust",
+        "target": "c:cofre-credenciais",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "c:privilegio-minimo",
+        "target": "c:cofre-credenciais",
+        "relation": "relacionado a"
+      },
+      {
+        "source": "p:unesp-ia-vault",
+        "target": "c:cofre-credenciais",
+        "relation": "materializa proposta de"
+      },
+      {
+        "source": "p:unesp-ia-vault",
+        "target": "t:openbao",
+        "relation": "tecnologia proposta"
+      },
+      {
+        "source": "l:vault-interativo",
+        "target": "p:unesp-ia-vault",
+        "relation": "simula"
+      },
+      {
+        "source": "p:unesp-ia-vault",
+        "target": "l:vault-01",
+        "relation": "estudado em"
+      },
+      {
+        "source": "l:vault-01",
+        "target": "t:openbao",
+        "relation": "usa como referência"
+      },
+      {
+        "source": "p:unesp-ia-vault",
+        "target": "l:vault-02",
+        "relation": "estudado em"
+      },
+      {
+        "source": "l:vault-02",
+        "target": "t:openbao",
+        "relation": "usa como referência"
+      },
+      {
+        "source": "p:unesp-ia-vault",
+        "target": "l:vault-03",
+        "relation": "estudado em"
+      },
+      {
+        "source": "l:vault-03",
+        "target": "t:openbao",
+        "relation": "usa como referência"
+      },
+      {
+        "source": "p:unesp-ia-vault",
+        "target": "l:vault-04",
+        "relation": "estudado em"
+      },
+      {
+        "source": "l:vault-04",
+        "target": "t:openbao",
+        "relation": "usa como referência"
+      },
+      {
+        "source": "p:unesp-ia-vault",
+        "target": "l:vault-05",
+        "relation": "estudado em"
+      },
+      {
+        "source": "l:vault-05",
+        "target": "t:openbao",
+        "relation": "usa como referência"
+      },
+      {
+        "source": "p:unesp-ia-vault",
+        "target": "l:vault-06",
+        "relation": "estudado em"
+      },
+      {
+        "source": "l:vault-06",
+        "target": "t:openbao",
+        "relation": "usa como referência"
+      },
+      {
+        "source": "p:unesp-ia-vault",
+        "target": "l:vault-07",
+        "relation": "estudado em"
+      },
+      {
+        "source": "l:vault-07",
+        "target": "t:openbao",
+        "relation": "usa como referência"
+      },
+      {
+        "source": "p:unesp-ia-vault",
+        "target": "l:vault-08",
+        "relation": "estudado em"
+      },
+      {
+        "source": "l:vault-08",
+        "target": "t:openbao",
+        "relation": "usa como referência"
+      },
+      {
+        "source": "p:unesp-ia-vault",
+        "target": "l:vault-09",
+        "relation": "estudado em"
+      },
+      {
+        "source": "l:vault-09",
+        "target": "t:openbao",
+        "relation": "usa como referência"
+      },
+      {
+        "source": "p:unesp-ia-vault",
+        "target": "l:vault-10",
+        "relation": "estudado em"
+      },
+      {
+        "source": "l:vault-10",
+        "target": "t:openbao",
+        "relation": "usa como referência"
+      },
+      {
+        "source": "p:unesp-ia-vault",
+        "target": "l:vault-11",
+        "relation": "estudado em"
+      },
+      {
+        "source": "l:vault-11",
+        "target": "t:openbao",
+        "relation": "usa como referência"
+      },
+      {
+        "source": "p:unesp-ia-vault",
+        "target": "l:vault-12",
+        "relation": "estudado em"
+      },
+      {
+        "source": "l:vault-12",
+        "target": "t:openbao",
+        "relation": "usa como referência"
+      },
+      {
+        "source": "p:unesp-ia-vault",
+        "target": "l:vault-13",
+        "relation": "estudado em"
+      },
+      {
+        "source": "l:vault-13",
+        "target": "t:openbao",
+        "relation": "usa como referência"
+      },
+      {
+        "source": "p:unesp-ia-vault",
+        "target": "l:vault-14",
+        "relation": "estudado em"
+      },
+      {
+        "source": "l:vault-14",
+        "target": "t:openbao",
+        "relation": "usa como referência"
+      },
+      {
+        "source": "p:unesp-ia-vault",
+        "target": "l:vault-15",
+        "relation": "estudado em"
+      },
+      {
+        "source": "l:vault-15",
+        "target": "t:openbao",
+        "relation": "usa como referência"
+      },
+      {
+        "source": "p:unesp-ia-vault",
+        "target": "l:vault-16",
+        "relation": "estudado em"
+      },
+      {
+        "source": "l:vault-16",
+        "target": "t:openbao",
+        "relation": "usa como referência"
+      },
+      {
+        "source": "p:unesp-ia-vault",
+        "target": "l:vault-trilha",
+        "relation": "estudado em"
       }
     ],
     "version": "integrada-automacao",
@@ -10403,6 +10820,131 @@
     {
       "title": "Agentes de voz — 12 laboratórios",
       "url": "laboratorios/voz/index.html",
+      "type": "Laboratório"
+    },
+    {
+      "title": "CyberArk",
+      "url": "fichas/cyberark.html",
+      "type": "Ficha tecnológica"
+    },
+    {
+      "title": "AWS Secrets Manager",
+      "url": "fichas/aws-secrets-manager.html",
+      "type": "Ficha tecnológica"
+    },
+    {
+      "title": "Azure Key Vault",
+      "url": "fichas/azure-key-vault.html",
+      "type": "Ficha tecnológica"
+    },
+    {
+      "title": "Google Secret Manager",
+      "url": "fichas/google-secret-manager.html",
+      "type": "Ficha tecnológica"
+    },
+    {
+      "title": "Zero Trust",
+      "url": "conceito-zero-trust.html",
+      "type": "Conceito"
+    },
+    {
+      "title": "Privilégio mínimo",
+      "url": "conceito-privilegio-minimo.html",
+      "type": "Conceito"
+    },
+    {
+      "title": "unesp.IA Vault — candidato à homologação",
+      "url": "unesp-ia-vault.html",
+      "type": "Estudo de caso"
+    },
+    {
+      "title": "Bancada interativa de segurança — Vault",
+      "url": "vault-interativo.html",
+      "type": "Laboratório"
+    },
+    {
+      "title": "Vault · LAB01 — Variáveis de ambiente versus cofres digitais",
+      "url": "laboratorios/vault/lab01.html",
+      "type": "Laboratório"
+    },
+    {
+      "title": "Vault · LAB02 — Instalação local do OpenBao",
+      "url": "laboratorios/vault/lab02.html",
+      "type": "Laboratório"
+    },
+    {
+      "title": "Vault · LAB03 — Armazenamento e recuperação de segredos",
+      "url": "laboratorios/vault/lab03.html",
+      "type": "Laboratório"
+    },
+    {
+      "title": "Vault · LAB04 — Identidade e autenticação AppRole",
+      "url": "laboratorios/vault/lab04.html",
+      "type": "Laboratório"
+    },
+    {
+      "title": "Vault · LAB05 — Isolamento entre agentes e aplicações",
+      "url": "laboratorios/vault/lab05.html",
+      "type": "Laboratório"
+    },
+    {
+      "title": "Vault · LAB06 — Integração com agentes Python",
+      "url": "laboratorios/vault/lab06.html",
+      "type": "Laboratório"
+    },
+    {
+      "title": "Vault · LAB07 — Integração com n8n",
+      "url": "laboratorios/vault/lab07.html",
+      "type": "Laboratório"
+    },
+    {
+      "title": "Vault · LAB08 — Integração com PydanticAI",
+      "url": "laboratorios/vault/lab08.html",
+      "type": "Laboratório"
+    },
+    {
+      "title": "Vault · LAB09 — Integração com Agno e LangGraph",
+      "url": "laboratorios/vault/lab09.html",
+      "type": "Laboratório"
+    },
+    {
+      "title": "Vault · LAB10 — Integração com OpenClaw e Hermes",
+      "url": "laboratorios/vault/lab10.html",
+      "type": "Laboratório"
+    },
+    {
+      "title": "Vault · LAB11 — Renovação e revogação de tokens",
+      "url": "laboratorios/vault/lab11.html",
+      "type": "Laboratório"
+    },
+    {
+      "title": "Vault · LAB12 — Rotação de credenciais",
+      "url": "laboratorios/vault/lab12.html",
+      "type": "Laboratório"
+    },
+    {
+      "title": "Vault · LAB13 — Auditoria e monitoramento",
+      "url": "laboratorios/vault/lab13.html",
+      "type": "Laboratório"
+    },
+    {
+      "title": "Vault · LAB14 — Backup e recuperação",
+      "url": "laboratorios/vault/lab14.html",
+      "type": "Laboratório"
+    },
+    {
+      "title": "Vault · LAB15 — Cofre distribuído e tolerância a falhas",
+      "url": "laboratorios/vault/lab15.html",
+      "type": "Laboratório"
+    },
+    {
+      "title": "Vault · LAB16 — Instanciação do unesp.IA Vault",
+      "url": "laboratorios/vault/lab16.html",
+      "type": "Laboratório"
+    },
+    {
+      "title": "unesp.IA Vault — 16 laboratórios",
+      "url": "laboratorios/vault/index.html",
       "type": "Laboratório"
     }
   ]

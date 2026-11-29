@@ -12528,6 +12528,181 @@
       "label": "Voz · Lab 12 — Projeto integrador — Assistente por voz",
       "href": "laboratorios/voz/lab12/index.html",
       "area": "Integração do grafo"
+    },
+    {
+      "id": "t:cyberark",
+      "type": "tecnologia",
+      "label": "CyberArk",
+      "href": "fichas/cyberark.html",
+      "area": "Tecnologias"
+    },
+    {
+      "id": "t:aws-secrets-manager",
+      "type": "tecnologia",
+      "label": "AWS Secrets Manager",
+      "href": "fichas/aws-secrets-manager.html",
+      "area": "Tecnologias"
+    },
+    {
+      "id": "t:azure-key-vault",
+      "type": "tecnologia",
+      "label": "Azure Key Vault",
+      "href": "fichas/azure-key-vault.html",
+      "area": "Tecnologias"
+    },
+    {
+      "id": "t:google-secret-manager",
+      "type": "tecnologia",
+      "label": "Google Secret Manager",
+      "href": "fichas/google-secret-manager.html",
+      "area": "Tecnologias"
+    },
+    {
+      "id": "c:zero-trust",
+      "type": "conceito",
+      "label": "Zero Trust",
+      "href": "conceito-zero-trust.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "c:privilegio-minimo",
+      "type": "conceito",
+      "label": "Privilégio mínimo",
+      "href": "conceito-privilegio-minimo.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "p:unesp-ia-vault",
+      "type": "projeto",
+      "label": "unesp.IA Vault — candidato à homologação",
+      "href": "unesp-ia-vault.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "l:vault-interativo",
+      "type": "laboratorio",
+      "label": "Bancada interativa de segurança — Vault",
+      "href": "vault-interativo.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "l:vault-01",
+      "type": "laboratorio",
+      "label": "Vault · LAB01 — Variáveis de ambiente versus cofres digitais",
+      "href": "laboratorios/vault/lab01.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "l:vault-02",
+      "type": "laboratorio",
+      "label": "Vault · LAB02 — Instalação local do OpenBao",
+      "href": "laboratorios/vault/lab02.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "l:vault-03",
+      "type": "laboratorio",
+      "label": "Vault · LAB03 — Armazenamento e recuperação de segredos",
+      "href": "laboratorios/vault/lab03.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "l:vault-04",
+      "type": "laboratorio",
+      "label": "Vault · LAB04 — Identidade e autenticação AppRole",
+      "href": "laboratorios/vault/lab04.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "l:vault-05",
+      "type": "laboratorio",
+      "label": "Vault · LAB05 — Isolamento entre agentes e aplicações",
+      "href": "laboratorios/vault/lab05.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "l:vault-06",
+      "type": "laboratorio",
+      "label": "Vault · LAB06 — Integração com agentes Python",
+      "href": "laboratorios/vault/lab06.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "l:vault-07",
+      "type": "laboratorio",
+      "label": "Vault · LAB07 — Integração com n8n",
+      "href": "laboratorios/vault/lab07.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "l:vault-08",
+      "type": "laboratorio",
+      "label": "Vault · LAB08 — Integração com PydanticAI",
+      "href": "laboratorios/vault/lab08.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "l:vault-09",
+      "type": "laboratorio",
+      "label": "Vault · LAB09 — Integração com Agno e LangGraph",
+      "href": "laboratorios/vault/lab09.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "l:vault-10",
+      "type": "laboratorio",
+      "label": "Vault · LAB10 — Integração com OpenClaw e Hermes",
+      "href": "laboratorios/vault/lab10.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "l:vault-11",
+      "type": "laboratorio",
+      "label": "Vault · LAB11 — Renovação e revogação de tokens",
+      "href": "laboratorios/vault/lab11.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "l:vault-12",
+      "type": "laboratorio",
+      "label": "Vault · LAB12 — Rotação de credenciais",
+      "href": "laboratorios/vault/lab12.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "l:vault-13",
+      "type": "laboratorio",
+      "label": "Vault · LAB13 — Auditoria e monitoramento",
+      "href": "laboratorios/vault/lab13.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "l:vault-14",
+      "type": "laboratorio",
+      "label": "Vault · LAB14 — Backup e recuperação",
+      "href": "laboratorios/vault/lab14.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "l:vault-15",
+      "type": "laboratorio",
+      "label": "Vault · LAB15 — Cofre distribuído e tolerância a falhas",
+      "href": "laboratorios/vault/lab15.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "l:vault-16",
+      "type": "laboratorio",
+      "label": "Vault · LAB16 — Instanciação do unesp.IA Vault",
+      "href": "laboratorios/vault/lab16.html",
+      "area": "Integração do grafo"
+    },
+    {
+      "id": "l:vault-trilha",
+      "type": "laboratorio",
+      "label": "unesp.IA Vault — 16 laboratórios",
+      "href": "laboratorios/vault/index.html",
+      "area": "Integração do grafo"
     }
   ],
   "relations": [
@@ -28711,6 +28886,328 @@
     {
       "source": "c:agentes-voz",
       "target": "l:voz-12",
+      "type": "estudado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:cyberark",
+      "target": "cat:seguranca-e-governanca-de-agentes",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:cyberark",
+      "target": "c:cofre-credenciais",
+      "type": "apoia",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:aws-secrets-manager",
+      "target": "cat:seguranca-e-governanca-de-agentes",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:aws-secrets-manager",
+      "target": "c:cofre-credenciais",
+      "type": "apoia",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:azure-key-vault",
+      "target": "cat:seguranca-e-governanca-de-agentes",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:azure-key-vault",
+      "target": "c:cofre-credenciais",
+      "type": "apoia",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:google-secret-manager",
+      "target": "cat:seguranca-e-governanca-de-agentes",
+      "type": "classificado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:google-secret-manager",
+      "target": "c:cofre-credenciais",
+      "type": "apoia",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:zero-trust",
+      "target": "c:cofre-credenciais",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "c:privilegio-minimo",
+      "target": "c:cofre-credenciais",
+      "type": "relacionado_a",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "p:unesp-ia-vault",
+      "target": "c:cofre-credenciais",
+      "type": "materializa_proposta_de",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "p:unesp-ia-vault",
+      "target": "t:openbao",
+      "type": "tecnologia_proposta",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:vault-interativo",
+      "target": "p:unesp-ia-vault",
+      "type": "simula",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "p:unesp-ia-vault",
+      "target": "l:vault-01",
+      "type": "estudado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:vault-01",
+      "target": "t:openbao",
+      "type": "usa_como_referencia",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "p:unesp-ia-vault",
+      "target": "l:vault-02",
+      "type": "estudado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:vault-02",
+      "target": "t:openbao",
+      "type": "usa_como_referencia",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "p:unesp-ia-vault",
+      "target": "l:vault-03",
+      "type": "estudado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:vault-03",
+      "target": "t:openbao",
+      "type": "usa_como_referencia",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "p:unesp-ia-vault",
+      "target": "l:vault-04",
+      "type": "estudado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:vault-04",
+      "target": "t:openbao",
+      "type": "usa_como_referencia",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "p:unesp-ia-vault",
+      "target": "l:vault-05",
+      "type": "estudado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:vault-05",
+      "target": "t:openbao",
+      "type": "usa_como_referencia",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "p:unesp-ia-vault",
+      "target": "l:vault-06",
+      "type": "estudado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:vault-06",
+      "target": "t:openbao",
+      "type": "usa_como_referencia",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "p:unesp-ia-vault",
+      "target": "l:vault-07",
+      "type": "estudado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:vault-07",
+      "target": "t:openbao",
+      "type": "usa_como_referencia",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "p:unesp-ia-vault",
+      "target": "l:vault-08",
+      "type": "estudado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:vault-08",
+      "target": "t:openbao",
+      "type": "usa_como_referencia",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "p:unesp-ia-vault",
+      "target": "l:vault-09",
+      "type": "estudado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:vault-09",
+      "target": "t:openbao",
+      "type": "usa_como_referencia",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "p:unesp-ia-vault",
+      "target": "l:vault-10",
+      "type": "estudado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:vault-10",
+      "target": "t:openbao",
+      "type": "usa_como_referencia",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "p:unesp-ia-vault",
+      "target": "l:vault-11",
+      "type": "estudado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:vault-11",
+      "target": "t:openbao",
+      "type": "usa_como_referencia",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "p:unesp-ia-vault",
+      "target": "l:vault-12",
+      "type": "estudado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:vault-12",
+      "target": "t:openbao",
+      "type": "usa_como_referencia",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "p:unesp-ia-vault",
+      "target": "l:vault-13",
+      "type": "estudado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:vault-13",
+      "target": "t:openbao",
+      "type": "usa_como_referencia",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "p:unesp-ia-vault",
+      "target": "l:vault-14",
+      "type": "estudado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:vault-14",
+      "target": "t:openbao",
+      "type": "usa_como_referencia",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "p:unesp-ia-vault",
+      "target": "l:vault-15",
+      "type": "estudado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:vault-15",
+      "target": "t:openbao",
+      "type": "usa_como_referencia",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "p:unesp-ia-vault",
+      "target": "l:vault-16",
+      "type": "estudado_em",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "l:vault-16",
+      "target": "t:openbao",
+      "type": "usa_como_referencia",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
+    },
+    {
+      "source": "p:unesp-ia-vault",
+      "target": "l:vault-trilha",
       "type": "estudado_em",
       "provenance": "knowledge/registry.json",
       "status": "curadoria_didatica"

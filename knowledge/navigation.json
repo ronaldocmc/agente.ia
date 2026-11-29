@@ -38,7 +38,6 @@
         "skills.html",
         "segundo-cerebro.html",
         "seguranca.html",
-        "gestao-segredos.html",
         "agentes-voz.html"
       ]
     },
@@ -72,6 +71,8 @@
       "paths": [
         "ciclo-engenharia.html",
         "expansao-tecnologica.html",
+        "gestao-segredos.html",
+        "unesp-ia-vault.html",
         "agentes-producao.html",
         "implantacao-custos.html"
       ]
@@ -182,6 +183,7 @@
     "publicacoes-tecnicas.html": "Publicações Técnicas unesp.IA",
     "laboratorios/paperclip-13/index.html": "Paperclip — 12 laboratórios",
     "gestao-segredos.html": "Gestão de segredos e credenciais",
-    "agentes-voz.html": "Agentes de voz e comunicação multimodal"
+    "agentes-voz.html": "Agentes de voz e comunicação multimodal",
+    "unesp-ia-vault.html": "unesp.IA Vault — estudo de caso"
   }
 }
