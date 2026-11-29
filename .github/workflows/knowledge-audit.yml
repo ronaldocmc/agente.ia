@@ -32,6 +32,8 @@ jobs:
       - name: Test voice agent deterministic labs
         run: |
           node --check assets/voz-interativa.js
+          node --check assets/voz-atividade.js
+          node --input-type=module --check < assets/voz-whisper-worker.js
           python -m unittest discover -s laboratorios/voz -p 'test_*.py' -v
           python laboratorios/voz/simular.py --all
           python -m py_compile laboratorios/voz/stt.py laboratorios/voz/stream.py
@@ -40,6 +42,8 @@ jobs:
           python -m pip install -r laboratorios/voz/gateway/requirements.txt
           python -m unittest discover -s laboratorios/voz/gateway -p 'test_*.py' -v
           python -m py_compile laboratorios/voz/gateway/agent_pydantic.py
+      - name: Package voice materials
+        run: python scripts/package_voz.py
       - name: Package OpenBao materials
         run: python scripts/package_openbao.py
       - name: Package Paperclip materials
@@ -56,3 +60,4 @@ jobs:
             knowledge/audit.json
             laboratorios/paperclip-13/kit-laboratorios.zip
             laboratorios/openbao/kit-laboratorios.zip
+            laboratorios/voz/kit-laboratorios.zip
