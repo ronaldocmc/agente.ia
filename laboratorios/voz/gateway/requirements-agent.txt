@@ -1,0 +1,2 @@
+-r requirements.txt
+pydantic-ai>=1,<2

@@ -10,6 +10,8 @@ from fastapi.responses import Response
 from pydantic import BaseModel, Field
 
 MODE=os.getenv("VOICE_MODE","demo")
+AGENT_PROVIDER=os.getenv("VOICE_AGENT_PROVIDER","ollama")
+if AGENT_PROVIDER not in {"ollama","pydanticai"}: raise RuntimeError("VOICE_AGENT_PROVIDER inválido")
 TOKEN=os.getenv("VOICE_TOKEN","")
 TOKEN_FILE=os.getenv("VOICE_TOKEN_FILE","")
 if TOKEN_FILE:
@@ -82,8 +84,12 @@ async def agent(body:Text):
     try:
         if MODE=="demo": result=demo(body.text)
         else:
-            async with LOCK: result=await ollama(body.text)
-        return {"text":result[:8000],"provider":"demo" if MODE=="demo" else "ollama","elapsed_ms":round((time.monotonic()-start)*1000)}
+            async with LOCK:
+                if AGENT_PROVIDER=="pydanticai":
+                    from agent_pydantic import run_agent
+                    result=await asyncio.wait_for(run_agent(body.text),timeout=60)
+                else: result=await ollama(body.text)
+        return {"text":result[:8000],"provider":"demo" if MODE=="demo" else AGENT_PROVIDER,"elapsed_ms":round((time.monotonic()-start)*1000)}
     except Exception: raise HTTPException(503,"Agente indisponível") from None
 def synthesize(text):
     model=os.getenv("PIPER_MODEL","")
