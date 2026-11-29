@@ -1,0 +1,76 @@
+name: Agente.IA - auditoria e homologacao local
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  auditoria:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Auditoria estrutural
+        run: python auditoria/validar_plataforma.py
+      - name: Evidencia de auditoria
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: auditoria-estatica
+          path: auditoria/resultado.json
+          if-no-files-found: warn
+  laboratorios:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install pytest
+      - name: Laboratorios locais existentes
+        run: python laboratorios/validar_laboratorios.py
+      - name: Evidencia local
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: laboratorios-locais
+          path: laboratorios/resultado_validacao_local.json
+          if-no-files-found: warn
+      - name: Vault Python
+        working-directory: laboratorios/vault/exemplos
+        run: python -m unittest -v test_backend test_lifecycle
+      - name: MCP
+        working-directory: laboratorios/vault/exemplos
+        run: |
+          python -m pip install -r requirements-mcp.txt
+          python -m pip freeze
+          python -m unittest -v test_mcp
+  interface:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python auditoria/testar_interface.py

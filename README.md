@@ -14,3 +14,6 @@ O histórico das edições está isolado em `HISTORICO_EDITORIAL.md`. Nomes de a
 ## Ampliação temática: Grok Bot e Segundo Cérebro
 Novas páginas: `grok-bot.html`, `agentes-construtores.html`, `segundo-cerebro.html`, `laboratorio-grok.html`, com ficha `fichas/grok-bot.html`. O grafo e menu foram integrados; nenhuma referência de versão editorial aparece nos novos títulos do menu.
 Laboratório: `laboratorios/segundo_cerebro_exemplo/`, testes: `python -m pytest -q` (4 aprovados com dados sintéticos). Plataformas reais não foram executadas.
+
+## Consolidação e homologação
+Consulte [Qualidade dos laboratórios](qualidade-laboratorios.html#homologacao-consolidada), [Auditoria automatizada](auditoria/README.md), [Trilha Vault](laboratorios/vault/index.html) e [Registro de versão](VERSAO_CONSOLIDADA.md). A versão consolidada é candidata à homologação; não constitui aprovação de todos os runtimes ou avaliação científica concluída.
