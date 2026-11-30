@@ -21,9 +21,11 @@ Para Vault/MCP, consulte ../laboratorios/vault/exemplos/README.md. A automação
 
 ## Evidências e estado
 - Evidência histórica de 14/11/2026: 14 grupos, 62 verificações locais/simuladas registradas em laboratorios/resultado_validacao_local.json.
-- Novos testes Vault: 19 preparados; resultado depende da execução.
+- Vault Python: 16/16 aprovados; MCP: 4/4 aprovados no PR #2. Consulte [evidências de 29/11/2026](EVIDENCIAS_2026-11-29.md).
 - Verificação estrutural da extensão Vault: 490 nós, 677 relações, 607 entidades semânticas, 2366 relações semânticas e 565 registros de pesquisa.
 - Runtimes externos, OpenBao real, GitHub Pages publicado e avaliação científica: requerem comprovação independente.
 
 ## Portões
 A versão técnica somente será homologada quando auditoria, execução local e smoke tests estiverem aprovados para o mesmo commit, com falhas críticas resolvidas. Revisão semântica e tecnológica, testes reais dos frameworks, implantação institucional e pesquisa educacional são portões separados.
+
+A auditoria do PR #2 passou sem erros bloqueantes e registrou dois links internos ausentes e 200 fichas com indicadores heurísticos de revisão. A revisão manual continua pendente.
