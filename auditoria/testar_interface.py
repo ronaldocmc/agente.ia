@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PAGES = ["index.html", "orientador-aprendizagem.html", "comparar-tecnologias.html",
          "matriz.html", "grafo.html", "base-semantica.html", "interativo.html",
          "simuladores.html", *["simulador-s%02d.html" % i for i in range(1, 6)],
-         "qualidade-laboratorios.html", "formacao-individual-11.html", "formacao-individual-12.html", "formacao-individual-13.html", "laboratorios/paperclip-13/index.html",
+         "qualidade-laboratorios.html", "formacao-individual-11.html", *["laboratorios/agno-221/lab%02d/index.html" % i for i in range(1, 14)], "formacao-individual-12.html", "formacao-individual-13.html", "laboratorios/paperclip-13/index.html",
          *["laboratorios/paperclip-13/lab%02d/index.html" % i for i in range(1, 13)], "laboratorios/openbot-251/index.html", "gestao-segredos.html", "vault-interativo.html",
          "unesp-ia-vault.html", "laboratorios/vault/index.html",
          "laboratorios/vault/comparativo.html", "laboratorios/vault/implantacao-independente.html",
@@ -57,6 +57,10 @@ def main():
                             assert page.locator(".tg-copy").count() > 0
                             page.locator(".tg-checklist input").first.check()
                             assert "1 de 6" in page.locator(".tg-progress").inner_text()
+                        if path.startswith("laboratorios/agno-221/lab"):
+                            assert page.locator(".tg-step").count() == 6
+                            assert page.locator(".tg-copy").count() > 0
+                            assert page.locator(".lab-nav").count() == 2
                         if path.startswith("laboratorios/paperclip-13/lab"):
                             assert page.locator(".tg-step").count() == 5
                             assert page.locator(".tg-copy").count() > 0
