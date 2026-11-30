@@ -4,16 +4,18 @@ Escopo editorial fechado: conhecer, selecionar, construir, avaliar e aplicar. Ne
 
 | Frente | Entrega | Estado |
 |---|---|---|
-| FIN01 | Auditoria e automação dos testes locais, Vault e MCP | 14 grupos locais, 16 testes Vault e 4 MCP aprovados no PR #2; demais runtimes pendentes |
+| FIN01 | Auditoria e automação dos testes locais, Vault e MCP | 14 grupos locais, 16 testes Vault, 4 MCP e testes de PydanticAI, LangGraph, Agno e OpenBao real aprovados; demais runtimes e LLMs pendentes |
 | FIN02 | Inventário heurístico das fichas e critérios de revisão | 224 fichas auditadas por heurística; 200 com indicadores de revisão manual |
 | FIN03 | Smoke tests de interface em desktop e mobile | Smoke tests de 36 páginas em duas larguras aprovados; fórmulas exigem avaliação específica |
 | FIN04 | Verificação automatizada do grafo, base semântica, busca e menu | CI aprovada sem erros bloqueantes; 2 links ausentes não bloqueantes; validade semântica não comprovada |
 | FIN05 | Orientador e seleção tecnológica | Smoke test aprovado; integração dos contratos e avaliação ainda pendentes |
 | FIN06 | Catálogo de aplicações e estudo de caso Vault | Documentação disponível; evidências de sistemas reais não verificadas |
 | FIN07 | Framework de pesquisa, protocolo e critérios | Pesquisa em desenvolvimento; avaliação científica não realizada |
-| FIN08 | Processo de publicação e homologação | PR #2 aprovado e incorporado à main; CI pós-merge e Pages a confirmar |
+| FIN08 | Processo de publicação e homologação | PRs #2 e #3 aprovados e incorporados à main; CI pós-merge e Pages a confirmar |
 
 Consolidação documental não é homologação técnica. Não houve acesso aos servidores institucionais, uso de segredos reais ou execução de serviços externos. A publicação dos arquivos no GitHub não comprova atualização do GitHub Pages.
 
 ## Evidências registradas
 [Relatório de homologação de 29/11/2026](auditoria/EVIDENCIAS_2026-11-29.md). Os testes referem-se ao SHA do PR #2; a publicação e a homologação integral permanecem condicionadas aos portões aplicáveis.
+
+[Homologação dos runtimes de referência — PR #3](auditoria/EVIDENCIAS_RUNTIMES.md). A versão de referência tem escopo didático delimitado; não equivale à certificação de todos os frameworks ou da implantação institucional.

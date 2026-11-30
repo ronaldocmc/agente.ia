@@ -10,3 +10,6 @@ A execução usa GitHub Actions, sem chaves comerciais e sem dados reais. A matr
 A versão da imagem OpenBao foi escolhida a partir da documentação oficial: https://openbao.org/downloads/. O workflow registra pip freeze para reprodução; as dependências Python ainda não estão totalmente travadas. Consulte as execuções e logs antes de declarar aprovação. Nenhuma credencial institucional é necessária.
 
 A execução do OpenBao real exige Docker em runner descartável. O modo dev não é seguro para produção. A porta é publicada apenas em loopback e o contêiner é removido ao fim do job.
+
+## Evidências confirmadas
+PydanticAI 2.77.0, LangGraph 1.2.24, Agno 3.2.1 e OpenBao 2.7.1 aprovados nos escopos acima, PR #3. [Relatório](../../../auditoria/EVIDENCIAS_RUNTIMES.md).
