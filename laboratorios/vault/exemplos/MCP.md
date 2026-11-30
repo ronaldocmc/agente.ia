@@ -29,3 +29,6 @@ Os testes MCP iniciam servidor stdio real via SDK e um backend HTTP sintético. 
 Somente laboratório local, sem dados reais. O HTTP de loopback não autentica chamadores: isolamento por usuário/container, controle de ferramentas, identidade de workload e autorização por operação são requisitos de implantação, não resultados demonstrados. Stdio não oferece segurança contra um host malicioso. Em servidores distintos, use transporte autenticado, TLS e políticas de rede; não exponha a porta 8765. Não disponibilize funções que retornem segredos ou aceitem caminhos arbitrários. Não instale em produção.
 
 Referência: https://github.com/modelcontextprotocol/python-sdk/tree/v1.x e https://py.sdk.modelcontextprotocol.io/migration/
+
+## Homologação dedicada
+O workflow `Vault - testes didaticos` possui o job independente `mcp-integracao`. Ele instala o SDK MCP 1.x, registra versões e executa quatro testes usando o servidor FastMCP real por stdio: autorizado, negado, falha do provedor e backend desligado. O cliente também verifica que a única ferramenta anunciada não exige nem anuncia parâmetros. Consulte o artefato `resultado-integracao-mcp` e o SHA associado. A aprovação é condicionada ao resultado efetivo; não implica validação de OpenBao real ou segurança de produção.
