@@ -1,0 +1,75 @@
+name: Agente.IA - plataformas V1.1
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/plataformas-v11.yml'
+      - 'laboratorios/paperclip-13/**'
+      - 'laboratorios/tutoriais-tecnologia/PLATAFORMAS_V11.md'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/plataformas-v11.yml'
+      - 'laboratorios/paperclip-13/**'
+      - 'laboratorios/tutoriais-tecnologia/PLATAFORMAS_V11.md'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cli-node:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [openclaw, paperclipai]
+    steps:
+      - name: Instalar em imagem descartável e verificar CLI offline
+        env:
+          PACKAGE: ${{ matrix.package }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$PACKAGE" = openclaw || test "$PACKAGE" = paperclipai
+          docker pull node:26-bookworm-slim
+          container=$(docker create node:26-bookworm-slim sh -ec 'npm install -g "$1" && npm list -g "$1" --depth=0' sh "$PACKAGE")
+          trap 'docker rm -f "$container" >/dev/null 2>&1 || true; docker image rm agenteia-cli-test >/dev/null 2>&1 || true' EXIT
+          docker start -a "$container"
+          test "$(docker inspect "$container" --format '{{.State.ExitCode}}')" = 0
+          docker commit "$container" agenteia-cli-test
+          docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges --user node --entrypoint "$PACKAGE" agenteia-cli-test --help
+          echo "CLI instalada e ajuda verificada; sem execução funcional."
+  hermes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Verificar versão da imagem oficial
+        run: |
+          set -euo pipefail
+          image=nousresearch/hermes-agent:latest
+          docker pull "$image"
+          docker image inspect "$image" --format '{{json .RepoDigests}}'
+          docker run --rm --network none --security-opt no-new-privileges "$image" --version
+          echo "Somente versão; sem agente ou skill."
+  openbot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Verificar versão do pacote de servidor
+        run: |
+          set -euo pipefail
+          image=ghcr.io/nightly-labs/openbot:0.76.1
+          docker pull "$image"
+          docker image inspect "$image" --format '{{json .RepoDigests}}'
+          docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges --entrypoint openbot "$image" version
+          echo "Somente versão; sem login, servidor funcional ou agente."
+  baseline-paperclip:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest discover -s laboratorios/paperclip-13 -p test_baseline.py -v
