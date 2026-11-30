@@ -23,3 +23,6 @@ Tutoriais principais padronizados com CSS compartilhado, diagramas conceituais a
 
 ## V1.1 — EV02: fechamento dos 13 tutoriais
 Sete diagramas específicos de arquitetura e protocolos de evidências para atividades 02–06, 09 e 10. Checklists de entrega em n8n, Hermes e OpenClaw sem alterar seus tutoriais ilustrados. Todos os tutoriais individuais incluídos na homologação de interface. Escopo editorial, sem alegação de homologação real de runtimes.
+
+## V1.1 — EV03–EV05
+Cobertura de fichas e perfis, relações tipadas, inventário de curadoria e contrato de decisão integrado ao orientador. Consulte auditoria/CONHECIMENTO_V11.md. Validação automatizada não equivale a revisão factual integral ou avaliação científica.

@@ -4797,6 +4797,20 @@
         "kind": "laboratorio",
         "href": "laboratorios/vault/implantacao-independente.html",
         "summary": "Roteiro de dois servidores privados, TLS, AppRole, isolamento e critérios de homologação."
+      },
+      {
+        "id": "t:google-docs",
+        "label": "Google Docs",
+        "kind": "tecnologia",
+        "href": "fichas/google-docs.html",
+        "summary": "Editor de documentos utilizado como integração autorizada em automações."
+      },
+      {
+        "id": "t:google-drive",
+        "label": "Google Drive",
+        "kind": "tecnologia",
+        "href": "fichas/google-drive.html",
+        "summary": "Armazenamento e compartilhamento de arquivos utilizados em automações autorizadas."
       }
     ],
     "edges": [
@@ -8184,6 +8198,16 @@
         "source": "p:unesp-ia-vault",
         "target": "l:vault-implantacao",
         "relation": "estudado em"
+      },
+      {
+        "source": "t:n8n",
+        "target": "t:google-docs",
+        "relation": "pode integrar"
+      },
+      {
+        "source": "t:n8n",
+        "target": "t:google-drive",
+        "relation": "pode integrar"
       }
     ],
     "version": "integrada-automacao",
@@ -11010,6 +11034,16 @@
       "title": "Vault — implantação em servidor independente",
       "url": "laboratorios/vault/implantacao-independente.html",
       "type": "Laboratório"
+    },
+    {
+      "title": "Google Docs",
+      "url": "fichas/google-docs.html",
+      "type": "Tecnologia"
+    },
+    {
+      "title": "Google Drive",
+      "url": "fichas/google-drive.html",
+      "type": "Tecnologia"
     }
   ]
 }

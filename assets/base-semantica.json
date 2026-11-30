@@ -11848,7 +11848,50 @@
       "type": "tecnologia",
       "label": "OpenBot",
       "href": "fichas/openbot.html",
-      "area": "Tecnologias"
+      "area": "Tecnologias",
+      "implantacao_custos": {
+        "categoria": "Não confirmado",
+        "fornecedor": "Não confirmado",
+        "licenca": "Não confirmado",
+        "implantacao": "Não confirmado",
+        "ambiente": "Não confirmado",
+        "infra": "Não confirmado",
+        "persistencia_computador": "Não confirmado",
+        "persistencia_agente": "Não confirmado",
+        "administracao": "Não confirmado",
+        "modelos": "Não confirmado",
+        "dependencia": "Não confirmado",
+        "offline": "Não confirmado",
+        "compartilhamento": "Não confirmado",
+        "aquisicao": "Não confirmado",
+        "operacao": "Não confirmado",
+        "seguranca": "Não confirmado",
+        "soberania": "Não confirmado",
+        "portabilidade": "Não confirmado",
+        "status": "Pendente de curadoria",
+        "fontes": [],
+        "criterios": {
+          "proprio": null,
+          "local": null,
+          "sem_assinatura": null,
+          "offline": null
+        },
+        "estados": {
+          "proprio": "Não confirmado",
+          "local": "Não confirmado",
+          "sem_assinatura": "Não confirmado",
+          "offline": "Não confirmado"
+        },
+        "condicoes": {
+          "proprio": "Confirmação documental específica pendente.",
+          "local": "Confirmação documental específica pendente.",
+          "sem_assinatura": "Confirmação documental específica pendente.",
+          "offline": "Confirmação documental específica pendente."
+        },
+        "finalidade": "Não confirmado",
+        "modo": "Não confirmado",
+        "instalacao_detalhada": "Não confirmado"
+      }
     },
     {
       "id": "l:openbot-12",
@@ -12142,21 +12185,150 @@
       "type": "tecnologia",
       "label": "OpenBao",
       "href": "fichas/openbao.html",
-      "area": "Tecnologias"
+      "area": "Tecnologias",
+      "implantacao_custos": {
+        "categoria": "Não confirmado",
+        "fornecedor": "Não confirmado",
+        "licenca": "Não confirmado",
+        "implantacao": "Não confirmado",
+        "ambiente": "Não confirmado",
+        "infra": "Não confirmado",
+        "persistencia_computador": "Não confirmado",
+        "persistencia_agente": "Não confirmado",
+        "administracao": "Não confirmado",
+        "modelos": "Não confirmado",
+        "dependencia": "Não confirmado",
+        "offline": "Não confirmado",
+        "compartilhamento": "Não confirmado",
+        "aquisicao": "Não confirmado",
+        "operacao": "Não confirmado",
+        "seguranca": "Não confirmado",
+        "soberania": "Não confirmado",
+        "portabilidade": "Não confirmado",
+        "status": "Pendente de curadoria",
+        "fontes": [],
+        "criterios": {
+          "proprio": null,
+          "local": null,
+          "sem_assinatura": null,
+          "offline": null
+        },
+        "estados": {
+          "proprio": "Não confirmado",
+          "local": "Não confirmado",
+          "sem_assinatura": "Não confirmado",
+          "offline": "Não confirmado"
+        },
+        "condicoes": {
+          "proprio": "Confirmação documental específica pendente.",
+          "local": "Confirmação documental específica pendente.",
+          "sem_assinatura": "Confirmação documental específica pendente.",
+          "offline": "Confirmação documental específica pendente."
+        },
+        "finalidade": "Não confirmado",
+        "modo": "Não confirmado",
+        "instalacao_detalhada": "Não confirmado"
+      }
     },
     {
       "id": "t:infisical",
       "type": "tecnologia",
       "label": "Infisical",
       "href": "fichas/infisical.html",
-      "area": "Tecnologias"
+      "area": "Tecnologias",
+      "implantacao_custos": {
+        "categoria": "Não confirmado",
+        "fornecedor": "Não confirmado",
+        "licenca": "Não confirmado",
+        "implantacao": "Não confirmado",
+        "ambiente": "Não confirmado",
+        "infra": "Não confirmado",
+        "persistencia_computador": "Não confirmado",
+        "persistencia_agente": "Não confirmado",
+        "administracao": "Não confirmado",
+        "modelos": "Não confirmado",
+        "dependencia": "Não confirmado",
+        "offline": "Não confirmado",
+        "compartilhamento": "Não confirmado",
+        "aquisicao": "Não confirmado",
+        "operacao": "Não confirmado",
+        "seguranca": "Não confirmado",
+        "soberania": "Não confirmado",
+        "portabilidade": "Não confirmado",
+        "status": "Pendente de curadoria",
+        "fontes": [],
+        "criterios": {
+          "proprio": null,
+          "local": null,
+          "sem_assinatura": null,
+          "offline": null
+        },
+        "estados": {
+          "proprio": "Não confirmado",
+          "local": "Não confirmado",
+          "sem_assinatura": "Não confirmado",
+          "offline": "Não confirmado"
+        },
+        "condicoes": {
+          "proprio": "Confirmação documental específica pendente.",
+          "local": "Confirmação documental específica pendente.",
+          "sem_assinatura": "Confirmação documental específica pendente.",
+          "offline": "Confirmação documental específica pendente."
+        },
+        "finalidade": "Não confirmado",
+        "modo": "Não confirmado",
+        "instalacao_detalhada": "Não confirmado"
+      }
     },
     {
       "id": "t:docker-compose-secrets",
       "type": "tecnologia",
       "label": "Docker Compose Secrets",
       "href": "fichas/docker-compose-secrets.html",
-      "area": "Tecnologias"
+      "area": "Tecnologias",
+      "implantacao_custos": {
+        "categoria": "Não confirmado",
+        "fornecedor": "Não confirmado",
+        "licenca": "Não confirmado",
+        "implantacao": "Não confirmado",
+        "ambiente": "Não confirmado",
+        "infra": "Não confirmado",
+        "persistencia_computador": "Não confirmado",
+        "persistencia_agente": "Não confirmado",
+        "administracao": "Não confirmado",
+        "modelos": "Não confirmado",
+        "dependencia": "Não confirmado",
+        "offline": "Não confirmado",
+        "compartilhamento": "Não confirmado",
+        "aquisicao": "Não confirmado",
+        "operacao": "Não confirmado",
+        "seguranca": "Não confirmado",
+        "soberania": "Não confirmado",
+        "portabilidade": "Não confirmado",
+        "status": "Pendente de curadoria",
+        "fontes": [],
+        "criterios": {
+          "proprio": null,
+          "local": null,
+          "sem_assinatura": null,
+          "offline": null
+        },
+        "estados": {
+          "proprio": "Não confirmado",
+          "local": "Não confirmado",
+          "sem_assinatura": "Não confirmado",
+          "offline": "Não confirmado"
+        },
+        "condicoes": {
+          "proprio": "Confirmação documental específica pendente.",
+          "local": "Confirmação documental específica pendente.",
+          "sem_assinatura": "Confirmação documental específica pendente.",
+          "offline": "Confirmação documental específica pendente."
+        },
+        "finalidade": "Não confirmado",
+        "modo": "Não confirmado",
+        "instalacao_detalhada": "Não confirmado"
+      }
     },
     {
       "id": "c:gestao-segredos-arquitetura",
@@ -12352,84 +12524,600 @@
       "type": "tecnologia",
       "label": "whisper.cpp",
       "href": "fichas/whisper-cpp.html",
-      "area": "Tecnologias"
+      "area": "Tecnologias",
+      "implantacao_custos": {
+        "categoria": "Não confirmado",
+        "fornecedor": "Não confirmado",
+        "licenca": "Não confirmado",
+        "implantacao": "Não confirmado",
+        "ambiente": "Não confirmado",
+        "infra": "Não confirmado",
+        "persistencia_computador": "Não confirmado",
+        "persistencia_agente": "Não confirmado",
+        "administracao": "Não confirmado",
+        "modelos": "Não confirmado",
+        "dependencia": "Não confirmado",
+        "offline": "Não confirmado",
+        "compartilhamento": "Não confirmado",
+        "aquisicao": "Não confirmado",
+        "operacao": "Não confirmado",
+        "seguranca": "Não confirmado",
+        "soberania": "Não confirmado",
+        "portabilidade": "Não confirmado",
+        "status": "Pendente de curadoria",
+        "fontes": [],
+        "criterios": {
+          "proprio": null,
+          "local": null,
+          "sem_assinatura": null,
+          "offline": null
+        },
+        "estados": {
+          "proprio": "Não confirmado",
+          "local": "Não confirmado",
+          "sem_assinatura": "Não confirmado",
+          "offline": "Não confirmado"
+        },
+        "condicoes": {
+          "proprio": "Confirmação documental específica pendente.",
+          "local": "Confirmação documental específica pendente.",
+          "sem_assinatura": "Confirmação documental específica pendente.",
+          "offline": "Confirmação documental específica pendente."
+        },
+        "finalidade": "Não confirmado",
+        "modo": "Não confirmado",
+        "instalacao_detalhada": "Não confirmado"
+      }
     },
     {
       "id": "t:vosk",
       "type": "tecnologia",
       "label": "Vosk",
       "href": "fichas/vosk.html",
-      "area": "Tecnologias"
+      "area": "Tecnologias",
+      "implantacao_custos": {
+        "categoria": "Não confirmado",
+        "fornecedor": "Não confirmado",
+        "licenca": "Não confirmado",
+        "implantacao": "Não confirmado",
+        "ambiente": "Não confirmado",
+        "infra": "Não confirmado",
+        "persistencia_computador": "Não confirmado",
+        "persistencia_agente": "Não confirmado",
+        "administracao": "Não confirmado",
+        "modelos": "Não confirmado",
+        "dependencia": "Não confirmado",
+        "offline": "Não confirmado",
+        "compartilhamento": "Não confirmado",
+        "aquisicao": "Não confirmado",
+        "operacao": "Não confirmado",
+        "seguranca": "Não confirmado",
+        "soberania": "Não confirmado",
+        "portabilidade": "Não confirmado",
+        "status": "Pendente de curadoria",
+        "fontes": [],
+        "criterios": {
+          "proprio": null,
+          "local": null,
+          "sem_assinatura": null,
+          "offline": null
+        },
+        "estados": {
+          "proprio": "Não confirmado",
+          "local": "Não confirmado",
+          "sem_assinatura": "Não confirmado",
+          "offline": "Não confirmado"
+        },
+        "condicoes": {
+          "proprio": "Confirmação documental específica pendente.",
+          "local": "Confirmação documental específica pendente.",
+          "sem_assinatura": "Confirmação documental específica pendente.",
+          "offline": "Confirmação documental específica pendente."
+        },
+        "finalidade": "Não confirmado",
+        "modo": "Não confirmado",
+        "instalacao_detalhada": "Não confirmado"
+      }
     },
     {
       "id": "t:silero-vad",
       "type": "tecnologia",
       "label": "Silero VAD",
       "href": "fichas/silero-vad.html",
-      "area": "Tecnologias"
+      "area": "Tecnologias",
+      "implantacao_custos": {
+        "categoria": "Não confirmado",
+        "fornecedor": "Não confirmado",
+        "licenca": "Não confirmado",
+        "implantacao": "Não confirmado",
+        "ambiente": "Não confirmado",
+        "infra": "Não confirmado",
+        "persistencia_computador": "Não confirmado",
+        "persistencia_agente": "Não confirmado",
+        "administracao": "Não confirmado",
+        "modelos": "Não confirmado",
+        "dependencia": "Não confirmado",
+        "offline": "Não confirmado",
+        "compartilhamento": "Não confirmado",
+        "aquisicao": "Não confirmado",
+        "operacao": "Não confirmado",
+        "seguranca": "Não confirmado",
+        "soberania": "Não confirmado",
+        "portabilidade": "Não confirmado",
+        "status": "Pendente de curadoria",
+        "fontes": [],
+        "criterios": {
+          "proprio": null,
+          "local": null,
+          "sem_assinatura": null,
+          "offline": null
+        },
+        "estados": {
+          "proprio": "Não confirmado",
+          "local": "Não confirmado",
+          "sem_assinatura": "Não confirmado",
+          "offline": "Não confirmado"
+        },
+        "condicoes": {
+          "proprio": "Confirmação documental específica pendente.",
+          "local": "Confirmação documental específica pendente.",
+          "sem_assinatura": "Confirmação documental específica pendente.",
+          "offline": "Confirmação documental específica pendente."
+        },
+        "finalidade": "Não confirmado",
+        "modo": "Não confirmado",
+        "instalacao_detalhada": "Não confirmado"
+      }
     },
     {
       "id": "t:webrtc-vad",
       "type": "tecnologia",
       "label": "WebRTC VAD",
       "href": "fichas/webrtc-vad.html",
-      "area": "Tecnologias"
+      "area": "Tecnologias",
+      "implantacao_custos": {
+        "categoria": "Não confirmado",
+        "fornecedor": "Não confirmado",
+        "licenca": "Não confirmado",
+        "implantacao": "Não confirmado",
+        "ambiente": "Não confirmado",
+        "infra": "Não confirmado",
+        "persistencia_computador": "Não confirmado",
+        "persistencia_agente": "Não confirmado",
+        "administracao": "Não confirmado",
+        "modelos": "Não confirmado",
+        "dependencia": "Não confirmado",
+        "offline": "Não confirmado",
+        "compartilhamento": "Não confirmado",
+        "aquisicao": "Não confirmado",
+        "operacao": "Não confirmado",
+        "seguranca": "Não confirmado",
+        "soberania": "Não confirmado",
+        "portabilidade": "Não confirmado",
+        "status": "Pendente de curadoria",
+        "fontes": [],
+        "criterios": {
+          "proprio": null,
+          "local": null,
+          "sem_assinatura": null,
+          "offline": null
+        },
+        "estados": {
+          "proprio": "Não confirmado",
+          "local": "Não confirmado",
+          "sem_assinatura": "Não confirmado",
+          "offline": "Não confirmado"
+        },
+        "condicoes": {
+          "proprio": "Confirmação documental específica pendente.",
+          "local": "Confirmação documental específica pendente.",
+          "sem_assinatura": "Confirmação documental específica pendente.",
+          "offline": "Confirmação documental específica pendente."
+        },
+        "finalidade": "Não confirmado",
+        "modo": "Não confirmado",
+        "instalacao_detalhada": "Não confirmado"
+      }
     },
     {
       "id": "t:kokoro",
       "type": "tecnologia",
       "label": "Kokoro TTS",
       "href": "fichas/kokoro.html",
-      "area": "Tecnologias"
+      "area": "Tecnologias",
+      "implantacao_custos": {
+        "categoria": "Não confirmado",
+        "fornecedor": "Não confirmado",
+        "licenca": "Não confirmado",
+        "implantacao": "Não confirmado",
+        "ambiente": "Não confirmado",
+        "infra": "Não confirmado",
+        "persistencia_computador": "Não confirmado",
+        "persistencia_agente": "Não confirmado",
+        "administracao": "Não confirmado",
+        "modelos": "Não confirmado",
+        "dependencia": "Não confirmado",
+        "offline": "Não confirmado",
+        "compartilhamento": "Não confirmado",
+        "aquisicao": "Não confirmado",
+        "operacao": "Não confirmado",
+        "seguranca": "Não confirmado",
+        "soberania": "Não confirmado",
+        "portabilidade": "Não confirmado",
+        "status": "Pendente de curadoria",
+        "fontes": [],
+        "criterios": {
+          "proprio": null,
+          "local": null,
+          "sem_assinatura": null,
+          "offline": null
+        },
+        "estados": {
+          "proprio": "Não confirmado",
+          "local": "Não confirmado",
+          "sem_assinatura": "Não confirmado",
+          "offline": "Não confirmado"
+        },
+        "condicoes": {
+          "proprio": "Confirmação documental específica pendente.",
+          "local": "Confirmação documental específica pendente.",
+          "sem_assinatura": "Confirmação documental específica pendente.",
+          "offline": "Confirmação documental específica pendente."
+        },
+        "finalidade": "Não confirmado",
+        "modo": "Não confirmado",
+        "instalacao_detalhada": "Não confirmado"
+      }
     },
     {
       "id": "t:coqui-tts",
       "type": "tecnologia",
       "label": "Coqui TTS",
       "href": "fichas/coqui-tts.html",
-      "area": "Tecnologias"
+      "area": "Tecnologias",
+      "implantacao_custos": {
+        "categoria": "Não confirmado",
+        "fornecedor": "Não confirmado",
+        "licenca": "Não confirmado",
+        "implantacao": "Não confirmado",
+        "ambiente": "Não confirmado",
+        "infra": "Não confirmado",
+        "persistencia_computador": "Não confirmado",
+        "persistencia_agente": "Não confirmado",
+        "administracao": "Não confirmado",
+        "modelos": "Não confirmado",
+        "dependencia": "Não confirmado",
+        "offline": "Não confirmado",
+        "compartilhamento": "Não confirmado",
+        "aquisicao": "Não confirmado",
+        "operacao": "Não confirmado",
+        "seguranca": "Não confirmado",
+        "soberania": "Não confirmado",
+        "portabilidade": "Não confirmado",
+        "status": "Pendente de curadoria",
+        "fontes": [],
+        "criterios": {
+          "proprio": null,
+          "local": null,
+          "sem_assinatura": null,
+          "offline": null
+        },
+        "estados": {
+          "proprio": "Não confirmado",
+          "local": "Não confirmado",
+          "sem_assinatura": "Não confirmado",
+          "offline": "Não confirmado"
+        },
+        "condicoes": {
+          "proprio": "Confirmação documental específica pendente.",
+          "local": "Confirmação documental específica pendente.",
+          "sem_assinatura": "Confirmação documental específica pendente.",
+          "offline": "Confirmação documental específica pendente."
+        },
+        "finalidade": "Não confirmado",
+        "modo": "Não confirmado",
+        "instalacao_detalhada": "Não confirmado"
+      }
     },
     {
       "id": "t:openai-realtime",
       "type": "tecnologia",
       "label": "OpenAI Realtime",
       "href": "fichas/openai-realtime.html",
-      "area": "Tecnologias"
+      "area": "Tecnologias",
+      "implantacao_custos": {
+        "categoria": "Não confirmado",
+        "fornecedor": "Não confirmado",
+        "licenca": "Não confirmado",
+        "implantacao": "Não confirmado",
+        "ambiente": "Não confirmado",
+        "infra": "Não confirmado",
+        "persistencia_computador": "Não confirmado",
+        "persistencia_agente": "Não confirmado",
+        "administracao": "Não confirmado",
+        "modelos": "Não confirmado",
+        "dependencia": "Não confirmado",
+        "offline": "Não confirmado",
+        "compartilhamento": "Não confirmado",
+        "aquisicao": "Não confirmado",
+        "operacao": "Não confirmado",
+        "seguranca": "Não confirmado",
+        "soberania": "Não confirmado",
+        "portabilidade": "Não confirmado",
+        "status": "Pendente de curadoria",
+        "fontes": [],
+        "criterios": {
+          "proprio": null,
+          "local": null,
+          "sem_assinatura": null,
+          "offline": null
+        },
+        "estados": {
+          "proprio": "Não confirmado",
+          "local": "Não confirmado",
+          "sem_assinatura": "Não confirmado",
+          "offline": "Não confirmado"
+        },
+        "condicoes": {
+          "proprio": "Confirmação documental específica pendente.",
+          "local": "Confirmação documental específica pendente.",
+          "sem_assinatura": "Confirmação documental específica pendente.",
+          "offline": "Confirmação documental específica pendente."
+        },
+        "finalidade": "Não confirmado",
+        "modo": "Não confirmado",
+        "instalacao_detalhada": "Não confirmado"
+      }
     },
     {
       "id": "t:gemini-live",
       "type": "tecnologia",
       "label": "Gemini Live",
       "href": "fichas/gemini-live.html",
-      "area": "Tecnologias"
+      "area": "Tecnologias",
+      "implantacao_custos": {
+        "categoria": "Não confirmado",
+        "fornecedor": "Não confirmado",
+        "licenca": "Não confirmado",
+        "implantacao": "Não confirmado",
+        "ambiente": "Não confirmado",
+        "infra": "Não confirmado",
+        "persistencia_computador": "Não confirmado",
+        "persistencia_agente": "Não confirmado",
+        "administracao": "Não confirmado",
+        "modelos": "Não confirmado",
+        "dependencia": "Não confirmado",
+        "offline": "Não confirmado",
+        "compartilhamento": "Não confirmado",
+        "aquisicao": "Não confirmado",
+        "operacao": "Não confirmado",
+        "seguranca": "Não confirmado",
+        "soberania": "Não confirmado",
+        "portabilidade": "Não confirmado",
+        "status": "Pendente de curadoria",
+        "fontes": [],
+        "criterios": {
+          "proprio": null,
+          "local": null,
+          "sem_assinatura": null,
+          "offline": null
+        },
+        "estados": {
+          "proprio": "Não confirmado",
+          "local": "Não confirmado",
+          "sem_assinatura": "Não confirmado",
+          "offline": "Não confirmado"
+        },
+        "condicoes": {
+          "proprio": "Confirmação documental específica pendente.",
+          "local": "Confirmação documental específica pendente.",
+          "sem_assinatura": "Confirmação documental específica pendente.",
+          "offline": "Confirmação documental específica pendente."
+        },
+        "finalidade": "Não confirmado",
+        "modo": "Não confirmado",
+        "instalacao_detalhada": "Não confirmado"
+      }
     },
     {
       "id": "t:moshi",
       "type": "tecnologia",
       "label": "Moshi",
       "href": "fichas/moshi.html",
-      "area": "Tecnologias"
+      "area": "Tecnologias",
+      "implantacao_custos": {
+        "categoria": "Não confirmado",
+        "fornecedor": "Não confirmado",
+        "licenca": "Não confirmado",
+        "implantacao": "Não confirmado",
+        "ambiente": "Não confirmado",
+        "infra": "Não confirmado",
+        "persistencia_computador": "Não confirmado",
+        "persistencia_agente": "Não confirmado",
+        "administracao": "Não confirmado",
+        "modelos": "Não confirmado",
+        "dependencia": "Não confirmado",
+        "offline": "Não confirmado",
+        "compartilhamento": "Não confirmado",
+        "aquisicao": "Não confirmado",
+        "operacao": "Não confirmado",
+        "seguranca": "Não confirmado",
+        "soberania": "Não confirmado",
+        "portabilidade": "Não confirmado",
+        "status": "Pendente de curadoria",
+        "fontes": [],
+        "criterios": {
+          "proprio": null,
+          "local": null,
+          "sem_assinatura": null,
+          "offline": null
+        },
+        "estados": {
+          "proprio": "Não confirmado",
+          "local": "Não confirmado",
+          "sem_assinatura": "Não confirmado",
+          "offline": "Não confirmado"
+        },
+        "condicoes": {
+          "proprio": "Confirmação documental específica pendente.",
+          "local": "Confirmação documental específica pendente.",
+          "sem_assinatura": "Confirmação documental específica pendente.",
+          "offline": "Confirmação documental específica pendente."
+        },
+        "finalidade": "Não confirmado",
+        "modo": "Não confirmado",
+        "instalacao_detalhada": "Não confirmado"
+      }
     },
     {
       "id": "t:mediarecorder",
       "type": "tecnologia",
       "label": "MediaRecorder",
       "href": "fichas/mediarecorder.html",
-      "area": "Tecnologias"
+      "area": "Tecnologias",
+      "implantacao_custos": {
+        "categoria": "Não confirmado",
+        "fornecedor": "Não confirmado",
+        "licenca": "Não confirmado",
+        "implantacao": "Não confirmado",
+        "ambiente": "Não confirmado",
+        "infra": "Não confirmado",
+        "persistencia_computador": "Não confirmado",
+        "persistencia_agente": "Não confirmado",
+        "administracao": "Não confirmado",
+        "modelos": "Não confirmado",
+        "dependencia": "Não confirmado",
+        "offline": "Não confirmado",
+        "compartilhamento": "Não confirmado",
+        "aquisicao": "Não confirmado",
+        "operacao": "Não confirmado",
+        "seguranca": "Não confirmado",
+        "soberania": "Não confirmado",
+        "portabilidade": "Não confirmado",
+        "status": "Pendente de curadoria",
+        "fontes": [],
+        "criterios": {
+          "proprio": null,
+          "local": null,
+          "sem_assinatura": null,
+          "offline": null
+        },
+        "estados": {
+          "proprio": "Não confirmado",
+          "local": "Não confirmado",
+          "sem_assinatura": "Não confirmado",
+          "offline": "Não confirmado"
+        },
+        "condicoes": {
+          "proprio": "Confirmação documental específica pendente.",
+          "local": "Confirmação documental específica pendente.",
+          "sem_assinatura": "Confirmação documental específica pendente.",
+          "offline": "Confirmação documental específica pendente."
+        },
+        "finalidade": "Não confirmado",
+        "modo": "Não confirmado",
+        "instalacao_detalhada": "Não confirmado"
+      }
     },
     {
       "id": "t:webrtc",
       "type": "tecnologia",
       "label": "WebRTC",
       "href": "fichas/webrtc.html",
-      "area": "Tecnologias"
+      "area": "Tecnologias",
+      "implantacao_custos": {
+        "categoria": "Não confirmado",
+        "fornecedor": "Não confirmado",
+        "licenca": "Não confirmado",
+        "implantacao": "Não confirmado",
+        "ambiente": "Não confirmado",
+        "infra": "Não confirmado",
+        "persistencia_computador": "Não confirmado",
+        "persistencia_agente": "Não confirmado",
+        "administracao": "Não confirmado",
+        "modelos": "Não confirmado",
+        "dependencia": "Não confirmado",
+        "offline": "Não confirmado",
+        "compartilhamento": "Não confirmado",
+        "aquisicao": "Não confirmado",
+        "operacao": "Não confirmado",
+        "seguranca": "Não confirmado",
+        "soberania": "Não confirmado",
+        "portabilidade": "Não confirmado",
+        "status": "Pendente de curadoria",
+        "fontes": [],
+        "criterios": {
+          "proprio": null,
+          "local": null,
+          "sem_assinatura": null,
+          "offline": null
+        },
+        "estados": {
+          "proprio": "Não confirmado",
+          "local": "Não confirmado",
+          "sem_assinatura": "Não confirmado",
+          "offline": "Não confirmado"
+        },
+        "condicoes": {
+          "proprio": "Confirmação documental específica pendente.",
+          "local": "Confirmação documental específica pendente.",
+          "sem_assinatura": "Confirmação documental específica pendente.",
+          "offline": "Confirmação documental específica pendente."
+        },
+        "finalidade": "Não confirmado",
+        "modo": "Não confirmado",
+        "instalacao_detalhada": "Não confirmado"
+      }
     },
     {
       "id": "t:web-audio-api",
       "type": "tecnologia",
       "label": "Web Audio API",
       "href": "fichas/web-audio-api.html",
-      "area": "Tecnologias"
+      "area": "Tecnologias",
+      "implantacao_custos": {
+        "categoria": "Não confirmado",
+        "fornecedor": "Não confirmado",
+        "licenca": "Não confirmado",
+        "implantacao": "Não confirmado",
+        "ambiente": "Não confirmado",
+        "infra": "Não confirmado",
+        "persistencia_computador": "Não confirmado",
+        "persistencia_agente": "Não confirmado",
+        "administracao": "Não confirmado",
+        "modelos": "Não confirmado",
+        "dependencia": "Não confirmado",
+        "offline": "Não confirmado",
+        "compartilhamento": "Não confirmado",
+        "aquisicao": "Não confirmado",
+        "operacao": "Não confirmado",
+        "seguranca": "Não confirmado",
+        "soberania": "Não confirmado",
+        "portabilidade": "Não confirmado",
+        "status": "Pendente de curadoria",
+        "fontes": [],
+        "criterios": {
+          "proprio": null,
+          "local": null,
+          "sem_assinatura": null,
+          "offline": null
+        },
+        "estados": {
+          "proprio": "Não confirmado",
+          "local": "Não confirmado",
+          "sem_assinatura": "Não confirmado",
+          "offline": "Não confirmado"
+        },
+        "condicoes": {
+          "proprio": "Confirmação documental específica pendente.",
+          "local": "Confirmação documental específica pendente.",
+          "sem_assinatura": "Confirmação documental específica pendente.",
+          "offline": "Confirmação documental específica pendente."
+        },
+        "finalidade": "Não confirmado",
+        "modo": "Não confirmado",
+        "instalacao_detalhada": "Não confirmado"
+      }
     },
     {
       "id": "c:agentes-voz",
@@ -12534,28 +13222,200 @@
       "type": "tecnologia",
       "label": "CyberArk",
       "href": "fichas/cyberark.html",
-      "area": "Tecnologias"
+      "area": "Tecnologias",
+      "implantacao_custos": {
+        "categoria": "Não confirmado",
+        "fornecedor": "Não confirmado",
+        "licenca": "Não confirmado",
+        "implantacao": "Não confirmado",
+        "ambiente": "Não confirmado",
+        "infra": "Não confirmado",
+        "persistencia_computador": "Não confirmado",
+        "persistencia_agente": "Não confirmado",
+        "administracao": "Não confirmado",
+        "modelos": "Não confirmado",
+        "dependencia": "Não confirmado",
+        "offline": "Não confirmado",
+        "compartilhamento": "Não confirmado",
+        "aquisicao": "Não confirmado",
+        "operacao": "Não confirmado",
+        "seguranca": "Não confirmado",
+        "soberania": "Não confirmado",
+        "portabilidade": "Não confirmado",
+        "status": "Pendente de curadoria",
+        "fontes": [],
+        "criterios": {
+          "proprio": null,
+          "local": null,
+          "sem_assinatura": null,
+          "offline": null
+        },
+        "estados": {
+          "proprio": "Não confirmado",
+          "local": "Não confirmado",
+          "sem_assinatura": "Não confirmado",
+          "offline": "Não confirmado"
+        },
+        "condicoes": {
+          "proprio": "Confirmação documental específica pendente.",
+          "local": "Confirmação documental específica pendente.",
+          "sem_assinatura": "Confirmação documental específica pendente.",
+          "offline": "Confirmação documental específica pendente."
+        },
+        "finalidade": "Não confirmado",
+        "modo": "Não confirmado",
+        "instalacao_detalhada": "Não confirmado"
+      }
     },
     {
       "id": "t:aws-secrets-manager",
       "type": "tecnologia",
       "label": "AWS Secrets Manager",
       "href": "fichas/aws-secrets-manager.html",
-      "area": "Tecnologias"
+      "area": "Tecnologias",
+      "implantacao_custos": {
+        "categoria": "Não confirmado",
+        "fornecedor": "Não confirmado",
+        "licenca": "Não confirmado",
+        "implantacao": "Não confirmado",
+        "ambiente": "Não confirmado",
+        "infra": "Não confirmado",
+        "persistencia_computador": "Não confirmado",
+        "persistencia_agente": "Não confirmado",
+        "administracao": "Não confirmado",
+        "modelos": "Não confirmado",
+        "dependencia": "Não confirmado",
+        "offline": "Não confirmado",
+        "compartilhamento": "Não confirmado",
+        "aquisicao": "Não confirmado",
+        "operacao": "Não confirmado",
+        "seguranca": "Não confirmado",
+        "soberania": "Não confirmado",
+        "portabilidade": "Não confirmado",
+        "status": "Pendente de curadoria",
+        "fontes": [],
+        "criterios": {
+          "proprio": null,
+          "local": null,
+          "sem_assinatura": null,
+          "offline": null
+        },
+        "estados": {
+          "proprio": "Não confirmado",
+          "local": "Não confirmado",
+          "sem_assinatura": "Não confirmado",
+          "offline": "Não confirmado"
+        },
+        "condicoes": {
+          "proprio": "Confirmação documental específica pendente.",
+          "local": "Confirmação documental específica pendente.",
+          "sem_assinatura": "Confirmação documental específica pendente.",
+          "offline": "Confirmação documental específica pendente."
+        },
+        "finalidade": "Não confirmado",
+        "modo": "Não confirmado",
+        "instalacao_detalhada": "Não confirmado"
+      }
     },
     {
       "id": "t:azure-key-vault",
       "type": "tecnologia",
       "label": "Azure Key Vault",
       "href": "fichas/azure-key-vault.html",
-      "area": "Tecnologias"
+      "area": "Tecnologias",
+      "implantacao_custos": {
+        "categoria": "Não confirmado",
+        "fornecedor": "Não confirmado",
+        "licenca": "Não confirmado",
+        "implantacao": "Não confirmado",
+        "ambiente": "Não confirmado",
+        "infra": "Não confirmado",
+        "persistencia_computador": "Não confirmado",
+        "persistencia_agente": "Não confirmado",
+        "administracao": "Não confirmado",
+        "modelos": "Não confirmado",
+        "dependencia": "Não confirmado",
+        "offline": "Não confirmado",
+        "compartilhamento": "Não confirmado",
+        "aquisicao": "Não confirmado",
+        "operacao": "Não confirmado",
+        "seguranca": "Não confirmado",
+        "soberania": "Não confirmado",
+        "portabilidade": "Não confirmado",
+        "status": "Pendente de curadoria",
+        "fontes": [],
+        "criterios": {
+          "proprio": null,
+          "local": null,
+          "sem_assinatura": null,
+          "offline": null
+        },
+        "estados": {
+          "proprio": "Não confirmado",
+          "local": "Não confirmado",
+          "sem_assinatura": "Não confirmado",
+          "offline": "Não confirmado"
+        },
+        "condicoes": {
+          "proprio": "Confirmação documental específica pendente.",
+          "local": "Confirmação documental específica pendente.",
+          "sem_assinatura": "Confirmação documental específica pendente.",
+          "offline": "Confirmação documental específica pendente."
+        },
+        "finalidade": "Não confirmado",
+        "modo": "Não confirmado",
+        "instalacao_detalhada": "Não confirmado"
+      }
     },
     {
       "id": "t:google-secret-manager",
       "type": "tecnologia",
       "label": "Google Secret Manager",
       "href": "fichas/google-secret-manager.html",
-      "area": "Tecnologias"
+      "area": "Tecnologias",
+      "implantacao_custos": {
+        "categoria": "Não confirmado",
+        "fornecedor": "Não confirmado",
+        "licenca": "Não confirmado",
+        "implantacao": "Não confirmado",
+        "ambiente": "Não confirmado",
+        "infra": "Não confirmado",
+        "persistencia_computador": "Não confirmado",
+        "persistencia_agente": "Não confirmado",
+        "administracao": "Não confirmado",
+        "modelos": "Não confirmado",
+        "dependencia": "Não confirmado",
+        "offline": "Não confirmado",
+        "compartilhamento": "Não confirmado",
+        "aquisicao": "Não confirmado",
+        "operacao": "Não confirmado",
+        "seguranca": "Não confirmado",
+        "soberania": "Não confirmado",
+        "portabilidade": "Não confirmado",
+        "status": "Pendente de curadoria",
+        "fontes": [],
+        "criterios": {
+          "proprio": null,
+          "local": null,
+          "sem_assinatura": null,
+          "offline": null
+        },
+        "estados": {
+          "proprio": "Não confirmado",
+          "local": "Não confirmado",
+          "sem_assinatura": "Não confirmado",
+          "offline": "Não confirmado"
+        },
+        "condicoes": {
+          "proprio": "Confirmação documental específica pendente.",
+          "local": "Confirmação documental específica pendente.",
+          "sem_assinatura": "Confirmação documental específica pendente.",
+          "offline": "Confirmação documental específica pendente."
+        },
+        "finalidade": "Não confirmado",
+        "modo": "Não confirmado",
+        "instalacao_detalhada": "Não confirmado"
+      }
     },
     {
       "id": "c:zero-trust",
@@ -12717,6 +13577,106 @@
       "label": "Vault — implantação em servidor independente",
       "href": "laboratorios/vault/implantacao-independente.html",
       "area": "Integração do grafo"
+    },
+    {
+      "id": "t:google-docs",
+      "type": "tecnologia",
+      "label": "Google Docs",
+      "href": "fichas/google-docs.html",
+      "area": "Integrações",
+      "implantacao_custos": {
+        "categoria": "Não confirmado",
+        "fornecedor": "Não confirmado",
+        "licenca": "Não confirmado",
+        "implantacao": "Não confirmado",
+        "ambiente": "Não confirmado",
+        "infra": "Não confirmado",
+        "persistencia_computador": "Não confirmado",
+        "persistencia_agente": "Não confirmado",
+        "administracao": "Não confirmado",
+        "modelos": "Não confirmado",
+        "dependencia": "Não confirmado",
+        "offline": "Não confirmado",
+        "compartilhamento": "Não confirmado",
+        "aquisicao": "Não confirmado",
+        "operacao": "Não confirmado",
+        "seguranca": "Não confirmado",
+        "soberania": "Não confirmado",
+        "portabilidade": "Não confirmado",
+        "status": "Pendente de curadoria",
+        "fontes": [],
+        "criterios": {
+          "proprio": null,
+          "local": null,
+          "sem_assinatura": null,
+          "offline": null
+        },
+        "estados": {
+          "proprio": "Não confirmado",
+          "local": "Não confirmado",
+          "sem_assinatura": "Não confirmado",
+          "offline": "Não confirmado"
+        },
+        "condicoes": {
+          "proprio": "Confirmação documental específica pendente.",
+          "local": "Confirmação documental específica pendente.",
+          "sem_assinatura": "Confirmação documental específica pendente.",
+          "offline": "Confirmação documental específica pendente."
+        },
+        "finalidade": "Não confirmado",
+        "modo": "Não confirmado",
+        "instalacao_detalhada": "Não confirmado"
+      }
+    },
+    {
+      "id": "t:google-drive",
+      "type": "tecnologia",
+      "label": "Google Drive",
+      "href": "fichas/google-drive.html",
+      "area": "Integrações",
+      "implantacao_custos": {
+        "categoria": "Não confirmado",
+        "fornecedor": "Não confirmado",
+        "licenca": "Não confirmado",
+        "implantacao": "Não confirmado",
+        "ambiente": "Não confirmado",
+        "infra": "Não confirmado",
+        "persistencia_computador": "Não confirmado",
+        "persistencia_agente": "Não confirmado",
+        "administracao": "Não confirmado",
+        "modelos": "Não confirmado",
+        "dependencia": "Não confirmado",
+        "offline": "Não confirmado",
+        "compartilhamento": "Não confirmado",
+        "aquisicao": "Não confirmado",
+        "operacao": "Não confirmado",
+        "seguranca": "Não confirmado",
+        "soberania": "Não confirmado",
+        "portabilidade": "Não confirmado",
+        "status": "Pendente de curadoria",
+        "fontes": [],
+        "criterios": {
+          "proprio": null,
+          "local": null,
+          "sem_assinatura": null,
+          "offline": null
+        },
+        "estados": {
+          "proprio": "Não confirmado",
+          "local": "Não confirmado",
+          "sem_assinatura": "Não confirmado",
+          "offline": "Não confirmado"
+        },
+        "condicoes": {
+          "proprio": "Confirmação documental específica pendente.",
+          "local": "Confirmação documental específica pendente.",
+          "sem_assinatura": "Confirmação documental específica pendente.",
+          "offline": "Confirmação documental específica pendente."
+        },
+        "finalidade": "Não confirmado",
+        "modo": "Não confirmado",
+        "instalacao_detalhada": "Não confirmado"
+      }
     }
   ],
   "relations": [
@@ -29281,6 +30241,69 @@
       "type": "estudado_em",
       "provenance": "knowledge/registry.json",
       "status": "curadoria_didatica"
+    },
+    {
+      "source": "t:n8n",
+      "target": "t:google-docs",
+      "type": "pode_integrar",
+      "provenance": "fichas/google-docs.html",
+      "status": "curadoria_documental"
+    },
+    {
+      "source": "t:n8n",
+      "target": "t:google-drive",
+      "type": "pode_integrar",
+      "provenance": "fichas/google-drive.html",
+      "status": "curadoria_documental"
+    },
+    {
+      "source": "t:agno",
+      "target": "cap:codigo",
+      "type": "capacidade_candidata",
+      "provenance": "formacao-individual-11.html",
+      "status": "curadoria_documental"
+    },
+    {
+      "source": "t:agno",
+      "target": "cap:tools",
+      "type": "capacidade_candidata",
+      "provenance": "formacao-individual-11.html",
+      "status": "curadoria_documental"
+    },
+    {
+      "source": "t:agno",
+      "target": "cap:equipe",
+      "type": "capacidade_candidata",
+      "provenance": "formacao-individual-11.html",
+      "status": "curadoria_documental"
+    },
+    {
+      "source": "t:agno",
+      "target": "cap:persist",
+      "type": "capacidade_candidata",
+      "provenance": "formacao-individual-11.html",
+      "status": "curadoria_documental"
+    },
+    {
+      "source": "t:openbot",
+      "target": "cap:equipe",
+      "type": "capacidade_candidata",
+      "provenance": "formacao-individual-12.html",
+      "status": "curadoria_documental"
+    },
+    {
+      "source": "t:paperclip",
+      "target": "cap:equipe",
+      "type": "capacidade_candidata",
+      "provenance": "formacao-individual-13.html",
+      "status": "curadoria_documental"
+    },
+    {
+      "source": "sol:python-ollama",
+      "target": "cap:tools",
+      "type": "capacidade_candidata",
+      "provenance": "formacao-individual-10.html",
+      "status": "curadoria_documental"
     }
   ],
   "technologies": [
@@ -29433,13 +30456,14 @@
       "when": "Aprender o ciclo de ferramentas e comparar com abstrações.",
       "llm": "Modelo local com suporte ao comportamento desejado; hardware importa.",
       "lab": "A10 · baseline Python",
-      "lab_url": "primeiro-agente.html",
+      "lab_url": "formacao-individual-10.html",
       "graph": "t:ollama",
       "capacidades": [
         "codigo",
-        "local"
+        "local",
+        "tools"
       ],
-      "fonte_capacidades": "Curadoria inicial baseada nas descrições do catálogo; verificar versão e configuração."
+      "fonte_capacidades": "Tutorial Python + Ollama; capacidade de solução composta, não apenas do servidor de inferência."
     },
     {
       "key": "flowise",
@@ -29467,11 +30491,13 @@
       "goal": "Organiza agentes por responsabilidades, tarefas e orçamento; adaptadores acionam runtimes distintos. Não substitui o runtime.",
       "when": "Criar uma organização fictícia com coordenador e analista, atribuir tarefa e exigir aprovação.",
       "llm": "Depende da configuração; confirmar compatibilidade.",
-      "lab": "Protocolo experimental",
-      "lab_url": "lab-expansao-paperclip.html",
+      "lab": "Atividade 13 — 12 práticas",
+      "lab_url": "formacao-individual-13.html",
       "graph": "t:paperclip",
-      "capacidades": [],
-      "fonte_capacidades": "Classificação inicial; capacidades não certificadas."
+      "capacidades": [
+        "equipe"
+      ],
+      "fonte_capacidades": "Tutorial Paperclip: coordenação organizacional via adaptadores; não é executor."
     },
     {
       "key": "agent-zero",
@@ -29906,6 +30932,41 @@
       "graph": "t:stripe-link-cli",
       "capacidades": [],
       "fonte_capacidades": "Classificação documental; não certificada."
+    },
+    {
+      "key": "agno",
+      "name": "Agno",
+      "group": "Framework programável",
+      "skill": "Python",
+      "goal": "Agentes, ferramentas, equipes e workflows.",
+      "when": "Aplicações que exigem composição por código; validar modelo e configuração.",
+      "llm": "Modelo configurado pelo desenvolvedor.",
+      "lab": "Atividade 11 — 13 práticas",
+      "lab_url": "formacao-individual-11.html",
+      "graph": "t:agno",
+      "capacidades": [
+        "codigo",
+        "tools",
+        "equipe",
+        "persist"
+      ],
+      "fonte_capacidades": "Tutorial Agno: arquitetura, ferramentas, memória e equipes; curadoria documental, não certificação."
+    },
+    {
+      "key": "openbot",
+      "name": "OpenBot",
+      "group": "Workspace colaborativo",
+      "skill": "Configuração",
+      "goal": "Organizar agentes e colaboração em ambiente de trabalho.",
+      "when": "Equipe de agentes e revisão humana; verificar edição, licença e runtime.",
+      "llm": "Provedor conectado, compatibilidade a verificar.",
+      "lab": "Atividade 12",
+      "lab_url": "formacao-individual-12.html",
+      "graph": "t:openbot",
+      "capacidades": [
+        "equipe"
+      ],
+      "fonte_capacidades": "Tutorial OpenBot: criação de dois agentes, fluxo e revisão; capacidade candidata."
     }
   ],
   "capabilities": {
@@ -38685,6 +39746,952 @@
         "finalidade": "CLI e integração MCP para solicitar aprovação de pagamento e obter credencial limitada. Serviço externo Link obrigatório; contas elegíveis dos EUA e Canadá.",
         "modo": "Configuração e integração",
         "instalacao_detalhada": "Cliente Node.js/npm; conta Link elegível e conexão externa. No Brasil, usar somente simulação local sem credenciais reais neste laboratório."
+      },
+      "t:openbot": {
+        "categoria": "Não confirmado",
+        "fornecedor": "Não confirmado",
+        "licenca": "Não confirmado",
+        "implantacao": "Não confirmado",
+        "ambiente": "Não confirmado",
+        "infra": "Não confirmado",
+        "persistencia_computador": "Não confirmado",
+        "persistencia_agente": "Não confirmado",
+        "administracao": "Não confirmado",
+        "modelos": "Não confirmado",
+        "dependencia": "Não confirmado",
+        "offline": "Não confirmado",
+        "compartilhamento": "Não confirmado",
+        "aquisicao": "Não confirmado",
+        "operacao": "Não confirmado",
+        "seguranca": "Não confirmado",
+        "soberania": "Não confirmado",
+        "portabilidade": "Não confirmado",
+        "status": "Pendente de curadoria",
+        "fontes": [],
+        "criterios": {
+          "proprio": null,
+          "local": null,
+          "sem_assinatura": null,
+          "offline": null
+        },
+        "estados": {
+          "proprio": "Não confirmado",
+          "local": "Não confirmado",
+          "sem_assinatura": "Não confirmado",
+          "offline": "Não confirmado"
+        },
+        "condicoes": {
+          "proprio": "Confirmação documental específica pendente.",
+          "local": "Confirmação documental específica pendente.",
+          "sem_assinatura": "Confirmação documental específica pendente.",
+          "offline": "Confirmação documental específica pendente."
+        },
+        "finalidade": "Não confirmado",
+        "modo": "Não confirmado",
+        "instalacao_detalhada": "Não confirmado"
+      },
+      "t:openbao": {
+        "categoria": "Não confirmado",
+        "fornecedor": "Não confirmado",
+        "licenca": "Não confirmado",
+        "implantacao": "Não confirmado",
+        "ambiente": "Não confirmado",
+        "infra": "Não confirmado",
+        "persistencia_computador": "Não confirmado",
+        "persistencia_agente": "Não confirmado",
+        "administracao": "Não confirmado",
+        "modelos": "Não confirmado",
+        "dependencia": "Não confirmado",
+        "offline": "Não confirmado",
+        "compartilhamento": "Não confirmado",
+        "aquisicao": "Não confirmado",
+        "operacao": "Não confirmado",
+        "seguranca": "Não confirmado",
+        "soberania": "Não confirmado",
+        "portabilidade": "Não confirmado",
+        "status": "Pendente de curadoria",
+        "fontes": [],
+        "criterios": {
+          "proprio": null,
+          "local": null,
+          "sem_assinatura": null,
+          "offline": null
+        },
+        "estados": {
+          "proprio": "Não confirmado",
+          "local": "Não confirmado",
+          "sem_assinatura": "Não confirmado",
+          "offline": "Não confirmado"
+        },
+        "condicoes": {
+          "proprio": "Confirmação documental específica pendente.",
+          "local": "Confirmação documental específica pendente.",
+          "sem_assinatura": "Confirmação documental específica pendente.",
+          "offline": "Confirmação documental específica pendente."
+        },
+        "finalidade": "Não confirmado",
+        "modo": "Não confirmado",
+        "instalacao_detalhada": "Não confirmado"
+      },
+      "t:infisical": {
+        "categoria": "Não confirmado",
+        "fornecedor": "Não confirmado",
+        "licenca": "Não confirmado",
+        "implantacao": "Não confirmado",
+        "ambiente": "Não confirmado",
+        "infra": "Não confirmado",
+        "persistencia_computador": "Não confirmado",
+        "persistencia_agente": "Não confirmado",
+        "administracao": "Não confirmado",
+        "modelos": "Não confirmado",
+        "dependencia": "Não confirmado",
+        "offline": "Não confirmado",
+        "compartilhamento": "Não confirmado",
+        "aquisicao": "Não confirmado",
+        "operacao": "Não confirmado",
+        "seguranca": "Não confirmado",
+        "soberania": "Não confirmado",
+        "portabilidade": "Não confirmado",
+        "status": "Pendente de curadoria",
+        "fontes": [],
+        "criterios": {
+          "proprio": null,
+          "local": null,
+          "sem_assinatura": null,
+          "offline": null
+        },
+        "estados": {
+          "proprio": "Não confirmado",
+          "local": "Não confirmado",
+          "sem_assinatura": "Não confirmado",
+          "offline": "Não confirmado"
+        },
+        "condicoes": {
+          "proprio": "Confirmação documental específica pendente.",
+          "local": "Confirmação documental específica pendente.",
+          "sem_assinatura": "Confirmação documental específica pendente.",
+          "offline": "Confirmação documental específica pendente."
+        },
+        "finalidade": "Não confirmado",
+        "modo": "Não confirmado",
+        "instalacao_detalhada": "Não confirmado"
+      },
+      "t:docker-compose-secrets": {
+        "categoria": "Não confirmado",
+        "fornecedor": "Não confirmado",
+        "licenca": "Não confirmado",
+        "implantacao": "Não confirmado",
+        "ambiente": "Não confirmado",
+        "infra": "Não confirmado",
+        "persistencia_computador": "Não confirmado",
+        "persistencia_agente": "Não confirmado",
+        "administracao": "Não confirmado",
+        "modelos": "Não confirmado",
+        "dependencia": "Não confirmado",
+        "offline": "Não confirmado",
+        "compartilhamento": "Não confirmado",
+        "aquisicao": "Não confirmado",
+        "operacao": "Não confirmado",
+        "seguranca": "Não confirmado",
+        "soberania": "Não confirmado",
+        "portabilidade": "Não confirmado",
+        "status": "Pendente de curadoria",
+        "fontes": [],
+        "criterios": {
+          "proprio": null,
+          "local": null,
+          "sem_assinatura": null,
+          "offline": null
+        },
+        "estados": {
+          "proprio": "Não confirmado",
+          "local": "Não confirmado",
+          "sem_assinatura": "Não confirmado",
+          "offline": "Não confirmado"
+        },
+        "condicoes": {
+          "proprio": "Confirmação documental específica pendente.",
+          "local": "Confirmação documental específica pendente.",
+          "sem_assinatura": "Confirmação documental específica pendente.",
+          "offline": "Confirmação documental específica pendente."
+        },
+        "finalidade": "Não confirmado",
+        "modo": "Não confirmado",
+        "instalacao_detalhada": "Não confirmado"
+      },
+      "t:whisper-cpp": {
+        "categoria": "Não confirmado",
+        "fornecedor": "Não confirmado",
+        "licenca": "Não confirmado",
+        "implantacao": "Não confirmado",
+        "ambiente": "Não confirmado",
+        "infra": "Não confirmado",
+        "persistencia_computador": "Não confirmado",
+        "persistencia_agente": "Não confirmado",
+        "administracao": "Não confirmado",
+        "modelos": "Não confirmado",
+        "dependencia": "Não confirmado",
+        "offline": "Não confirmado",
+        "compartilhamento": "Não confirmado",
+        "aquisicao": "Não confirmado",
+        "operacao": "Não confirmado",
+        "seguranca": "Não confirmado",
+        "soberania": "Não confirmado",
+        "portabilidade": "Não confirmado",
+        "status": "Pendente de curadoria",
+        "fontes": [],
+        "criterios": {
+          "proprio": null,
+          "local": null,
+          "sem_assinatura": null,
+          "offline": null
+        },
+        "estados": {
+          "proprio": "Não confirmado",
+          "local": "Não confirmado",
+          "sem_assinatura": "Não confirmado",
+          "offline": "Não confirmado"
+        },
+        "condicoes": {
+          "proprio": "Confirmação documental específica pendente.",
+          "local": "Confirmação documental específica pendente.",
+          "sem_assinatura": "Confirmação documental específica pendente.",
+          "offline": "Confirmação documental específica pendente."
+        },
+        "finalidade": "Não confirmado",
+        "modo": "Não confirmado",
+        "instalacao_detalhada": "Não confirmado"
+      },
+      "t:vosk": {
+        "categoria": "Não confirmado",
+        "fornecedor": "Não confirmado",
+        "licenca": "Não confirmado",
+        "implantacao": "Não confirmado",
+        "ambiente": "Não confirmado",
+        "infra": "Não confirmado",
+        "persistencia_computador": "Não confirmado",
+        "persistencia_agente": "Não confirmado",
+        "administracao": "Não confirmado",
+        "modelos": "Não confirmado",
+        "dependencia": "Não confirmado",
+        "offline": "Não confirmado",
+        "compartilhamento": "Não confirmado",
+        "aquisicao": "Não confirmado",
+        "operacao": "Não confirmado",
+        "seguranca": "Não confirmado",
+        "soberania": "Não confirmado",
+        "portabilidade": "Não confirmado",
+        "status": "Pendente de curadoria",
+        "fontes": [],
+        "criterios": {
+          "proprio": null,
+          "local": null,
+          "sem_assinatura": null,
+          "offline": null
+        },
+        "estados": {
+          "proprio": "Não confirmado",
+          "local": "Não confirmado",
+          "sem_assinatura": "Não confirmado",
+          "offline": "Não confirmado"
+        },
+        "condicoes": {
+          "proprio": "Confirmação documental específica pendente.",
+          "local": "Confirmação documental específica pendente.",
+          "sem_assinatura": "Confirmação documental específica pendente.",
+          "offline": "Confirmação documental específica pendente."
+        },
+        "finalidade": "Não confirmado",
+        "modo": "Não confirmado",
+        "instalacao_detalhada": "Não confirmado"
+      },
+      "t:silero-vad": {
+        "categoria": "Não confirmado",
+        "fornecedor": "Não confirmado",
+        "licenca": "Não confirmado",
+        "implantacao": "Não confirmado",
+        "ambiente": "Não confirmado",
+        "infra": "Não confirmado",
+        "persistencia_computador": "Não confirmado",
+        "persistencia_agente": "Não confirmado",
+        "administracao": "Não confirmado",
+        "modelos": "Não confirmado",
+        "dependencia": "Não confirmado",
+        "offline": "Não confirmado",
+        "compartilhamento": "Não confirmado",
+        "aquisicao": "Não confirmado",
+        "operacao": "Não confirmado",
+        "seguranca": "Não confirmado",
+        "soberania": "Não confirmado",
+        "portabilidade": "Não confirmado",
+        "status": "Pendente de curadoria",
+        "fontes": [],
+        "criterios": {
+          "proprio": null,
+          "local": null,
+          "sem_assinatura": null,
+          "offline": null
+        },
+        "estados": {
+          "proprio": "Não confirmado",
+          "local": "Não confirmado",
+          "sem_assinatura": "Não confirmado",
+          "offline": "Não confirmado"
+        },
+        "condicoes": {
+          "proprio": "Confirmação documental específica pendente.",
+          "local": "Confirmação documental específica pendente.",
+          "sem_assinatura": "Confirmação documental específica pendente.",
+          "offline": "Confirmação documental específica pendente."
+        },
+        "finalidade": "Não confirmado",
+        "modo": "Não confirmado",
+        "instalacao_detalhada": "Não confirmado"
+      },
+      "t:webrtc-vad": {
+        "categoria": "Não confirmado",
+        "fornecedor": "Não confirmado",
+        "licenca": "Não confirmado",
+        "implantacao": "Não confirmado",
+        "ambiente": "Não confirmado",
+        "infra": "Não confirmado",
+        "persistencia_computador": "Não confirmado",
+        "persistencia_agente": "Não confirmado",
+        "administracao": "Não confirmado",
+        "modelos": "Não confirmado",
+        "dependencia": "Não confirmado",
+        "offline": "Não confirmado",
+        "compartilhamento": "Não confirmado",
+        "aquisicao": "Não confirmado",
+        "operacao": "Não confirmado",
+        "seguranca": "Não confirmado",
+        "soberania": "Não confirmado",
+        "portabilidade": "Não confirmado",
+        "status": "Pendente de curadoria",
+        "fontes": [],
+        "criterios": {
+          "proprio": null,
+          "local": null,
+          "sem_assinatura": null,
+          "offline": null
+        },
+        "estados": {
+          "proprio": "Não confirmado",
+          "local": "Não confirmado",
+          "sem_assinatura": "Não confirmado",
+          "offline": "Não confirmado"
+        },
+        "condicoes": {
+          "proprio": "Confirmação documental específica pendente.",
+          "local": "Confirmação documental específica pendente.",
+          "sem_assinatura": "Confirmação documental específica pendente.",
+          "offline": "Confirmação documental específica pendente."
+        },
+        "finalidade": "Não confirmado",
+        "modo": "Não confirmado",
+        "instalacao_detalhada": "Não confirmado"
+      },
+      "t:kokoro": {
+        "categoria": "Não confirmado",
+        "fornecedor": "Não confirmado",
+        "licenca": "Não confirmado",
+        "implantacao": "Não confirmado",
+        "ambiente": "Não confirmado",
+        "infra": "Não confirmado",
+        "persistencia_computador": "Não confirmado",
+        "persistencia_agente": "Não confirmado",
+        "administracao": "Não confirmado",
+        "modelos": "Não confirmado",
+        "dependencia": "Não confirmado",
+        "offline": "Não confirmado",
+        "compartilhamento": "Não confirmado",
+        "aquisicao": "Não confirmado",
+        "operacao": "Não confirmado",
+        "seguranca": "Não confirmado",
+        "soberania": "Não confirmado",
+        "portabilidade": "Não confirmado",
+        "status": "Pendente de curadoria",
+        "fontes": [],
+        "criterios": {
+          "proprio": null,
+          "local": null,
+          "sem_assinatura": null,
+          "offline": null
+        },
+        "estados": {
+          "proprio": "Não confirmado",
+          "local": "Não confirmado",
+          "sem_assinatura": "Não confirmado",
+          "offline": "Não confirmado"
+        },
+        "condicoes": {
+          "proprio": "Confirmação documental específica pendente.",
+          "local": "Confirmação documental específica pendente.",
+          "sem_assinatura": "Confirmação documental específica pendente.",
+          "offline": "Confirmação documental específica pendente."
+        },
+        "finalidade": "Não confirmado",
+        "modo": "Não confirmado",
+        "instalacao_detalhada": "Não confirmado"
+      },
+      "t:coqui-tts": {
+        "categoria": "Não confirmado",
+        "fornecedor": "Não confirmado",
+        "licenca": "Não confirmado",
+        "implantacao": "Não confirmado",
+        "ambiente": "Não confirmado",
+        "infra": "Não confirmado",
+        "persistencia_computador": "Não confirmado",
+        "persistencia_agente": "Não confirmado",
+        "administracao": "Não confirmado",
+        "modelos": "Não confirmado",
+        "dependencia": "Não confirmado",
+        "offline": "Não confirmado",
+        "compartilhamento": "Não confirmado",
+        "aquisicao": "Não confirmado",
+        "operacao": "Não confirmado",
+        "seguranca": "Não confirmado",
+        "soberania": "Não confirmado",
+        "portabilidade": "Não confirmado",
+        "status": "Pendente de curadoria",
+        "fontes": [],
+        "criterios": {
+          "proprio": null,
+          "local": null,
+          "sem_assinatura": null,
+          "offline": null
+        },
+        "estados": {
+          "proprio": "Não confirmado",
+          "local": "Não confirmado",
+          "sem_assinatura": "Não confirmado",
+          "offline": "Não confirmado"
+        },
+        "condicoes": {
+          "proprio": "Confirmação documental específica pendente.",
+          "local": "Confirmação documental específica pendente.",
+          "sem_assinatura": "Confirmação documental específica pendente.",
+          "offline": "Confirmação documental específica pendente."
+        },
+        "finalidade": "Não confirmado",
+        "modo": "Não confirmado",
+        "instalacao_detalhada": "Não confirmado"
+      },
+      "t:openai-realtime": {
+        "categoria": "Não confirmado",
+        "fornecedor": "Não confirmado",
+        "licenca": "Não confirmado",
+        "implantacao": "Não confirmado",
+        "ambiente": "Não confirmado",
+        "infra": "Não confirmado",
+        "persistencia_computador": "Não confirmado",
+        "persistencia_agente": "Não confirmado",
+        "administracao": "Não confirmado",
+        "modelos": "Não confirmado",
+        "dependencia": "Não confirmado",
+        "offline": "Não confirmado",
+        "compartilhamento": "Não confirmado",
+        "aquisicao": "Não confirmado",
+        "operacao": "Não confirmado",
+        "seguranca": "Não confirmado",
+        "soberania": "Não confirmado",
+        "portabilidade": "Não confirmado",
+        "status": "Pendente de curadoria",
+        "fontes": [],
+        "criterios": {
+          "proprio": null,
+          "local": null,
+          "sem_assinatura": null,
+          "offline": null
+        },
+        "estados": {
+          "proprio": "Não confirmado",
+          "local": "Não confirmado",
+          "sem_assinatura": "Não confirmado",
+          "offline": "Não confirmado"
+        },
+        "condicoes": {
+          "proprio": "Confirmação documental específica pendente.",
+          "local": "Confirmação documental específica pendente.",
+          "sem_assinatura": "Confirmação documental específica pendente.",
+          "offline": "Confirmação documental específica pendente."
+        },
+        "finalidade": "Não confirmado",
+        "modo": "Não confirmado",
+        "instalacao_detalhada": "Não confirmado"
+      },
+      "t:gemini-live": {
+        "categoria": "Não confirmado",
+        "fornecedor": "Não confirmado",
+        "licenca": "Não confirmado",
+        "implantacao": "Não confirmado",
+        "ambiente": "Não confirmado",
+        "infra": "Não confirmado",
+        "persistencia_computador": "Não confirmado",
+        "persistencia_agente": "Não confirmado",
+        "administracao": "Não confirmado",
+        "modelos": "Não confirmado",
+        "dependencia": "Não confirmado",
+        "offline": "Não confirmado",
+        "compartilhamento": "Não confirmado",
+        "aquisicao": "Não confirmado",
+        "operacao": "Não confirmado",
+        "seguranca": "Não confirmado",
+        "soberania": "Não confirmado",
+        "portabilidade": "Não confirmado",
+        "status": "Pendente de curadoria",
+        "fontes": [],
+        "criterios": {
+          "proprio": null,
+          "local": null,
+          "sem_assinatura": null,
+          "offline": null
+        },
+        "estados": {
+          "proprio": "Não confirmado",
+          "local": "Não confirmado",
+          "sem_assinatura": "Não confirmado",
+          "offline": "Não confirmado"
+        },
+        "condicoes": {
+          "proprio": "Confirmação documental específica pendente.",
+          "local": "Confirmação documental específica pendente.",
+          "sem_assinatura": "Confirmação documental específica pendente.",
+          "offline": "Confirmação documental específica pendente."
+        },
+        "finalidade": "Não confirmado",
+        "modo": "Não confirmado",
+        "instalacao_detalhada": "Não confirmado"
+      },
+      "t:moshi": {
+        "categoria": "Não confirmado",
+        "fornecedor": "Não confirmado",
+        "licenca": "Não confirmado",
+        "implantacao": "Não confirmado",
+        "ambiente": "Não confirmado",
+        "infra": "Não confirmado",
+        "persistencia_computador": "Não confirmado",
+        "persistencia_agente": "Não confirmado",
+        "administracao": "Não confirmado",
+        "modelos": "Não confirmado",
+        "dependencia": "Não confirmado",
+        "offline": "Não confirmado",
+        "compartilhamento": "Não confirmado",
+        "aquisicao": "Não confirmado",
+        "operacao": "Não confirmado",
+        "seguranca": "Não confirmado",
+        "soberania": "Não confirmado",
+        "portabilidade": "Não confirmado",
+        "status": "Pendente de curadoria",
+        "fontes": [],
+        "criterios": {
+          "proprio": null,
+          "local": null,
+          "sem_assinatura": null,
+          "offline": null
+        },
+        "estados": {
+          "proprio": "Não confirmado",
+          "local": "Não confirmado",
+          "sem_assinatura": "Não confirmado",
+          "offline": "Não confirmado"
+        },
+        "condicoes": {
+          "proprio": "Confirmação documental específica pendente.",
+          "local": "Confirmação documental específica pendente.",
+          "sem_assinatura": "Confirmação documental específica pendente.",
+          "offline": "Confirmação documental específica pendente."
+        },
+        "finalidade": "Não confirmado",
+        "modo": "Não confirmado",
+        "instalacao_detalhada": "Não confirmado"
+      },
+      "t:mediarecorder": {
+        "categoria": "Não confirmado",
+        "fornecedor": "Não confirmado",
+        "licenca": "Não confirmado",
+        "implantacao": "Não confirmado",
+        "ambiente": "Não confirmado",
+        "infra": "Não confirmado",
+        "persistencia_computador": "Não confirmado",
+        "persistencia_agente": "Não confirmado",
+        "administracao": "Não confirmado",
+        "modelos": "Não confirmado",
+        "dependencia": "Não confirmado",
+        "offline": "Não confirmado",
+        "compartilhamento": "Não confirmado",
+        "aquisicao": "Não confirmado",
+        "operacao": "Não confirmado",
+        "seguranca": "Não confirmado",
+        "soberania": "Não confirmado",
+        "portabilidade": "Não confirmado",
+        "status": "Pendente de curadoria",
+        "fontes": [],
+        "criterios": {
+          "proprio": null,
+          "local": null,
+          "sem_assinatura": null,
+          "offline": null
+        },
+        "estados": {
+          "proprio": "Não confirmado",
+          "local": "Não confirmado",
+          "sem_assinatura": "Não confirmado",
+          "offline": "Não confirmado"
+        },
+        "condicoes": {
+          "proprio": "Confirmação documental específica pendente.",
+          "local": "Confirmação documental específica pendente.",
+          "sem_assinatura": "Confirmação documental específica pendente.",
+          "offline": "Confirmação documental específica pendente."
+        },
+        "finalidade": "Não confirmado",
+        "modo": "Não confirmado",
+        "instalacao_detalhada": "Não confirmado"
+      },
+      "t:webrtc": {
+        "categoria": "Não confirmado",
+        "fornecedor": "Não confirmado",
+        "licenca": "Não confirmado",
+        "implantacao": "Não confirmado",
+        "ambiente": "Não confirmado",
+        "infra": "Não confirmado",
+        "persistencia_computador": "Não confirmado",
+        "persistencia_agente": "Não confirmado",
+        "administracao": "Não confirmado",
+        "modelos": "Não confirmado",
+        "dependencia": "Não confirmado",
+        "offline": "Não confirmado",
+        "compartilhamento": "Não confirmado",
+        "aquisicao": "Não confirmado",
+        "operacao": "Não confirmado",
+        "seguranca": "Não confirmado",
+        "soberania": "Não confirmado",
+        "portabilidade": "Não confirmado",
+        "status": "Pendente de curadoria",
+        "fontes": [],
+        "criterios": {
+          "proprio": null,
+          "local": null,
+          "sem_assinatura": null,
+          "offline": null
+        },
+        "estados": {
+          "proprio": "Não confirmado",
+          "local": "Não confirmado",
+          "sem_assinatura": "Não confirmado",
+          "offline": "Não confirmado"
+        },
+        "condicoes": {
+          "proprio": "Confirmação documental específica pendente.",
+          "local": "Confirmação documental específica pendente.",
+          "sem_assinatura": "Confirmação documental específica pendente.",
+          "offline": "Confirmação documental específica pendente."
+        },
+        "finalidade": "Não confirmado",
+        "modo": "Não confirmado",
+        "instalacao_detalhada": "Não confirmado"
+      },
+      "t:web-audio-api": {
+        "categoria": "Não confirmado",
+        "fornecedor": "Não confirmado",
+        "licenca": "Não confirmado",
+        "implantacao": "Não confirmado",
+        "ambiente": "Não confirmado",
+        "infra": "Não confirmado",
+        "persistencia_computador": "Não confirmado",
+        "persistencia_agente": "Não confirmado",
+        "administracao": "Não confirmado",
+        "modelos": "Não confirmado",
+        "dependencia": "Não confirmado",
+        "offline": "Não confirmado",
+        "compartilhamento": "Não confirmado",
+        "aquisicao": "Não confirmado",
+        "operacao": "Não confirmado",
+        "seguranca": "Não confirmado",
+        "soberania": "Não confirmado",
+        "portabilidade": "Não confirmado",
+        "status": "Pendente de curadoria",
+        "fontes": [],
+        "criterios": {
+          "proprio": null,
+          "local": null,
+          "sem_assinatura": null,
+          "offline": null
+        },
+        "estados": {
+          "proprio": "Não confirmado",
+          "local": "Não confirmado",
+          "sem_assinatura": "Não confirmado",
+          "offline": "Não confirmado"
+        },
+        "condicoes": {
+          "proprio": "Confirmação documental específica pendente.",
+          "local": "Confirmação documental específica pendente.",
+          "sem_assinatura": "Confirmação documental específica pendente.",
+          "offline": "Confirmação documental específica pendente."
+        },
+        "finalidade": "Não confirmado",
+        "modo": "Não confirmado",
+        "instalacao_detalhada": "Não confirmado"
+      },
+      "t:cyberark": {
+        "categoria": "Não confirmado",
+        "fornecedor": "Não confirmado",
+        "licenca": "Não confirmado",
+        "implantacao": "Não confirmado",
+        "ambiente": "Não confirmado",
+        "infra": "Não confirmado",
+        "persistencia_computador": "Não confirmado",
+        "persistencia_agente": "Não confirmado",
+        "administracao": "Não confirmado",
+        "modelos": "Não confirmado",
+        "dependencia": "Não confirmado",
+        "offline": "Não confirmado",
+        "compartilhamento": "Não confirmado",
+        "aquisicao": "Não confirmado",
+        "operacao": "Não confirmado",
+        "seguranca": "Não confirmado",
+        "soberania": "Não confirmado",
+        "portabilidade": "Não confirmado",
+        "status": "Pendente de curadoria",
+        "fontes": [],
+        "criterios": {
+          "proprio": null,
+          "local": null,
+          "sem_assinatura": null,
+          "offline": null
+        },
+        "estados": {
+          "proprio": "Não confirmado",
+          "local": "Não confirmado",
+          "sem_assinatura": "Não confirmado",
+          "offline": "Não confirmado"
+        },
+        "condicoes": {
+          "proprio": "Confirmação documental específica pendente.",
+          "local": "Confirmação documental específica pendente.",
+          "sem_assinatura": "Confirmação documental específica pendente.",
+          "offline": "Confirmação documental específica pendente."
+        },
+        "finalidade": "Não confirmado",
+        "modo": "Não confirmado",
+        "instalacao_detalhada": "Não confirmado"
+      },
+      "t:aws-secrets-manager": {
+        "categoria": "Não confirmado",
+        "fornecedor": "Não confirmado",
+        "licenca": "Não confirmado",
+        "implantacao": "Não confirmado",
+        "ambiente": "Não confirmado",
+        "infra": "Não confirmado",
+        "persistencia_computador": "Não confirmado",
+        "persistencia_agente": "Não confirmado",
+        "administracao": "Não confirmado",
+        "modelos": "Não confirmado",
+        "dependencia": "Não confirmado",
+        "offline": "Não confirmado",
+        "compartilhamento": "Não confirmado",
+        "aquisicao": "Não confirmado",
+        "operacao": "Não confirmado",
+        "seguranca": "Não confirmado",
+        "soberania": "Não confirmado",
+        "portabilidade": "Não confirmado",
+        "status": "Pendente de curadoria",
+        "fontes": [],
+        "criterios": {
+          "proprio": null,
+          "local": null,
+          "sem_assinatura": null,
+          "offline": null
+        },
+        "estados": {
+          "proprio": "Não confirmado",
+          "local": "Não confirmado",
+          "sem_assinatura": "Não confirmado",
+          "offline": "Não confirmado"
+        },
+        "condicoes": {
+          "proprio": "Confirmação documental específica pendente.",
+          "local": "Confirmação documental específica pendente.",
+          "sem_assinatura": "Confirmação documental específica pendente.",
+          "offline": "Confirmação documental específica pendente."
+        },
+        "finalidade": "Não confirmado",
+        "modo": "Não confirmado",
+        "instalacao_detalhada": "Não confirmado"
+      },
+      "t:azure-key-vault": {
+        "categoria": "Não confirmado",
+        "fornecedor": "Não confirmado",
+        "licenca": "Não confirmado",
+        "implantacao": "Não confirmado",
+        "ambiente": "Não confirmado",
+        "infra": "Não confirmado",
+        "persistencia_computador": "Não confirmado",
+        "persistencia_agente": "Não confirmado",
+        "administracao": "Não confirmado",
+        "modelos": "Não confirmado",
+        "dependencia": "Não confirmado",
+        "offline": "Não confirmado",
+        "compartilhamento": "Não confirmado",
+        "aquisicao": "Não confirmado",
+        "operacao": "Não confirmado",
+        "seguranca": "Não confirmado",
+        "soberania": "Não confirmado",
+        "portabilidade": "Não confirmado",
+        "status": "Pendente de curadoria",
+        "fontes": [],
+        "criterios": {
+          "proprio": null,
+          "local": null,
+          "sem_assinatura": null,
+          "offline": null
+        },
+        "estados": {
+          "proprio": "Não confirmado",
+          "local": "Não confirmado",
+          "sem_assinatura": "Não confirmado",
+          "offline": "Não confirmado"
+        },
+        "condicoes": {
+          "proprio": "Confirmação documental específica pendente.",
+          "local": "Confirmação documental específica pendente.",
+          "sem_assinatura": "Confirmação documental específica pendente.",
+          "offline": "Confirmação documental específica pendente."
+        },
+        "finalidade": "Não confirmado",
+        "modo": "Não confirmado",
+        "instalacao_detalhada": "Não confirmado"
+      },
+      "t:google-secret-manager": {
+        "categoria": "Não confirmado",
+        "fornecedor": "Não confirmado",
+        "licenca": "Não confirmado",
+        "implantacao": "Não confirmado",
+        "ambiente": "Não confirmado",
+        "infra": "Não confirmado",
+        "persistencia_computador": "Não confirmado",
+        "persistencia_agente": "Não confirmado",
+        "administracao": "Não confirmado",
+        "modelos": "Não confirmado",
+        "dependencia": "Não confirmado",
+        "offline": "Não confirmado",
+        "compartilhamento": "Não confirmado",
+        "aquisicao": "Não confirmado",
+        "operacao": "Não confirmado",
+        "seguranca": "Não confirmado",
+        "soberania": "Não confirmado",
+        "portabilidade": "Não confirmado",
+        "status": "Pendente de curadoria",
+        "fontes": [],
+        "criterios": {
+          "proprio": null,
+          "local": null,
+          "sem_assinatura": null,
+          "offline": null
+        },
+        "estados": {
+          "proprio": "Não confirmado",
+          "local": "Não confirmado",
+          "sem_assinatura": "Não confirmado",
+          "offline": "Não confirmado"
+        },
+        "condicoes": {
+          "proprio": "Confirmação documental específica pendente.",
+          "local": "Confirmação documental específica pendente.",
+          "sem_assinatura": "Confirmação documental específica pendente.",
+          "offline": "Confirmação documental específica pendente."
+        },
+        "finalidade": "Não confirmado",
+        "modo": "Não confirmado",
+        "instalacao_detalhada": "Não confirmado"
+      },
+      "t:google-docs": {
+        "categoria": "Não confirmado",
+        "fornecedor": "Não confirmado",
+        "licenca": "Não confirmado",
+        "implantacao": "Não confirmado",
+        "ambiente": "Não confirmado",
+        "infra": "Não confirmado",
+        "persistencia_computador": "Não confirmado",
+        "persistencia_agente": "Não confirmado",
+        "administracao": "Não confirmado",
+        "modelos": "Não confirmado",
+        "dependencia": "Não confirmado",
+        "offline": "Não confirmado",
+        "compartilhamento": "Não confirmado",
+        "aquisicao": "Não confirmado",
+        "operacao": "Não confirmado",
+        "seguranca": "Não confirmado",
+        "soberania": "Não confirmado",
+        "portabilidade": "Não confirmado",
+        "status": "Pendente de curadoria",
+        "fontes": [],
+        "criterios": {
+          "proprio": null,
+          "local": null,
+          "sem_assinatura": null,
+          "offline": null
+        },
+        "estados": {
+          "proprio": "Não confirmado",
+          "local": "Não confirmado",
+          "sem_assinatura": "Não confirmado",
+          "offline": "Não confirmado"
+        },
+        "condicoes": {
+          "proprio": "Confirmação documental específica pendente.",
+          "local": "Confirmação documental específica pendente.",
+          "sem_assinatura": "Confirmação documental específica pendente.",
+          "offline": "Confirmação documental específica pendente."
+        },
+        "finalidade": "Não confirmado",
+        "modo": "Não confirmado",
+        "instalacao_detalhada": "Não confirmado"
+      },
+      "t:google-drive": {
+        "categoria": "Não confirmado",
+        "fornecedor": "Não confirmado",
+        "licenca": "Não confirmado",
+        "implantacao": "Não confirmado",
+        "ambiente": "Não confirmado",
+        "infra": "Não confirmado",
+        "persistencia_computador": "Não confirmado",
+        "persistencia_agente": "Não confirmado",
+        "administracao": "Não confirmado",
+        "modelos": "Não confirmado",
+        "dependencia": "Não confirmado",
+        "offline": "Não confirmado",
+        "compartilhamento": "Não confirmado",
+        "aquisicao": "Não confirmado",
+        "operacao": "Não confirmado",
+        "seguranca": "Não confirmado",
+        "soberania": "Não confirmado",
+        "portabilidade": "Não confirmado",
+        "status": "Pendente de curadoria",
+        "fontes": [],
+        "criterios": {
+          "proprio": null,
+          "local": null,
+          "sem_assinatura": null,
+          "offline": null
+        },
+        "estados": {
+          "proprio": "Não confirmado",
+          "local": "Não confirmado",
+          "sem_assinatura": "Não confirmado",
+          "offline": "Não confirmado"
+        },
+        "condicoes": {
+          "proprio": "Confirmação documental específica pendente.",
+          "local": "Confirmação documental específica pendente.",
+          "sem_assinatura": "Confirmação documental específica pendente.",
+          "offline": "Confirmação documental específica pendente."
+        },
+        "finalidade": "Não confirmado",
+        "modo": "Não confirmado",
+        "instalacao_detalhada": "Não confirmado"
       }
     },
     "date": "2026-11-15",
@@ -38700,7 +40707,8 @@
         "t:zeroclaw",
         "t:picoclaw",
         "t:ironclaw",
-        "t:letta"
+        "t:letta",
+        "t:openbot"
       ],
       "automation": [
         "t:n8n",
@@ -38721,7 +40729,8 @@
         "t:vercel-ai-sdk",
         "t:strands-agents",
         "t:livekit-agents",
-        "t:pipecat"
+        "t:pipecat",
+        "t:agno"
       ],
       "team": [
         "t:grok-bot",
@@ -38732,7 +40741,9 @@
         "t:google-adk",
         "t:langgraph",
         "t:paperclip",
-        "t:deep-agents"
+        "t:deep-agents",
+        "t:agno",
+        "t:openbot"
       ],
       "production": [
         "t:firecrawl",
