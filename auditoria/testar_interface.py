@@ -82,7 +82,17 @@ def main():
                             assert page.locator(".tg-copy").count() > 0
                         if path == "orientador-aprendizagem.html":
                             page.locator("#advGo").click()
-                            assert page.locator("#advResult").inner_text().strip(), "Sem resposta"
+                            assert page.locator("#advResult").text_content().strip(), "Sem resposta"
+                            assert page.locator("#contractResult").inner_text().strip(), "Sem decisão"
+                            page.locator("#advGoal").select_option("bots")
+                            page.locator("#advOwn").check()
+                            page.locator("#contractRun").click()
+                            assert "Não atende aos requisitos" in page.locator("#contractResult").inner_text()
+                            page.locator("#advOwn").uncheck()
+                            page.locator("#advGoal").select_option("estado")
+                            page.locator("#contractRun").click()
+                            assert "LangGraph" in page.locator("#contractResult").inner_text()
+                            assert page.locator("#contractChoice").count() == 1
                         if path == "laboratorios/vault/comparativo.html":
                             for tech in range(8):
                                 page.locator("#tech").select_option(str(tech))

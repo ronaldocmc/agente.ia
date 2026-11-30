@@ -24,6 +24,10 @@ jobs:
         run: python auditoria/validar_plataforma.py --strict-links
       - name: Contratos semânticos e inventário de fichas
         run: python auditoria/validar_conhecimento.py
+      - name: Contrato de seleção em JavaScript
+        run: node --test pesquisa/test_orientador.cjs
+      - name: Contratos Python de referência
+        run: python -m unittest discover -s pesquisa -p test_modelo.py -v
       - name: Evidencia de auditoria
         if: always()
         uses: actions/upload-artifact@v4
