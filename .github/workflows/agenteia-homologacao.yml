@@ -22,12 +22,17 @@ jobs:
           node-version: '22'
       - name: Auditoria estrutural
         run: python auditoria/validar_plataforma.py --strict-links
+      - name: Contratos semânticos e inventário de fichas
+        run: python auditoria/validar_conhecimento.py
       - name: Evidencia de auditoria
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: auditoria-estatica
-          path: auditoria/resultado.json
+          path: |
+            auditoria/resultado.json
+            auditoria/resultado_conhecimento.json
+            auditoria/inventario_fichas.csv
           if-no-files-found: warn
   laboratorios:
     runs-on: ubuntu-latest
