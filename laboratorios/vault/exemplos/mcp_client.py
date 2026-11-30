@@ -17,6 +17,9 @@ async def consultar_mcp():
             tools = await session.list_tools()
             if {tool.name for tool in tools.tools} != {"consultar_servico"}:
                 raise RuntimeError("Contrato de ferramentas inesperado")
+            schema = tools.tools[0].inputSchema
+            if schema.get("properties") or schema.get("required"):
+                raise RuntimeError("A ferramenta não deve aceitar parâmetros")
             result = await session.call_tool("consultar_servico", {})
             if result.isError:
                 raise RuntimeError("Falha na ferramenta MCP")

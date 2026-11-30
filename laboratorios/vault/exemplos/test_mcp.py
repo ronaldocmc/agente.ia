@@ -25,6 +25,14 @@ class MCPIntegrationTest(unittest.IsolatedAsyncioTestCase):
     async def test_denied(self):
         await self.check_backend(Mock(read=Mock(return_value="fake-wrong")), "DENIED")
 
+    async def test_backend_offline(self):
+        # A porta deve estar livre; não utilize um servidor de terceiros.
+        with HTTPServer(("127.0.0.1", 8765), handler(DemoProvider())) as reserved:
+            # O socket está vinculado, mas não atende requisições.
+            reserved.socket.close()
+            result = await asyncio.wait_for(consultar_mcp(), timeout=30)
+            self.assertEqual(result, {"status": "UNAVAILABLE"})
+
     async def test_unavailable(self):
         await self.check_backend(Mock(read=Mock(side_effect=OSError("synthetic-sensitive-error"))), "UNAVAILABLE")
 
