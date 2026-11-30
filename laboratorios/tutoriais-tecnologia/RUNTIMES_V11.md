@@ -9,3 +9,6 @@ Usa o catálogo sintético e os exemplos existentes. Os jobs são independentes.
 - Ollama: serviço local descartável, modelo qwen3:0.6b, inferência e tentativa de tool calling (https://docs.ollama.com/capabilities/tool-calling). A escolha de modelo pequeno limita a qualidade; falhas são registradas, não convertidas em aprovação.
 
 Sem credenciais reais, dados institucionais, acesso ao servidor FCT ou provedores comerciais. SDKs com modelos roteirizados não validam inferência real. Os jobs não comprovam todos os recursos, segurança de produção ou eficácia educacional. OpenClaw, Hermes, OpenBot, Paperclip e Grok Bot exigem protocolos adicionais. A aprovação depende dos resultados efetivos do CI.
+
+## Resultados observados
+[Relatório da homologação PR #10](../../auditoria/EVIDENCIAS_RUNTIMES_V11.md). Cinco grupos aprovados nos escopos declarados. [Protocolo complementar](PLATAFORMAS_V11.md).
