@@ -5,7 +5,8 @@ test("requisitos obrigatórios e relações documentais",()=>{const x=pick({goal
 test("ausência de capacidade não é compatibilidade",()=>{const x=pick({goal:"tool",required:["estado"]},"t:openai-agents-sdk");assert.equal(x.estado,"verificar");assert.ok(x.requisitos_sem_evidencia.includes("estado"));});
 test("restrição explícita elimina opção gerenciada",()=>{assert.equal(pick({goal:"bots",infra:["proprio"]},"t:grok-bot").estado,"nao_atende");});
 test("via integração não equivale a nativo",()=>{assert.equal(pick({goal:"estado",infra:["local"]},"t:langgraph").estado,"integracao");});
-test("perfil pendente não vira aprovado",()=>{assert.equal(pick({goal:"equipe",infra:["proprio"]},"t:agno").estado,"verificar");});
+test("Agno: instalação observada, sem certificação de modelo local",()=>{assert.equal(pick({goal:"equipe",infra:["proprio"]},"t:agno").estado,"candidata");assert.equal(pick({goal:"equipe",infra:["local"]},"t:agno").estado,"verificar");});
+test("OpenBot: perfil parcial não confirma instalação",()=>{assert.equal(pick({goal:"equipe",infra:["proprio"]},"t:openbot").estado,"verificar");});
 test("Paperclip coordena, não comprova execução de ferramentas",()=>{const x=pick({goal:"equipe",required:["tools"]},"t:paperclip");assert.equal(x.estado,"verificar");assert.ok(x.limites.some(s=>s.includes("runtime")));});
 test("solução Python é distinta do modelo",()=>{const x=pick({goal:"tool"},"sol:python-ollama");assert.equal(x.estado,"candidata");assert.equal(x.perfil_fonte,"t:ollama");assert.ok(x.evidencias.some(e=>e.fonte==="formacao-individual-10.html"));});
 test("lacuna RAG não certificada",()=>{assert.ok(api.select(db,{goal:"rag"}).resultados.every(x=>["verificar","nao_atende"].includes(x.estado)));});
