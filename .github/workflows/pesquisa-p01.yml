@@ -1,0 +1,104 @@
+name: Pesquisa - P01 ensaio sintetico V1.1
+on:
+  push:
+    branches: [pesquisa/p01-ensaio-v11]
+permissions:
+  contents: read
+jobs:
+  ensaio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 682d4ab4b20146b89ba3137ba2d88c13768dc80f
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Contratos existentes da versao congelada
+        run: |
+          node --test pesquisa/test_orientador.cjs
+          python -m unittest discover -s pesquisa -p 'test_modelo.py' -v
+          python -m unittest discover -s pesquisa -p 'test_coleta_v11.py' -v
+          python pesquisa/validar_coleta_v11.py
+      - name: Preparar ambiente de navegador
+        run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+      - name: Ensaio integrado sintetico
+        run: |
+          mkdir -p /tmp/p01-evidencias
+          python - <<'PY'
+          import csv, json, sys, threading, subprocess, platform
+          from pathlib import Path
+          from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+          from playwright.sync_api import sync_playwright
+          sys.path.insert(0, 'pesquisa')
+          from validar_coleta_v11 import validate, load
+          from modelo import validar_evidencia
+          sha=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
+          assert sha=='682d4ab4b20146b89ba3137ba2d88c13768dc80f'
+          out=Path('/tmp/p01-evidencias')
+          assert not load('pesquisa/coleta_v11.csv') and not load('pesquisa/rubrica_v11.csv')
+          server=ThreadingHTTPServer(('127.0.0.1',0),SimpleHTTPRequestHandler)
+          thread=threading.Thread(target=server.serve_forever,daemon=True); thread.start()
+          base=f'http://127.0.0.1:{server.server_port}/'
+          cases=[('S01','estado',False,'t:langgraph','candidata'),
+                 ('S02','bots',True,'t:grok-bot','nao_atende'),
+                 ('S03','rag',False,None,None)]
+          rows=[]; rubrics=[]; results=[]
+          try:
+            with sync_playwright() as p:
+              browser=p.chromium.launch()
+              for tid,goal,own,choice,expected in cases:
+                page=browser.new_page(accept_downloads=True)
+                page.route('**/*',lambda route: route.continue_() if route.request.url.startswith(base) else route.abort())
+                errors=[]; page.on('pageerror',lambda e: errors.append(str(e)))
+                assert page.goto(base+'orientador-aprendizagem.html').ok
+                page.locator('#advGoal').select_option(goal)
+                page.locator('#advOwn').set_checked(own)
+                page.locator('#contractRun').click()
+                if choice: page.locator('#contractChoice').select_option(choice)
+                with page.expect_download() as d:
+                  page.get_by_role('button',name='Exportar decisão e plano (JSON)').click()
+                target=out/(tid+'.json'); d.value.save_as(target)
+                data=json.loads(target.read_text())
+                selected=next(x for x in data['resultados'] if x['id']==data['escolha'])
+                assert data['objetivo']==goal and data['versao_contrato']=='1.1'
+                assert data['resultado']=='nao_executado' and data['evidencias_execucao']==[]
+                assert len(selected['percurso'])==8 and all(s['estado']=='nao_executado' for s in selected['percurso'])
+                if expected: assert selected['estado']==expected,selected
+                else: assert all(x['estado'] in ('verificar','nao_atende') for x in data['resultados'])
+                assert not errors,errors
+                page.close()
+                rows.append(dict(participante_id='P999',qp='QP2',condicao='orientador',ordem=str(len(rows)+1),tarefa_id=tid,tentativa_id=tid,experiencia_inicial='sintetica',commit=sha,ambiente='chromium local',escopo='simulado',resultado='aprovado',evidencia=target.name))
+                rubrics.append(dict(tentativa_id=tid,avaliador_id='FIXTURE',adequacao='2',justificativa='NA',implementacao='NA',seguranca='NA',transferencia='NA',falha_critica='NA',observacoes='Pontuacao artificial para testar contrato, nao avaliacao humana'))
+                ev=dict(id=tid,percurso=selected['id'],etapa='testar',laboratorio='orientador',teste=tid,commit=sha,ambiente='chromium local',comando='exportar JSON',esperado=expected or 'verificar/nao_atende',observado=selected['estado'],escopo='simulado',resultado='aprovado')
+                assert not validar_evidencia(ev)
+                results.append(ev)
+              browser.close()
+          finally:
+            server.shutdown(); server.server_close(); thread.join()
+          for filename,template,records in [('coleta_sintetica.csv','coleta_v11.csv',rows),('rubrica_sintetica.csv','rubrica_v11.csv',rubrics)]:
+            with open('pesquisa/'+template,encoding='utf-8-sig') as f: fields=next(csv.reader(f))
+            with (out/filename).open('w',encoding='utf-8',newline='') as f:
+              w=csv.DictWriter(f,fieldnames=fields); w.writeheader(); w.writerows(records)
+          assert not validate(load(out/'coleta_sintetica.csv'),load(out/'rubrica_sintetica.csv'))
+          bad=[dict(r) for r in rows]; bad[0]['evidencia']=''; assert validate(bad,rubrics)
+          bad=[dict(r) for r in rubrics]; bad[0]['adequacao']='3'; assert validate(rows,bad)
+          assert not load('pesquisa/coleta_v11.csv') and not load('pesquisa/rubrica_v11.csv')
+          summary=dict(escopo='Ensaio sintetico, sem participantes e sem execucao de agentes',commit=sha,python=platform.python_version(),cenarios=results,registros_sinteticos=len(rows),rubricas_sinteticas=len(rubrics),casos_negativos=2,coleta_real=0)
+          (out/'relatorio.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2))
+          print(json.dumps(summary,ensure_ascii=False,indent=2))
+          PY
+      - name: Evidencias sinteticas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p01-evidencias-sinteticas
+          path: /tmp/p01-evidencias/
+          if-no-files-found: warn
