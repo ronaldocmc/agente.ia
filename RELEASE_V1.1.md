@@ -22,3 +22,6 @@ Dez tecnologias com mecanismos de execução testados, quatro com verificação 
 
 A publicação requer os sete workflows de homologação e deploy aprovados no SHA final, verificação HTTP e tag imutável. O resultado efetivo é registrado automaticamente ao publicar.
 
+
+## Registro de fechamento
+A primeira homologação final (SHA d908b3b7b1602dfb4186ef6f39ae541256470ecf) aprovou os sete workflows e a verificação HTTP. A publicação falhou exclusivamente por divergência no nome do arquivo temporário das notas. Corrigida a automação; a publicação permanece condicionada à nova homologação integral do SHA final. Nenhuma funcionalidade foi modificada.

@@ -99,5 +99,7 @@ jobs:
             echo "Tag existente sem release; revisão manual necessária." >&2
             exit 1
           fi
-          cat RELEASE_V1.1.md evidencias-release.md > /tmp/notas-v11.md
-          gh release create v1.1.0 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Agente.IA V1.1" --notes-file /tmp/notas-v1.md --latest
+          notes_file="$RUNNER_TEMP/notas-v11.md"
+          cat RELEASE_V1.1.md evidencias-release.md > "$notes_file"
+          test -s "$notes_file"
+          gh release create v1.1.0 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Agente.IA V1.1" --notes-file "$notes_file" --latest
