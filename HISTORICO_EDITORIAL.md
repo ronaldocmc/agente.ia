@@ -14,3 +14,6 @@ Distribuição única da Wiki. Removido o pacote redundante do n8n, mantidos os 
 
 ## Manutenção pós-V1.0 — Paperclip
 Padronização do tutorial individual: layout compartilhado de formação, diagramas autorais, comandos copiáveis, checklist e navegação. Preservados IDs pc-1 a pc-17. Escopo de validação: interface e links; execução real Paperclip não presumida. A tag v1.0.0 permanece inalterada.
+
+## V1.1 — EV01 / início de EV02
+Base de conhecimento posicionada após início e orientação. Orientador e decisão pelo problema lideram o grupo tecnológico. Links preservados. Auditoria editorial dos 13 tutoriais em auditoria/REVISAO_TUTORIAIS.md; revisão de conteúdo ainda pendente.

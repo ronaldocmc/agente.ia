@@ -37,6 +37,12 @@ def main():
                         response = page.goto(base + path, wait_until="load", timeout=20000)
                         assert response and response.ok, "HTTP não OK"
                         assert page.locator("h1").first.is_visible(), "Título não visível"
+                        if path in ("index.html", "grafo.html", "formacao-individual-13.html", "laboratorios/paperclip-13/lab01/index.html"):
+                            nav = page.locator("aside.nav[data-nav='integrada']")
+                            headings = nav.locator("h4").all_text_contents()
+                            assert headings[:2] == ["INÍCIO E ORIENTAÇÃO", "BASE DE CONHECIMENTO"], headings
+                            assert nav.locator("a[href$='/grafo.html']").count() == 1
+                            assert nav.locator("a[href$='/orientador-aprendizagem.html']").count() == 1
                         if path == "formacao-individual-13.html":
                             assert page.locator("#tutorial-guiado .tg-step").count() == 17
                             assert page.locator("#laboratorios a[href*='lab']").count() >= 12

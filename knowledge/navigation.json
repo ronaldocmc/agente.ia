@@ -11,6 +11,15 @@
       ]
     },
     {
+      "label": "BASE DE CONHECIMENTO",
+      "paths": [
+        "conceitos.html",
+        "grafo.html",
+        "grafo-perguntas.html",
+        "base-semantica.html"
+      ]
+    },
+    {
       "label": "FORMAÇÃO PROGRESSIVA",
       "paths": [
         "percurso.html",
@@ -44,12 +53,12 @@
     {
       "label": "ECOSSISTEMA TECNOLÓGICO",
       "paths": [
-        "ecossistema-tecnologias.html",
-        "catalogo-integral.html",
+        "orientador-aprendizagem.html",
+        "decisao-orientada-a-problemas.html",
         "comparar-tecnologias.html",
         "matriz.html",
-        "decisao-orientada-a-problemas.html",
-        "orientador-aprendizagem.html"
+        "ecossistema-tecnologias.html",
+        "catalogo-integral.html"
       ]
     },
     {
@@ -87,15 +96,6 @@
         "guia-aplicacoes-exploratorias.html",
         "escritorio-virtual-decisao.html",
         "estudos/assistente-pessoal.html"
-      ]
-    },
-    {
-      "label": "BASE DE CONHECIMENTO",
-      "paths": [
-        "conceitos.html",
-        "grafo.html",
-        "grafo-perguntas.html",
-        "base-semantica.html"
       ]
     },
     {
