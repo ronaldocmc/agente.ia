@@ -17,3 +17,6 @@ Padronização do tutorial individual: layout compartilhado de formação, diagr
 
 ## V1.1 — EV01 / início de EV02
 Base de conhecimento posicionada após início e orientação. Orientador e decisão pelo problema lideram o grupo tecnológico. Links preservados. Auditoria editorial dos 13 tutoriais em auditoria/REVISAO_TUTORIAIS.md; revisão de conteúdo ainda pendente.
+
+## V1.1 — EV02: Agno e OpenBot
+Tutoriais principais padronizados com CSS compartilhado, diagramas conceituais autorais, comandos copiáveis, critérios de entrega e checklist. Seções e URLs existentes preservadas. Testes de interface e baseline OpenBot acrescentados ao CI. Não equivale à validação real de todos os recursos.
