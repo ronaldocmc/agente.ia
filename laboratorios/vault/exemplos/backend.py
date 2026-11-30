@@ -40,6 +40,8 @@ def bao_request(path, token=None, payload=None):
         body = json.dumps(payload).encode()
     req = Request(address + path, headers=headers, data=body)
     with opener().open(req, timeout=5) as response:
+        if getattr(response, 'status', None) == 204:
+            return {}
         return json.load(response)
 
 class OpenBaoProvider:
