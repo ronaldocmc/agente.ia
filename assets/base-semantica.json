@@ -5139,7 +5139,7 @@
         "categoria": "Não confirmado",
         "fornecedor": "Não confirmado",
         "licenca": "Não confirmado",
-        "implantacao": "Não confirmado",
+        "implantacao": "Biblioteca instalada no runner de CI; implantação AgentOS não testada.",
         "ambiente": "Não confirmado",
         "infra": "Não confirmado",
         "persistencia_computador": "Não confirmado",
@@ -5154,28 +5154,32 @@
         "seguranca": "Não confirmado",
         "soberania": "Não confirmado",
         "portabilidade": "Não confirmado",
-        "status": "Pendente de curadoria",
-        "fontes": [],
+        "status": "Curadoria interna prioritária; FunctionCall real 3.2.1 validado sem LLM; demais recursos pendentes.",
+        "fontes": [
+          "https://docs.agno.com/",
+          "https://github.com/agno-agi/agno",
+          "https://github.com/ronaldocmc/agente.ia/actions/runs/46331824922/job/141563186475"
+        ],
         "criterios": {
-          "proprio": null,
+          "proprio": true,
           "local": null,
           "sem_assinatura": null,
           "offline": null
         },
         "estados": {
-          "proprio": "Não confirmado",
+          "proprio": "Sim",
           "local": "Não confirmado",
           "sem_assinatura": "Não confirmado",
           "offline": "Não confirmado"
         },
         "condicoes": {
-          "proprio": "Confirmação documental específica pendente.",
+          "proprio": "Instalação e FunctionCall observados em runner próprio de teste; não comprova AgentOS em produção.",
           "local": "Confirmação documental específica pendente.",
           "sem_assinatura": "Confirmação documental específica pendente.",
           "offline": "Confirmação documental específica pendente."
         },
-        "finalidade": "Não confirmado",
-        "modo": "Não confirmado",
+        "finalidade": "Construção de agentes, equipes e workflows por código.",
+        "modo": "Python; configuração de modelo e ferramentas.",
         "instalacao_detalhada": "Não confirmado"
       }
     },
@@ -11853,7 +11857,7 @@
         "categoria": "Não confirmado",
         "fornecedor": "Não confirmado",
         "licenca": "Não confirmado",
-        "implantacao": "Não confirmado",
+        "implantacao": "Roteiro desktop/servidor na ficha; instalação real não observada.",
         "ambiente": "Não confirmado",
         "infra": "Não confirmado",
         "persistencia_computador": "Não confirmado",
@@ -11868,8 +11872,13 @@
         "seguranca": "Não confirmado",
         "soberania": "Não confirmado",
         "portabilidade": "Não confirmado",
-        "status": "Pendente de curadoria",
-        "fontes": [],
+        "status": "Curadoria interna prioritária; tutorial e baseline Python validados; runtime e termos pendentes de confirmação externa.",
+        "fontes": [
+          "https://openbot.run/",
+          "https://openbot.run/download",
+          "https://openbot.run/terms",
+          "https://github.com/nightly-labs/openbot"
+        ],
         "criterios": {
           "proprio": null,
           "local": null,
@@ -11888,8 +11897,8 @@
           "sem_assinatura": "Confirmação documental específica pendente.",
           "offline": "Confirmação documental específica pendente."
         },
-        "finalidade": "Não confirmado",
-        "modo": "Não confirmado",
+        "finalidade": "Workspace colaborativo e coordenação de agentes.",
+        "modo": "Configuração de workspace, agentes e provedor.",
         "instalacao_detalhada": "Não confirmado"
       }
     },
@@ -12190,7 +12199,7 @@
         "categoria": "Não confirmado",
         "fornecedor": "Não confirmado",
         "licenca": "Não confirmado",
-        "implantacao": "Não confirmado",
+        "implantacao": "Contêiner dev em CI; produção exige TLS, armazenamento persistente, recuperação e isolamento.",
         "ambiente": "Não confirmado",
         "infra": "Não confirmado",
         "persistencia_computador": "Não confirmado",
@@ -12205,28 +12214,31 @@
         "seguranca": "Não confirmado",
         "soberania": "Não confirmado",
         "portabilidade": "Não confirmado",
-        "status": "Pendente de curadoria",
-        "fontes": [],
+        "status": "Curadoria interna prioritária; OpenBao 2.7.1 executado em contêiner dev descartável.",
+        "fontes": [
+          "https://openbao.org/docs/",
+          "https://github.com/ronaldocmc/agente.ia/actions/runs/46331824922/job/141563186799"
+        ],
         "criterios": {
-          "proprio": null,
+          "proprio": true,
           "local": null,
           "sem_assinatura": null,
           "offline": null
         },
         "estados": {
-          "proprio": "Não confirmado",
-          "local": "Não confirmado",
+          "proprio": "Sim",
+          "local": "Não se aplica",
           "sem_assinatura": "Não confirmado",
           "offline": "Não confirmado"
         },
         "condicoes": {
-          "proprio": "Confirmação documental específica pendente.",
-          "local": "Confirmação documental específica pendente.",
+          "proprio": "API real em contêiner descartável testada.",
+          "local": "Cofre de segredos não é servidor de inferência.",
           "sem_assinatura": "Confirmação documental específica pendente.",
           "offline": "Confirmação documental específica pendente."
         },
-        "finalidade": "Não confirmado",
-        "modo": "Não confirmado",
+        "finalidade": "Gerenciamento de segredos, políticas e autenticação de aplicações.",
+        "modo": "API, políticas e AppRole.",
         "instalacao_detalhada": "Não confirmado"
       }
     },
@@ -35024,7 +35036,7 @@
         "categoria": "Não confirmado",
         "fornecedor": "Não confirmado",
         "licenca": "Não confirmado",
-        "implantacao": "Não confirmado",
+        "implantacao": "Biblioteca instalada no runner de CI; implantação AgentOS não testada.",
         "ambiente": "Não confirmado",
         "infra": "Não confirmado",
         "persistencia_computador": "Não confirmado",
@@ -35039,28 +35051,32 @@
         "seguranca": "Não confirmado",
         "soberania": "Não confirmado",
         "portabilidade": "Não confirmado",
-        "status": "Pendente de curadoria",
-        "fontes": [],
+        "status": "Curadoria interna prioritária; FunctionCall real 3.2.1 validado sem LLM; demais recursos pendentes.",
+        "fontes": [
+          "https://docs.agno.com/",
+          "https://github.com/agno-agi/agno",
+          "https://github.com/ronaldocmc/agente.ia/actions/runs/46331824922/job/141563186475"
+        ],
         "criterios": {
-          "proprio": null,
+          "proprio": true,
           "local": null,
           "sem_assinatura": null,
           "offline": null
         },
         "estados": {
-          "proprio": "Não confirmado",
+          "proprio": "Sim",
           "local": "Não confirmado",
           "sem_assinatura": "Não confirmado",
           "offline": "Não confirmado"
         },
         "condicoes": {
-          "proprio": "Confirmação documental específica pendente.",
+          "proprio": "Instalação e FunctionCall observados em runner próprio de teste; não comprova AgentOS em produção.",
           "local": "Confirmação documental específica pendente.",
           "sem_assinatura": "Confirmação documental específica pendente.",
           "offline": "Confirmação documental específica pendente."
         },
-        "finalidade": "Não confirmado",
-        "modo": "Não confirmado",
+        "finalidade": "Construção de agentes, equipes e workflows por código.",
+        "modo": "Python; configuração de modelo e ferramentas.",
         "instalacao_detalhada": "Não confirmado"
       },
       "t:deepseek-api": {
@@ -39751,7 +39767,7 @@
         "categoria": "Não confirmado",
         "fornecedor": "Não confirmado",
         "licenca": "Não confirmado",
-        "implantacao": "Não confirmado",
+        "implantacao": "Roteiro desktop/servidor na ficha; instalação real não observada.",
         "ambiente": "Não confirmado",
         "infra": "Não confirmado",
         "persistencia_computador": "Não confirmado",
@@ -39766,8 +39782,13 @@
         "seguranca": "Não confirmado",
         "soberania": "Não confirmado",
         "portabilidade": "Não confirmado",
-        "status": "Pendente de curadoria",
-        "fontes": [],
+        "status": "Curadoria interna prioritária; tutorial e baseline Python validados; runtime e termos pendentes de confirmação externa.",
+        "fontes": [
+          "https://openbot.run/",
+          "https://openbot.run/download",
+          "https://openbot.run/terms",
+          "https://github.com/nightly-labs/openbot"
+        ],
         "criterios": {
           "proprio": null,
           "local": null,
@@ -39786,15 +39807,15 @@
           "sem_assinatura": "Confirmação documental específica pendente.",
           "offline": "Confirmação documental específica pendente."
         },
-        "finalidade": "Não confirmado",
-        "modo": "Não confirmado",
+        "finalidade": "Workspace colaborativo e coordenação de agentes.",
+        "modo": "Configuração de workspace, agentes e provedor.",
         "instalacao_detalhada": "Não confirmado"
       },
       "t:openbao": {
         "categoria": "Não confirmado",
         "fornecedor": "Não confirmado",
         "licenca": "Não confirmado",
-        "implantacao": "Não confirmado",
+        "implantacao": "Contêiner dev em CI; produção exige TLS, armazenamento persistente, recuperação e isolamento.",
         "ambiente": "Não confirmado",
         "infra": "Não confirmado",
         "persistencia_computador": "Não confirmado",
@@ -39809,28 +39830,31 @@
         "seguranca": "Não confirmado",
         "soberania": "Não confirmado",
         "portabilidade": "Não confirmado",
-        "status": "Pendente de curadoria",
-        "fontes": [],
+        "status": "Curadoria interna prioritária; OpenBao 2.7.1 executado em contêiner dev descartável.",
+        "fontes": [
+          "https://openbao.org/docs/",
+          "https://github.com/ronaldocmc/agente.ia/actions/runs/46331824922/job/141563186799"
+        ],
         "criterios": {
-          "proprio": null,
+          "proprio": true,
           "local": null,
           "sem_assinatura": null,
           "offline": null
         },
         "estados": {
-          "proprio": "Não confirmado",
-          "local": "Não confirmado",
+          "proprio": "Sim",
+          "local": "Não se aplica",
           "sem_assinatura": "Não confirmado",
           "offline": "Não confirmado"
         },
         "condicoes": {
-          "proprio": "Confirmação documental específica pendente.",
-          "local": "Confirmação documental específica pendente.",
+          "proprio": "API real em contêiner descartável testada.",
+          "local": "Cofre de segredos não é servidor de inferência.",
           "sem_assinatura": "Confirmação documental específica pendente.",
           "offline": "Confirmação documental específica pendente."
         },
-        "finalidade": "Não confirmado",
-        "modo": "Não confirmado",
+        "finalidade": "Gerenciamento de segredos, políticas e autenticação de aplicações.",
+        "modo": "API, políticas e AppRole.",
         "instalacao_detalhada": "Não confirmado"
       },
       "t:infisical": {

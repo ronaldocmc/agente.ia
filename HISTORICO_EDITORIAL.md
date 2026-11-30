@@ -26,3 +26,6 @@ Sete diagramas específicos de arquitetura e protocolos de evidências para ativ
 
 ## V1.1 — EV03–EV05
 Cobertura de fichas e perfis, relações tipadas, inventário de curadoria e contrato de decisão integrado ao orientador. Consulte auditoria/CONHECIMENTO_V11.md. Validação automatizada não equivale a revisão factual integral ou avaliação científica.
+
+## V1.1 — Curadoria prioritária, contratos e instrumentos
+Matriz interna de 15 tecnologias e três perfis atualizados com evidências; ampliação de contratos semânticos; instrumentos vazios QP1–QP4, rubrica e testes de consistência. Revisão externa de documentação, runtimes restantes e avaliação com participantes continuam pendentes.

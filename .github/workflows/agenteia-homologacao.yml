@@ -28,6 +28,10 @@ jobs:
         run: node --test pesquisa/test_orientador.cjs
       - name: Contratos Python de referência
         run: python -m unittest discover -s pesquisa -p test_modelo.py -v
+      - name: Instrumentos científicos (contratos)
+        run: |
+          python pesquisa/validar_coleta_v11.py
+          python -m unittest discover -s pesquisa -p test_coleta_v11.py -v
       - name: Evidencia de auditoria
         if: always()
         uses: actions/upload-artifact@v4
