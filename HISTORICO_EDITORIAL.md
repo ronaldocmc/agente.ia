@@ -11,3 +11,6 @@ A versão de distribuição não altera o comportamento dos experimentos ou dos 
 
 ## V219 — Laboratórios n8n integrados
 Distribuição única da Wiki. Removido o pacote redundante do n8n, mantidos os materiais nos respectivos laboratórios e os recursos comuns em sua pasta compartilhada. OpenClaw e Hermes preservados.
+
+## Manutenção pós-V1.0 — Paperclip
+Padronização do tutorial individual: layout compartilhado de formação, diagramas autorais, comandos copiáveis, checklist e navegação. Preservados IDs pc-1 a pc-17. Escopo de validação: interface e links; execução real Paperclip não presumida. A tag v1.0.0 permanece inalterada.
