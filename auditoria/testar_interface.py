@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PAGES = ["index.html", "orientador-aprendizagem.html", "comparar-tecnologias.html",
          "matriz.html", "grafo.html", "base-semantica.html", "interativo.html",
          "simuladores.html", *["simulador-s%02d.html" % i for i in range(1, 6)],
+         *["formacao-individual-%02d.html" % i for i in (1,2,3,4,5,6,7,8,9,10)],
          "qualidade-laboratorios.html", "formacao-individual-11.html", *["laboratorios/agno-221/lab%02d/index.html" % i for i in range(1, 14)], "formacao-individual-12.html", "formacao-individual-13.html", "laboratorios/paperclip-13/index.html",
          *["laboratorios/paperclip-13/lab%02d/index.html" % i for i in range(1, 13)], "laboratorios/openbot-251/index.html", "gestao-segredos.html", "vault-interativo.html",
          "unesp-ia-vault.html", "laboratorios/vault/index.html",
@@ -43,6 +44,21 @@ def main():
                             assert headings[:2] == ["INÍCIO E ORIENTAÇÃO", "BASE DE CONHECIMENTO"], headings
                             assert nav.locator("a[href$='/grafo.html']").count() == 1
                             assert nav.locator("a[href$='/orientador-aprendizagem.html']").count() == 1
+                        if path.startswith("formacao-individual-"):
+                            assert page.locator("#tutorial-guiado").count() == 1
+                            assert page.locator("#enunciado-individual").count() == 1
+                            assert page.locator(".tg-checklist").count() == 1
+                            checklist = page.locator(".tg-checklist")
+                            total = checklist.locator("input[type=checkbox]").count()
+                            assert total >= 4, "Checklist incompleto"
+                            checklist.locator("input[type=checkbox]").first.check()
+                            assert f"1 de {total}" in checklist.locator(".tg-progress").inner_text()
+                            checklist.locator("input[type=checkbox]").first.uncheck()
+                            assert f"0 de {total}" in checklist.locator(".tg-progress").inner_text()
+                        if path in tuple("formacao-individual-%02d.html" % i for i in (2,3,4,5,6,9,10)):
+                            assert page.locator("#tg-02 .guide-figure svg").count() == 1
+                            assert "Roteiro de evidências" in page.locator("#tg-06").inner_text()
+                            assert page.locator(".tg-copy").count() > 0
                         if path in ("formacao-individual-11.html", "formacao-individual-12.html"):
                             expected = 15 if path.endswith("11.html") else 17
                             assert page.locator("#tutorial-guiado .tg-step").count() == expected

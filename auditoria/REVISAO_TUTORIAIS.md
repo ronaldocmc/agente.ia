@@ -22,3 +22,11 @@ Referência: commit 2e39351bc9f534b74e2abe50def6cf13924699ea. Inspeção estáti
 Preservar URLs, IDs, comandos, materiais, referências e escopo de cada tecnologia. Separar evidências observadas de resultados esperados. Verificar fundamentos, arquitetura, instalação, configuração, primeira execução, projeto, segurança, testes e entrega. Incluir diagramas somente quando explicam o mecanismo e não inventar telas ou APIs. Validar navegação e interface desktop/mobile em CI. Ausência de tag ou componente não prova ausência de conteúdo; revisar antes de alterar.
 
 Prioridade sugerida: OpenBot e Agno; depois atividades 02–06, 09 e 10; finalmente verificar checklists em 01, 07 e 08. A auditoria é o início de EV02, não a conclusão da revisão dos tutoriais.
+
+## Fechamento editorial EV02
+
+- PR #4: Paperclip, tutorial e 12 práticas, testes aprovados.
+- PR #6: Agno, 13 práticas, e OpenBot, tutorial e baseline, testes aprovados.
+- Incremento final: atividades 02–06, 09 e 10 recebem diagramas autorais específicos e protocolos de evidências; atividades 01, 07 e 08 preservam seus tutoriais ilustrados e recebem checklist de entrega. Todos os 13 tutoriais passam a integrar o smoke test, com verificação de âncoras principais, checklist e componentes novos conforme o caso.
+
+O fechamento editorial depende da aprovação da CI neste incremento. Este escopo não certifica equivalência integral de profundidade, tradução, todos os laboratórios complementares, compatibilidade de versões, precisão técnica de cada exemplo ou execução real de todos os runtimes. Melhorias futuras seguem EV03–EV06 e manutenção orientada por evidências de uso.
