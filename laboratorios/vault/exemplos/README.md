@@ -49,3 +49,6 @@ Veja [OPERACAO.md](OPERACAO.md) para AppRole, renovação sob demanda, revogaç�
 
 ## MCP e homologação
 Consulte [MCP.md](MCP.md), [INSTANCIACAO.md](INSTANCIACAO.md) e [homologacao.md](homologacao.md). O MCP usa SDK 1.x separado e não recebe credenciais.
+
+## Homologação dos runtimes
+Consulte [RUNTIMES.md](RUNTIMES.md) e os testes test_frameworks.py e test_openbao_real.py. A aprovação depende da execução no GitHub Actions.

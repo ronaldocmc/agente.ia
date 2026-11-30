@@ -1,0 +1,64 @@
+name: Vault - runtimes externos
+on:
+  pull_request:
+    paths:
+      - 'laboratorios/vault/exemplos/**'
+      - '.github/workflows/vault-runtimes.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'laboratorios/vault/exemplos/**'
+      - '.github/workflows/vault-runtimes.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  frameworks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: laboratorios/vault/exemplos
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements-frameworks.txt
+      - run: python -m pip freeze
+      - name: Executar runtimes reais sem LLM
+        env:
+          AGNO_TELEMETRY: 'false'
+          PYDANTIC_AI_TELEMETRY: 'false'
+        run: python -m unittest -v test_frameworks
+  openbao:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: laboratorios/vault/exemplos
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Cofre descartavel e integracao real
+        shell: bash
+        run: |
+          set -euo pipefail
+          trap 'docker rm -f agenteia-bao-lab >/dev/null 2>&1 || true' EXIT
+          export LAB_BAO_ROOT=lab-only-synthetic-ci
+          export BAO_ADDR=http://127.0.0.1:8200
+          export AGENTEIA_DISPOSABLE_BAO=yes
+          docker run -d --name agenteia-bao-lab -p 127.0.0.1:8200:8200 --cap-add IPC_LOCK quay.io/openbao/openbao:2.7.1 server -dev -dev-root-token-id="$LAB_BAO_ROOT" -dev-listen-address=0.0.0.0:8200
+          for i in $(seq 1 30); do
+            if curl -fsS "$BAO_ADDR/v1/sys/health" >/dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS "$BAO_ADDR/v1/sys/health" >/dev/null
+          docker exec agenteia-bao-lab bao version
+          python -m unittest -v test_openbao_real
