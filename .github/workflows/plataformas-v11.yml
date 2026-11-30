@@ -2,12 +2,14 @@ name: Agente.IA - plataformas V1.1
 on:
   pull_request:
     paths:
+      - 'RELEASE_V1.1.md'
       - '.github/workflows/plataformas-v11.yml'
       - 'laboratorios/paperclip-13/**'
       - 'laboratorios/tutoriais-tecnologia/PLATAFORMAS_V11.md'
   push:
     branches: [main]
     paths:
+      - 'RELEASE_V1.1.md'
       - '.github/workflows/plataformas-v11.yml'
       - 'laboratorios/paperclip-13/**'
       - 'laboratorios/tutoriais-tecnologia/PLATAFORMAS_V11.md'

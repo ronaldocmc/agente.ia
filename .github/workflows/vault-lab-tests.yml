@@ -2,10 +2,12 @@ name: Vault - testes didaticos
 on:
   push:
     paths:
+      - 'RELEASE_V1.1.md'
       - 'laboratorios/vault/**'
       - '.github/workflows/vault-lab-tests.yml'
   pull_request:
     paths:
+      - 'RELEASE_V1.1.md'
       - 'laboratorios/vault/**'
       - '.github/workflows/vault-lab-tests.yml'
   workflow_dispatch:

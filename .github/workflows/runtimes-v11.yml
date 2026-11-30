@@ -2,11 +2,13 @@ name: Agente.IA - runtimes V1.1
 on:
   pull_request:
     paths:
+      - 'RELEASE_V1.1.md'
       - 'laboratorios/tutoriais-tecnologia/**'
       - '.github/workflows/runtimes-v11.yml'
   push:
     branches: [main]
     paths:
+      - 'RELEASE_V1.1.md'
       - 'laboratorios/tutoriais-tecnologia/**'
       - '.github/workflows/runtimes-v11.yml'
   workflow_dispatch:

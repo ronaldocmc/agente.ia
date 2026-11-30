@@ -20,3 +20,16 @@ As versões e digests são registros, não lockfiles completos. Não houve uso d
 
 ## Plataformas restantes
 A homologação adicional separa instalação/CLI, baseline e execução supervisionada. Nenhum smoke test de versão comprova skills, agentes, integrações ou aprovação humana. Ver protocolo em laboratorios/tutoriais-tecnologia/PLATAFORMAS_V11.md.
+
+## Resultados observados — PR #11
+SHA bf77e3ed119af05eca92146d311733a3e6a7f868; merge c2e47036f7ccc37e9b2b25aa0ae99399f2493c41.
+
+| Plataforma | Versão observada | Resultado |
+|---|---|---|
+| OpenClaw | 2026.11.12 | Instalação npm e ajuda CLI |
+| Hermes | 0.23.5 | Imagem oficial, CLI de versão |
+| Paperclip | 2026.1117.0 | Instalação npm e ajuda CLI; baseline Python 2/2 |
+| OpenBot | imagem 0.76.1 | Download e comando de versão |
+| Grok Bot | não executado | Protocolo supervisionado |
+
+[Cinco jobs aprovados](https://github.com/ronaldocmc/agente.ia/actions/runs/46340306352). Não comprova execução de agentes, autenticação, gateway, skills, persistência ou integrações dessas plataformas. As regressões geral, inventário e runtimes também passaram no PR. A execução final da release será registrada separadamente.

@@ -19,3 +19,6 @@ Laboratório: `laboratorios/segundo_cerebro_exemplo/`, testes: `python -m pytest
 Consulte [Qualidade dos laboratórios](qualidade-laboratorios.html#homologacao-consolidada), [Auditoria automatizada](auditoria/README.md), [Trilha Vault](laboratorios/vault/index.html) e [Registro de versão](VERSAO_CONSOLIDADA.md). A versão V1.0 é a referência didática, com aprovação de testes no escopo registrado; não constitui aprovação de todos os runtimes ou avaliação científica concluída.
 
 [Notas da versão V1.0](RELEASE_V1.0.md) · [Releases oficiais](https://github.com/ronaldocmc/agente.ia/releases).
+
+## V1.1 — consolidação
+[Notas da versão V1.1](RELEASE_V1.1.md) · [Evidências dos runtimes](auditoria/EVIDENCIAS_RUNTIMES_V11.md) · [Instrumentos científicos](pesquisa/INSTRUMENTOS_V11.md). A publicação formal depende da homologação final; consulte [Releases oficiais](https://github.com/ronaldocmc/agente.ia/releases). A V1.0 permanece preservada.

@@ -29,3 +29,6 @@ Cobertura de fichas e perfis, relações tipadas, inventário de curadoria e con
 
 ## V1.1 — Curadoria prioritária, contratos e instrumentos
 Matriz interna de 15 tecnologias e três perfis atualizados com evidências; ampliação de contratos semânticos; instrumentos vazios QP1–QP4, rubrica e testes de consistência. Revisão externa de documentação, runtimes restantes e avaliação com participantes continuam pendentes.
+
+## V1.1 — Encerramento
+PRs #10 e #11 incorporados com resultados aprovados nos escopos documentados. Notas V1.1, portão de sete workflows e verificação HTTP; a release depende do resultado final automatizado. Preservada a V1.0. Pesquisa com participantes e homologação funcional restante não encerradas.

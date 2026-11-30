@@ -2,11 +2,13 @@ name: Vault - runtimes externos
 on:
   pull_request:
     paths:
+      - 'RELEASE_V1.1.md'
       - 'laboratorios/vault/exemplos/**'
       - '.github/workflows/vault-runtimes.yml'
   push:
     branches: [main]
     paths:
+      - 'RELEASE_V1.1.md'
       - 'laboratorios/vault/exemplos/**'
       - '.github/workflows/vault-runtimes.yml'
   workflow_dispatch:

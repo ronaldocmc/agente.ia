@@ -22,3 +22,6 @@ Consolidação documental não é homologação técnica. Não houve acesso aos 
 
 ## Encerramento V1.0
 [Notas de lançamento e critérios](RELEASE_V1.0.md). A release formal somente é publicada se os workflows obrigatórios e o GitHub Pages aprovarem o commit final na main. O escopo didático não constitui certificação de produção nem avaliação científica concluída.
+
+## V1.1 — fechamento do escopo de entrega
+[Notas V1.1](RELEASE_V1.1.md). EV01/02: menu e tutoriais; EV03: inventário e curadoria interna prioritária; EV04: contratos estruturais; EV05: orientador integrado; EV06: testes de mecanismos e smoke tests documentados. Instrumentos científicos prontos para piloto. Curadoria externa, validação funcional completa das plataformas restantes e pesquisa com participantes permanecem abertas. A release é condicionada a sete workflows no mesmo SHA e verificação HTTP do Pages.
