@@ -52,6 +52,9 @@ jobs:
           name: laboratorios-locais
           path: laboratorios/resultado_validacao_local.json
           if-no-files-found: warn
+      - name: OpenBot baseline independente
+        working-directory: laboratorios/openbot-251
+        run: python validar_catalogo.py --self-test
       - name: Vault Python
         working-directory: laboratorios/vault/exemplos
         run: python -m unittest -v test_backend test_lifecycle

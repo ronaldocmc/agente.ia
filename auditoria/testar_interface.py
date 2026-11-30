@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PAGES = ["index.html", "orientador-aprendizagem.html", "comparar-tecnologias.html",
          "matriz.html", "grafo.html", "base-semantica.html", "interativo.html",
          "simuladores.html", *["simulador-s%02d.html" % i for i in range(1, 6)],
-         "qualidade-laboratorios.html", "formacao-individual-13.html", "laboratorios/paperclip-13/index.html",
+         "qualidade-laboratorios.html", "formacao-individual-11.html", "formacao-individual-12.html", "formacao-individual-13.html", "laboratorios/paperclip-13/index.html",
          *["laboratorios/paperclip-13/lab%02d/index.html" % i for i in range(1, 13)], "laboratorios/openbot-251/index.html", "gestao-segredos.html", "vault-interativo.html",
          "unesp-ia-vault.html", "laboratorios/vault/index.html",
          "laboratorios/vault/comparativo.html", "laboratorios/vault/implantacao-independente.html",
@@ -43,6 +43,14 @@ def main():
                             assert headings[:2] == ["INÍCIO E ORIENTAÇÃO", "BASE DE CONHECIMENTO"], headings
                             assert nav.locator("a[href$='/grafo.html']").count() == 1
                             assert nav.locator("a[href$='/orientador-aprendizagem.html']").count() == 1
+                        if path in ("formacao-individual-11.html", "formacao-individual-12.html"):
+                            expected = 15 if path.endswith("11.html") else 17
+                            assert page.locator("#tutorial-guiado .tg-step").count() == expected
+                            assert page.locator("#tutorial-guiado .guide-figure").count() >= 4
+                            assert page.locator("#tutorial-guiado .tg-copy").count() > 0
+                            assert page.locator("#enunciado-individual").count() == 1
+                            page.locator(".tg-checklist input").first.check()
+                            assert "1 de 6" in page.locator(".tg-progress").inner_text()
                         if path == "formacao-individual-13.html":
                             assert page.locator("#tutorial-guiado .tg-step").count() == 17
                             assert page.locator("#laboratorios a[href*='lab']").count() >= 12
