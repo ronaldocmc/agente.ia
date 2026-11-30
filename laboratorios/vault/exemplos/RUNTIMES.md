@@ -13,3 +13,6 @@ A execução do OpenBao real exige Docker em runner descartável. O modo dev nã
 
 ## Evidências confirmadas
 PydanticAI 2.77.0, LangGraph 1.2.24, Agno 3.2.1 e OpenBao 2.7.1 aprovados nos escopos acima, PR #3. [Relatório](../../../auditoria/EVIDENCIAS_RUNTIMES.md).
+
+## Versão V1.0
+A execução na main do commit 84ab7f2 foi confirmada: https://github.com/ronaldocmc/agente.ia/actions/runs/46332003611. Consulte a release e o commit correspondente para a execução final.

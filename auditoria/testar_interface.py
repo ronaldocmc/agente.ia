@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PAGES = ["index.html", "orientador-aprendizagem.html", "comparar-tecnologias.html",
          "matriz.html", "grafo.html", "base-semantica.html", "interativo.html",
          "simuladores.html", *["simulador-s%02d.html" % i for i in range(1, 6)],
-         "qualidade-laboratorios.html", "gestao-segredos.html", "vault-interativo.html",
+         "qualidade-laboratorios.html", "laboratorios/openbot-251/index.html", "gestao-segredos.html", "vault-interativo.html",
          "unesp-ia-vault.html", "laboratorios/vault/index.html",
          "laboratorios/vault/comparativo.html", "laboratorios/vault/implantacao-independente.html",
          *["laboratorios/vault/lab%02d.html" % i for i in range(1, 17)]]

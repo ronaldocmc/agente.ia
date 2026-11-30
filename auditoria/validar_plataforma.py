@@ -178,7 +178,7 @@ def main():
     output = ROOT / args.output
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(json.dumps({"contagens": counts, "erros_bloqueantes": errors}, ensure_ascii=False, indent=2))
+    print(json.dumps({"contagens": counts, "erros_bloqueantes": errors, "links_ausentes": broken}, ensure_ascii=False, indent=2))
     return int(bool(errors))
 
 if __name__ == "__main__":

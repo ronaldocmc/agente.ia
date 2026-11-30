@@ -21,7 +21,7 @@ jobs:
         with:
           node-version: '22'
       - name: Auditoria estrutural
-        run: python auditoria/validar_plataforma.py
+        run: python auditoria/validar_plataforma.py --strict-links
       - name: Evidencia de auditoria
         if: always()
         uses: actions/upload-artifact@v4

@@ -1,0 +1,102 @@
+name: Agente.IA - release V1.0
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'RELEASE_V1.0.md'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: agenteia-release-v1
+  cancel-in-progress: false
+jobs:
+  verificar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Verificar cinco workflows do mesmo SHA
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 90); do
+            gh api --method GET "repos/$GITHUB_REPOSITORY/actions/runs" -f branch=main -f head_sha="$GITHUB_SHA" -F per_page=100 > /tmp/agenteia-runs.json
+            if python - <<'PY'
+          import json
+          import sys
+          import os
+          required = ["Knowledge inventory and audit", "Vault - testes didaticos",
+                      "Agente.IA - auditoria e homologacao local",
+                      "Vault - runtimes externos", "pages build and deployment"]
+          runs = json.load(open("/tmp/agenteia-runs.json"))["workflow_runs"]
+          selected = {}
+          for name in required:
+              candidates = [r for r in runs if r["name"] == name and r["head_sha"] == os.environ["GITHUB_SHA"]]
+              if candidates:
+                  selected[name] = max(candidates, key=lambda r: (r["created_at"], r["id"]))
+          print([(n, r["status"], r["conclusion"]) for n, r in selected.items()])
+          if len(selected) != len(required) or any(r["status"] != "completed" or r["conclusion"] != "success" for r in selected.values()):
+              sys.exit(1)
+          with open("evidencias-release.md", "w") as out:
+              out.write("## Execuções finais aprovadas\n\nSHA: `" + os.environ["GITHUB_SHA"] + "`\n\n")
+              for n, r in selected.items():
+                  out.write("- [" + n + "](" + r["html_url"] + "): sucesso\n")
+          PY
+            then break; fi
+            sleep 5
+          done
+          test -s evidencias-release.md
+      - name: Confirmar paginas publicadas
+        shell: bash
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 24); do
+            if curl --fail --silent --show-error --max-time 15 -H 'Cache-Control: no-cache' "https://ronaldocmc.github.io/agente.ia/qualidade-laboratorios.html?sha=$GITHUB_SHA" | grep 'id="versao-v1-0"' > /dev/null &&
+               curl --fail --silent --show-error --max-time 15 -H 'Cache-Control: no-cache' "https://ronaldocmc.github.io/agente.ia/laboratorios/openbot-251/?sha=$GITHUB_SHA" | grep 'Arquivos do laboratório OpenBot' > /dev/null; then
+              printf '\nGitHub Pages: HTTP e marcadores da versão e do índice OpenBot confirmados.\n' >> evidencias-release.md
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evidencias-release-v1
+          path: evidencias-release.md
+  publicar:
+    needs: verificar
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: evidencias-release-v1
+      - name: Publicar release formal
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)" = "$GITHUB_SHA"
+          if gh release view v1.0.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release existente; nenhuma alteração realizada."
+            test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v1.0.0" --jq .object.sha)" = "$GITHUB_SHA"
+            exit 0
+          fi
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v1.0.0" >/dev/null 2>&1; then
+            echo "Tag existente sem release; revisão manual necessária." >&2
+            exit 1
+          fi
+          cat RELEASE_V1.0.md evidencias-release.md > /tmp/notas-v1.md
+          gh release create v1.0.0 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Agente.IA V1.0" --notes-file /tmp/notas-v1.md --latest

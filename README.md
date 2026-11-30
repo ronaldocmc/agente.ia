@@ -16,4 +16,6 @@ Novas páginas: `grok-bot.html`, `agentes-construtores.html`, `segundo-cerebro.h
 Laboratório: `laboratorios/segundo_cerebro_exemplo/`, testes: `python -m pytest -q` (4 aprovados com dados sintéticos). Plataformas reais não foram executadas.
 
 ## Consolidação e homologação
-Consulte [Qualidade dos laboratórios](qualidade-laboratorios.html#homologacao-consolidada), [Auditoria automatizada](auditoria/README.md), [Trilha Vault](laboratorios/vault/index.html) e [Registro de versão](VERSAO_CONSOLIDADA.md). A versão consolidada é candidata à homologação; não constitui aprovação de todos os runtimes ou avaliação científica concluída.
+Consulte [Qualidade dos laboratórios](qualidade-laboratorios.html#homologacao-consolidada), [Auditoria automatizada](auditoria/README.md), [Trilha Vault](laboratorios/vault/index.html) e [Registro de versão](VERSAO_CONSOLIDADA.md). A versão V1.0 é a referência didática, com aprovação de testes no escopo registrado; não constitui aprovação de todos os runtimes ou avaliação científica concluída.
+
+[Notas da versão V1.0](RELEASE_V1.0.md) · [Releases oficiais](https://github.com/ronaldocmc/agente.ia/releases).
