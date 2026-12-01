@@ -14,3 +14,5 @@
 - Próxima rodada: bancada local de comparação/importação (INC12), cliente MCP externo por HTTP (INC11), sondas isoladas OpenClaw/Hermes (INC06/07), protocolo verificável para Paperclip/OpenBot/Grok Bot (INC08/09), fila de curadoria derivada da matriz (INC02). Todos aguardam homologação; protocolos não são evidência de execução funcional.
 
 - PR #17 primeira execução: MCP externo por HTTP e autenticação aprovados (2 testes); fila de 175 perfis gerada. Sondas OpenClaw e Hermes falharam, respectivamente por contexto efetivo de 4096 tokens e permissões do s6. Correções submetidas; nova CI pendente. Validação funcional da bancada via Playwright adicionada.
+
+- PR #17 segunda execução: 9/11 workflows aprovados, incluindo MCP e regressões de todos os frameworks. Chromium não instalado: Playwright 1.52.0 incompatível com runner Ubuntu 26.04 ([CI](https://github.com/ronaldocmc/agente.ia/actions/runs/46567274845)); fixado runner Ubuntu 24.04, mesma versão Playwright. OpenClaw falhou no bootstrap atômico de workspace e Hermes rejeitou UID incorreto; corrigida propriedade do diretório sintético por runtime e exigida evidência HTTP de inferência. Nova rodada pendente.

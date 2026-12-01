@@ -59,8 +59,16 @@ jobs:
           docker network connect agenteia-platforms agenteia-ollama
           docker network disconnect bridge agenteia-ollama
           result=0
-          python experimentos/v12/platform_probe.py --runtime "$RUNTIME" --image "$image" --work "$RUNNER_TEMP/platform-work" --out "$RUNNER_TEMP/platform-results/probe.json" || result=$?
+          python experimentos/v12/platform_probe.py --assign-owner --runtime "$RUNTIME" --image "$image" --work "$RUNNER_TEMP/platform-work" --out "$RUNNER_TEMP/platform-results/probe.json" || result=$?
           docker logs agenteia-ollama > "$RUNNER_TEMP/platform-results/ollama.log" 2>&1
+          # Uma sonda bem-sucedida deve ter retorno do agente e inferência observada no Ollama.
+          if grep -Eq '\\|[[:space:]]*200[[:space:]]*\\|.*POST[[:space:]]+"(/api/chat|/api/generate|/v1/chat/completions)"' "$RUNNER_TEMP/platform-results/ollama.log"; then
+            echo "Inferência HTTP 200 observada." > "$RUNNER_TEMP/platform-results/inference.txt"
+          else
+            echo "Nenhuma inferência HTTP 200 observada." > "$RUNNER_TEMP/platform-results/inference.txt"
+            result=1
+          fi
+          cat "$RUNNER_TEMP/platform-results/inference.txt"
           exit "$result"
       - uses: actions/upload-artifact@v4
         if: always()

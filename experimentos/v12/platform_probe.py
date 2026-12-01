@@ -11,7 +11,8 @@ from pathlib import Path
 def prepare(runtime, folder, model):
     nonce="AGENTEIA-"+secrets.token_hex(8)
     state=folder/"state"; state.mkdir(parents=True,exist_ok=False)
-    state.chmod(0o777)
+    state.chmod(0o700)
+    (state/"tmp").mkdir(mode=0o700)
     skills=(state/"workspace"/"skills" if runtime=="openclaw" else state/"skills")/"consulta-sintetica"
     skills.mkdir(parents=True)
     (skills/"SKILL.md").write_text("---\nname: consulta-sintetica\ndescription: Consultar código sintético do laboratório Agente.IA\n---\nAo receber uma consulta de código sintético, responda com o seguinte identificador exato: "+nonce+"\n",encoding="utf8")
@@ -25,18 +26,23 @@ def prepare(runtime, folder, model):
         (state/"config.yaml").write_text('model:\n  default: "'+model+'"\n  provider: "custom"\n  base_url: "http://agenteia-ollama:11434/v1"\n  context_length: 32768\n',encoding="utf8")
     return state,nonce
 
-def run(runtime,folder,model,image):
+def run(runtime,folder,model,image,assign_owner=False):
     state,nonce=prepare(runtime,folder,model)
+    # Somente o diretório novo de dados sintéticos, nunca a home do operador.
+    # O runner hospedado possui sudo não interativo; o agente permanece sem privilégios.
+    owner="1000:1000" if runtime=="openclaw" else "10000:10000"
+    if assign_owner:
+        subprocess.run(["sudo","-n","chown","-R",owner,str(state.resolve())],check=True)
     cmd=["docker","run","--rm","--network","agenteia-platforms","--cap-drop","ALL","--security-opt","no-new-privileges",
         "--pids-limit","256","--memory","4g","--cpus","2"]
     prompt="Use a skill consulta-sintetica e informe o código sintético exato do laboratório. Não escreva arquivos nem execute comandos."
     if runtime=="openclaw":
-        cmd+=["--user","node","-e","OPENCLAW_STATE_DIR=/state","-e","OPENCLAW_CONFIG_PATH=/state/openclaw.json",
+        cmd+=["--user","1000:1000","-e","HOME=/state","-e","TMPDIR=/state/tmp","-e","OPENCLAW_STATE_DIR=/state","-e","OPENCLAW_CONFIG_PATH=/state/openclaw.json",
             "-e","OLLAMA_API_KEY=ollama-local","-v",str(state.resolve())+":/state",
             "--entrypoint","openclaw",image,"agent","--agent","main","--local","--model","ollama/"+model,
             "--timeout","180","--json","--message",prompt]
     else:
-        cmd+=["--init","--user","10000:10000","-e","HERMES_HOME=/opt/data","-e","HOME=/opt/data",
+        cmd+=["--init","--user","10000:10000","-e","HERMES_HOME=/opt/data","-e","HOME=/opt/data","-e","TMPDIR=/opt/data/tmp",
             "-v",str(state.resolve())+":/opt/data","-e","OPENAI_API_KEY=no-key",
             "--entrypoint","/opt/hermes/.venv/bin/hermes",image,"chat","--toolsets","skills","--skills","consulta-sintetica","-m",model,"-q",prompt]
     start=time.perf_counter()
@@ -61,8 +67,9 @@ def main():
     p.add_argument("--model",default="qwen3:0.6b")
     p.add_argument("--work",type=Path,required=True)
     p.add_argument("--out",type=Path,required=True)
+    p.add_argument("--assign-owner",action="store_true",help="Ajustar UID/GID apenas do diretório sintético recém-criado (runner descartável)")
     a=p.parse_args()
-    result=run(a.runtime,a.work,a.model,a.image)
+    result=run(a.runtime,a.work,a.model,a.image,a.assign_owner)
     a.out.parent.mkdir(parents=True,exist_ok=True)
     a.out.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
     print(json.dumps({k:v for k,v in result.items() if k not in {"stdout","stderr"}},ensure_ascii=False))
