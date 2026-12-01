@@ -22,12 +22,12 @@
     },
     {
       "ficha": "fichas/agno.html",
-      "nivel": "E3",
-      "inferencia": "sem_llm",
+      "nivel": "E4",
+      "inferencia": "real",
       "versao": "3.2.1",
-      "escopo": "FunctionCall",
-      "limite": "Agent/Team com LLM pendente",
-      "fonte": "auditoria/EVIDENCIAS_RUNTIMES.md"
+      "escopo": "Agent e ferramenta com Ollama; 12/12 cenários, 4/4 inferências",
+      "limite": "Team, persistência e avaliação independente pendentes",
+      "fonte": "experimentos/v12/FRAMEWORKS.md"
     },
     {
       "ficha": "fichas/openbao.html",
@@ -49,30 +49,30 @@
     },
     {
       "ficha": "fichas/openai-agents-sdk.html",
-      "nivel": "E3",
-      "inferencia": "controlado",
+      "nivel": "E4",
+      "inferencia": "real",
       "versao": "0.26.0",
-      "escopo": "Runner e ferramenta",
-      "limite": "Inferência real pendente",
-      "fonte": "auditoria/EVIDENCIAS_RUNTIMES_V11.md"
+      "escopo": "Runner e ferramenta via API OpenAI compatível do Ollama; 11/12, 4/4 inferências, 3/4 consultas",
+      "limite": "Uma omissão de ferramenta por rodada; estabilidade, outros provedores e avaliação independente pendentes",
+      "fonte": "experimentos/v12/FRAMEWORKS.md"
     },
     {
       "ficha": "fichas/google-adk.html",
-      "nivel": "E3",
-      "inferencia": "controlado",
+      "nivel": "E4",
+      "inferencia": "real",
       "versao": "2.15.1",
-      "escopo": "Runner e sessões",
-      "limite": "Inferência real pendente",
-      "fonte": "auditoria/EVIDENCIAS_RUNTIMES_V11.md"
+      "escopo": "Runner, sessão e ferramenta com Ollama; 12/12, 4/4 inferências",
+      "limite": "Persistência e avaliação independente pendentes",
+      "fonte": "experimentos/v12/FRAMEWORKS.md"
     },
     {
       "ficha": "fichas/crewai.html",
-      "nivel": "E3",
-      "inferencia": "controlado",
+      "nivel": "E4",
+      "inferencia": "real",
       "versao": "1.15.45",
-      "escopo": "Equipe sequencial",
-      "limite": "Inferência real pendente",
-      "fonte": "auditoria/EVIDENCIAS_RUNTIMES_V11.md"
+      "escopo": "Crew de um agente, tarefa e ferramenta com Ollama; 12/12, 4/4 inferências",
+      "limite": "Equipe multiagente e avaliação independente pendentes",
+      "fonte": "experimentos/v12/FRAMEWORKS.md"
     },
     {
       "ficha": "fichas/n8n.html",

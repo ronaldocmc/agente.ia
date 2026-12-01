@@ -6,3 +6,6 @@
 - INC05 complementar: adaptadores Agno, CrewAI, OpenAI Agents SDK e Google ADK em desenvolvimento; execução real pendente de CI. O INC05 integral e a curadoria continuam abertos.
 
 - PR #15, primeira execução: Google ADK e CrewAI 12/12, Agents SDK 11/12 (B03 sem chamada de ferramenta), Agno 8/12 por dependência openai ausente. Correção de dependência e diagnóstico em andamento. Merge bloqueado até nova homologação. Ver experimentos/v12/FRAMEWORKS.md.
+
+- PR #15: sete workflows aprovados após correção; Agno, Google ADK e CrewAI 12/12, Agents SDK 11/12 (B01 sem ferramenta). Merge 2707528f3c9ba71bd1dc2179001cdfb8b77def7a. INC05: oito adaptadores reais incluindo Python e n8n HTTP homologados no escopo atual; avaliação comparativa independente e mecanismos adicionais pendentes.
+- INC04: integração n8n AI Agent nativa em implementação, ainda sem evidência real. INC06–09 e INC11 pendentes.

@@ -1,0 +1,59 @@
+name: Agente.IA - n8n AI Agent nativo V1.2
+on:
+  pull_request:
+    paths:
+      - 'experimentos/v12/**'
+      - '.github/workflows/n8n-native-v12.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'experimentos/v12/**'
+      - '.github/workflows/n8n-native-v12.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OLLAMA_MODEL: qwen3:0.6b
+      N8N_IMAGE: docker.n8n.io/n8nio/n8n@sha256:9a83f64039070a846723cdf7d95b85db9ad1e6fadb38cad1ca12eceb04e04f33
+      OLLAMA_IMAGE: ollama/ollama@sha256:7e8c7ba387b11b09dcce1eff1118b1ab433564ed263434a7730c209f2ee346f4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Contratos sem rede
+        run: python -m unittest discover -s experimentos/v12 -p 'test_*.py' -v
+      - name: AI Agent e Ollama reais
+        shell: bash
+        run: |
+          set -euo pipefail
+          trap 'docker rm -f agenteia-ollama >/dev/null 2>&1 || true; docker network rm agenteia-v12-native >/dev/null 2>&1 || true; docker volume rm agenteia-v12-native >/dev/null 2>&1 || true' EXIT
+          docker pull "$OLLAMA_IMAGE"
+          docker pull "$N8N_IMAGE"
+          docker network create --internal agenteia-v12-native
+          docker volume create agenteia-v12-native
+          docker run -d --name agenteia-ollama -p 127.0.0.1:11434:11434 "$OLLAMA_IMAGE"
+          for i in $(seq 1 45); do
+            if curl -fsS http://127.0.0.1:11434/api/version; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:11434/api/version
+          docker exec agenteia-ollama ollama pull "$OLLAMA_MODEL"
+          docker exec agenteia-ollama ollama list
+          docker network connect agenteia-v12-native agenteia-ollama
+          mkdir -p "$RUNNER_TEMP/native-results"
+          docker run --rm --network none "$N8N_IMAGE" --version > "$RUNNER_TEMP/native-results/n8n-version.txt"
+          docker image inspect "$OLLAMA_IMAGE" "$N8N_IMAGE" --format '{{json .RepoDigests}}' > "$RUNNER_TEMP/native-results/images.txt"
+          python experimentos/v12/n8n_native.py --work "$RUNNER_TEMP/native-fixtures" --out "$RUNNER_TEMP/native-results/n8n-native.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: n8n-native-v12
+          path: ${{ runner.temp }}/native-results/
+          if-no-files-found: warn
