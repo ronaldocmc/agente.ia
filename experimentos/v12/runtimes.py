@@ -165,6 +165,12 @@ def main():
     a.out.parent.mkdir(parents=True,exist_ok=True)
     a.out.write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
     print(json.dumps({k:v for k,v in summary.items() if k!="registros"},ensure_ascii=False))
+    # Diagnóstico explícito no log; o corpus é exclusivamente sintético.
+    for r in records:
+        if not r["sucesso"]:
+            print(json.dumps({"cenario":r["cenario"],"rota":r["rota"],"erro":r["erro"],
+                "inferencia":r["inferencia"],"chamadas":len(r["chamadas"]),
+                "estado":r["saida"].get("estado")},ensure_ascii=False))
     # Gate de mecanismo, não aprovação de qualidade de todas as respostas.
     return int(not inferred or not any(r["inferencia"] and r["sucesso"] for r in inferred)
         or any(r["erro"] or not r["inferencia"] for r in inferred)

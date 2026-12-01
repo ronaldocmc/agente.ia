@@ -4,3 +4,5 @@
 - INC02 e demais incrementos: planejados.
 
 - INC05 complementar: adaptadores Agno, CrewAI, OpenAI Agents SDK e Google ADK em desenvolvimento; execução real pendente de CI. O INC05 integral e a curadoria continuam abertos.
+
+- PR #15, primeira execução: Google ADK e CrewAI 12/12, Agents SDK 11/12 (B03 sem chamada de ferramenta), Agno 8/12 por dependência openai ausente. Correção de dependência e diagnóstico em andamento. Merge bloqueado até nova homologação. Ver experimentos/v12/FRAMEWORKS.md.
