@@ -6,6 +6,7 @@ import json
 import shutil
 import sys
 import time
+import uuid
 from pathlib import Path
 from urllib.request import Request,urlopen
 from urllib.error import HTTPError
@@ -26,7 +27,7 @@ def api(path,method="GET",data=None):
         raise RuntimeError(f"{method} {path}: HTTP {e.code}: {e.read().decode(errors='replace')[:1000]}") from e
 
 def wait_ready():
-    for _ in range(120):
+    for _ in range(10):
         try:
             api("/api/health")
             return
@@ -39,7 +40,7 @@ def await_agent(agent):
         if a.get("status") in {"terminated","pending_approval"}:raise RuntimeError("Agente indisponível")
         time.sleep(2)
     raise RuntimeError("Agente não ficou pronto")
-def await_run(issue,agent,folder,role):
+def await_run(issue,agent,company,folder,role):
     for _ in range(120):
         runs=api("/api/issues/"+issue+"/runs")
         if isinstance(runs,dict):runs=runs.get("items",runs.get("runs",[]))
@@ -53,7 +54,7 @@ def await_run(issue,agent,folder,role):
                 f=folder/(role+".json")
                 if not f.exists():raise RuntimeError("Run concluído sem artefato")
                 out=read(f)
-                if out["identidade"]!={"agent":agent,"run":ident,"company":out["identidade"]["company"]}:raise RuntimeError("Proveniência divergente")
+                if out["identidade"]!={"agent":agent,"run":ident,"company":company}:raise RuntimeError("Proveniência divergente")
                 return {"run_id":ident,"status":status,"artifact":out,"adapter":r.get("adapterType")}
         time.sleep(2)
     raise RuntimeError("Heartbeat não concluído no prazo")
@@ -65,7 +66,8 @@ def run(folder):
     wait_ready()
     if api("/api/companies"):raise RuntimeError("Instância deve estar vazia e descartável")
     c=api("/api/companies","POST",{"name":"Agente.IA Alfa Sintetico","description":"Laboratório descartável sem dados reais"})
-    cid=c["id"]; prefix="/api/companies/"+cid
+    cid=c["id"]; uuid.UUID(cid); prefix="/api/companies/"+cid
+    print("Organização criada",cid,flush=True)
     evidence={"schema":1,"runtime":"paperclip-process","modo":"real_deterministico_sem_llm","empresa":cid,"agentes":[],"execucoes":[],"entrada_sha256":digest,"aprovacao_humana":"pendente","publicado":False}
     save(folder/"evidencia.json",evidence)
     agents={}
@@ -74,7 +76,9 @@ def run(folder):
             "title":role,"reportsTo":agents.get("coordenador"),"adapterType":"process",
             "adapterConfig":{"command":sys.executable,"args":[str(Path(__file__).with_name("paperclip_worker.py").resolve()),"--role",role,"--work",str(folder.resolve())],"cwd":str(folder.resolve()),"timeoutSec":90,"graceSec":10},
             "runtimeConfig":{"heartbeat":{"enabled":True,"intervalSec":86400,"wakeOnAssignment":True,"wakeOnDemand":True}},"budgetMonthlyCents":0})
+        uuid.UUID(a["id"])
         agents[role]=a["id"]
+        print("Agente criado",role,a["id"],flush=True)
         evidence["agentes"].append({"papel":role,"id":a["id"]})
         save(folder/"evidencia.json",evidence)
         await_agent(a["id"])
@@ -83,9 +87,11 @@ def run(folder):
         payload={"title":"Alfa / "+role,"description":"Executar somente a etapa sintética "+role+"; sem aprovação ou envio externo.","status":"todo","assigneeAgentId":agents[role]}
         if parent:payload["parentId"]=parent
         issue=api(prefix+"/issues","POST",payload)
-        iid=issue["id"]
+        iid=issue["id"]; uuid.UUID(iid)
+        print("Issue criada",role,iid,flush=True)
         if parent is None:parent=iid
-        result=await_run(iid,agents[role],folder,role)
+        result=await_run(iid,agents[role],cid,folder,role)
+        print("Heartbeat concluído",role,result["run_id"],flush=True)
         if result["artifact"]["identidade"]["company"]!=cid or result["artifact"]["entrada_sha256"]!=digest:
             raise RuntimeError("Proveniência ou entrada divergente")
         if result["artifact"]["papel"]!=role:raise RuntimeError("Papel divergente")
