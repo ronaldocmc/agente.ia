@@ -97,7 +97,7 @@
       "nivel": "E4",
       "inferencia": "real",
       "versao": "2026.11.12",
-      "escopo": "Duas sondas CLI com Qwen3.5 0.8B 64K, recuperação exata de skill e inferência HTTP; leitura confirmada no último trace",
+      "escopo": "Três sondas CLI com Qwen3.5 0.8B 64K e resposta final exata; inferência HTTP e leitura da skill observadas",
       "limite": "Escopo restrito; uma falha intermediária tool_describe na segunda sonda; memória, estabilidade e ferramentas de domínio pendentes",
       "fonte": "experimentos/v12/PLATAFORMAS.md"
     },
@@ -106,8 +106,8 @@
       "nivel": "E4",
       "inferencia": "real",
       "versao": "0.23.5",
-      "escopo": "Sonda CLI com Ollama Qwen3.5:0.8b 64K, skill carregada e marcador exato observado",
-      "limite": "Uma sonda aprovada; dois timeouts posteriores, último em ciclo skill_manage; estabilidade, memória e segurança pendentes",
+      "escopo": "Duas sondas bem-sucedidas com Qwen3.5 0.8B 64K; última resposta final exata e HTTP 200",
+      "limite": "Dois timeouts intermediários preservados; condição limitada a seis iterações aprovada uma vez; estabilidade, memória e segurança pendentes",
       "fonte": "experimentos/v12/PLATAFORMAS.md"
     },
     {
