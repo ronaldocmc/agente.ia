@@ -1,0 +1,86 @@
+name: Agente.IA - publicar RC1 V1.2
+on:
+  push:
+    branches: ['publicacao/v1.2.0-rc.1']
+    paths:
+      - 'RELEASE_V1.2_RC1.md'
+      - '.github/workflows/publicar-v12-rc1.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: agenteia-v12-rc1
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'ronaldocmc/agente.ia' && github.ref == 'refs/heads/publicacao/v1.2.0-rc.1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TARGET: 897f1f508b4e8bfba64bcbddb4241185dd8d0e20
+      PREVIOUS: e2179754928178270b701efe7cdcc0b38ef01b27
+    steps:
+      - name: Conferir snapshot e verificações exatas
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)" = "$TARGET"
+          gh api --method GET "repos/$GITHUB_REPOSITORY/actions/runs" -f branch=main -f head_sha="$TARGET" -F per_page=100 > /tmp/target.json
+          gh api --method GET "repos/$GITHUB_REPOSITORY/actions/runs" -f branch=main -f head_sha="$PREVIOUS" -F per_page=100 > /tmp/previous.json
+          python - <<'PY'
+          import json,os
+          common={"Knowledge inventory and audit","Agente.IA - fundamentos V1.2","Agente.IA - auditoria e homologacao local","pages build and deployment"}
+          functional=common|{"Agente.IA - frameworks complementares V1.2","Agente.IA - runtimes reais V1.2","Agente.IA - n8n AI Agent nativo V1.2","Agente.IA - interoperabilidade e bancada V1.2"}
+          with open("/tmp/evidencias.md","w") as out:
+              for file,sha,names in [("/tmp/target.json",os.environ["TARGET"],common),("/tmp/previous.json",os.environ["PREVIOUS"],functional)]:
+                  runs=json.load(open(file))["workflow_runs"]
+                  out.write("\n### Snapshot "+sha+"\n")
+                  for name in sorted(names):
+                      candidates=[r for r in runs if r["name"]==name and r["head_sha"]==sha]
+                      if not candidates:raise SystemExit("Workflow ausente: "+name)
+                      r=max(candidates,key=lambda x:(x["created_at"],x["id"]))
+                      if r["status"]!="completed" or r["conclusion"]!="success":raise SystemExit("Workflow não aprovado: "+name)
+                      out.write("- ["+name+"]("+r["html_url"]+"): aprovado\n")
+          PY
+          curl --fail --silent --show-error --max-time 20 "https://ronaldocmc.github.io/agente.ia/agenteia-experimentos.html?sha=$TARGET" > /tmp/bancada.html
+          grep -q 'Agente.IA Experimentos' /tmp/bancada.html
+          printf '\nPágina pública: HTTP 200 e título da bancada confirmados.\n' >> /tmp/evidencias.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rc1-evidencias
+          path: /tmp/evidencias.md
+  publish:
+    needs: verify
+    if: github.repository == 'ronaldocmc/agente.ia' && github.ref == 'refs/heads/publicacao/v1.2.0-rc.1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TARGET: 897f1f508b4e8bfba64bcbddb4241185dd8d0e20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: rc1-evidencias
+          path: evidence
+      - name: Publicar candidata sem alterar release estável
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)" = "$TARGET"
+          if gh release view v1.2.0-rc.1 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v1.2.0-rc.1" --jq .object.sha)" = "$TARGET"
+            test "$(gh release view v1.2.0-rc.1 --repo "$GITHUB_REPOSITORY" --json isPrerelease --jq .isPrerelease)" = true
+            exit 0
+          fi
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v1.2.0-rc.1" >/dev/null 2>&1; then
+            echo "Tag existente sem release; revisão manual necessária." >&2
+            exit 1
+          fi
+          cat RELEASE_V1.2_RC1.md evidence/evidencias.md > "$RUNNER_TEMP/notas-rc1.md"
+          gh release create v1.2.0-rc.1 --repo "$GITHUB_REPOSITORY" --target "$TARGET" --title "Agente.IA V1.2 — RC1 (experimental)" --notes-file "$RUNNER_TEMP/notas-rc1.md" --prerelease --latest=false
