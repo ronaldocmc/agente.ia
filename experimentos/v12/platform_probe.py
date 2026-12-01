@@ -23,7 +23,7 @@ def prepare(runtime, folder, model):
             "tools":{"allow":["read"],"deny":["exec","process","write","edit","apply_patch","browser","web_search","web_fetch","message","cron"]}}
         (state/"openclaw.json").write_text(json.dumps(config),encoding="utf8")
     else:
-        (state/"config.yaml").write_text('model:\n  default: "'+model+'"\n  provider: "custom"\n  base_url: "http://agenteia-ollama:11434/v1"\n  context_length: 32768\n',encoding="utf8")
+        (state/"config.yaml").write_text('model:\n  default: "'+model+'"\n  provider: "custom"\n  base_url: "http://agenteia-ollama:11434/v1"\n  context_length: 65536\n  ollama_num_ctx: 65536\n',encoding="utf8")
     return state,nonce
 
 def run(runtime,folder,model,image,assign_owner=False):

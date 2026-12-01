@@ -54,12 +54,21 @@ jobs:
             if curl -fsS http://127.0.0.1:11434/api/version; then break; fi
             sleep 1
           done
-          docker exec agenteia-ollama ollama pull qwen3:0.6b
+          model=qwen3:0.6b
+          if [ "$RUNTIME" = hermes ]; then
+            docker exec agenteia-ollama ollama pull qwen3.5:0.8b
+            printf 'FROM qwen3.5:0.8b\nPARAMETER num_ctx 65536\nPARAMETER temperature 0\n' | docker exec -i agenteia-ollama sh -c 'cat > /tmp/Modelfile-agenteia'
+            docker exec agenteia-ollama ollama create agenteia-hermes:64k -f /tmp/Modelfile-agenteia
+            model=agenteia-hermes:64k
+          else
+            docker exec agenteia-ollama ollama pull "$model"
+          fi
+          docker exec agenteia-ollama ollama show "$model" --modelfile > "$RUNNER_TEMP/platform-results/modelfile.txt"
           docker exec agenteia-ollama ollama list > "$RUNNER_TEMP/platform-results/model.txt"
           docker network connect agenteia-platforms agenteia-ollama
           docker network disconnect bridge agenteia-ollama
           result=0
-          python experimentos/v12/platform_probe.py --assign-owner --runtime "$RUNTIME" --image "$image" --work "$RUNNER_TEMP/platform-work" --out "$RUNNER_TEMP/platform-results/probe.json" || result=$?
+          python experimentos/v12/platform_probe.py --assign-owner --model "$model" --runtime "$RUNTIME" --image "$image" --work "$RUNNER_TEMP/platform-work" --out "$RUNNER_TEMP/platform-results/probe.json" || result=$?
           docker logs agenteia-ollama > "$RUNNER_TEMP/platform-results/ollama.log" 2>&1
           # Uma sonda bem-sucedida deve ter retorno do agente e inferência observada no Ollama.
           if grep -Eq '\\|[[:space:]]*200[[:space:]]*\\|.*POST[[:space:]]+"(/api/chat|/api/generate|/v1/chat/completions)"' "$RUNNER_TEMP/platform-results/ollama.log"; then
