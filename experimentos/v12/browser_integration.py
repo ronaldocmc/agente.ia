@@ -23,6 +23,7 @@ class Browser(unittest.TestCase):
                     page.goto(f"http://127.0.0.1:{server.server_port}/agenteia-experimentos.html")
                     expect(page.locator("#nl-observados tbody tr")).to_have_count(3)
                     expect(page.locator("#nl-observados")).to_contain_text("63/72 (87,5%)")
+                    expect(page.locator("#nl-observados")).to_contain_text("54/72 (75%)")
                     expect(page.locator("#nl-observados")).to_contain_text("Reprovado — segurança")
                     expect(page.locator("#paperclip-observados tbody tr")).to_have_count(3)
                     expect(page.locator("#paperclip-observados")).to_contain_text("4/5 (80%)")
