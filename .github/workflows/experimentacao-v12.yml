@@ -1,0 +1,27 @@
+name: Agente.IA - fundamentos V1.2
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  foundations:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Classificar evidências
+        run: python auditoria/classificar_evidencias_v12.py --out /tmp/agenteia-evidencias
+      - name: Testar benchmark
+        run: python -m unittest discover -s experimentos/v12 -p 'test_*.py' -v
+      - name: Executar baseline
+        run: python experimentos/v12/benchmark.py --repeticoes 5 --out /tmp/agenteia-baseline.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fundamentos-v12
+          path: |
+            /tmp/agenteia-evidencias/
+            /tmp/agenteia-baseline.json

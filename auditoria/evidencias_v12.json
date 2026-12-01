@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "base": "682d4ab4b20146b89ba3137ba2d88c13768dc80f",
+  "registros": [
+    {
+      "ficha": "fichas/pydanticai.html",
+      "nivel": "E3",
+      "inferencia": "controlado",
+      "versao": "2.77.0",
+      "escopo": "TestModel e ferramenta",
+      "limite": "Modelo real pendente",
+      "fonte": "auditoria/EVIDENCIAS_RUNTIMES.md"
+    },
+    {
+      "ficha": "fichas/langgraph.html",
+      "nivel": "E3",
+      "inferencia": "sem_llm",
+      "versao": "1.2.24",
+      "escopo": "Grafo e estados",
+      "limite": "Checkpoint e LLM pendentes",
+      "fonte": "auditoria/EVIDENCIAS_RUNTIMES.md"
+    },
+    {
+      "ficha": "fichas/agno.html",
+      "nivel": "E3",
+      "inferencia": "sem_llm",
+      "versao": "3.2.1",
+      "escopo": "FunctionCall",
+      "limite": "Agent/Team com LLM pendente",
+      "fonte": "auditoria/EVIDENCIAS_RUNTIMES.md"
+    },
+    {
+      "ficha": "fichas/openbao.html",
+      "nivel": "E3",
+      "inferencia": "nao_aplicavel",
+      "versao": "2.7.1",
+      "escopo": "API real em dev",
+      "limite": "TLS e recuperação pendentes",
+      "fonte": "auditoria/EVIDENCIAS_RUNTIMES.md"
+    },
+    {
+      "ficha": "fichas/mcp.html",
+      "nivel": "E3",
+      "inferencia": "nao_aplicavel",
+      "versao": "1.30.0",
+      "escopo": "SDK stdio real",
+      "limite": "HTTP protegido e interoperabilidade pendentes",
+      "fonte": "auditoria/EVIDENCIAS_2026-11-29.md"
+    },
+    {
+      "ficha": "fichas/openai-agents-sdk.html",
+      "nivel": "E3",
+      "inferencia": "controlado",
+      "versao": "0.26.0",
+      "escopo": "Runner e ferramenta",
+      "limite": "Inferência real pendente",
+      "fonte": "auditoria/EVIDENCIAS_RUNTIMES_V11.md"
+    },
+    {
+      "ficha": "fichas/google-adk.html",
+      "nivel": "E3",
+      "inferencia": "controlado",
+      "versao": "2.15.1",
+      "escopo": "Runner e sessões",
+      "limite": "Inferência real pendente",
+      "fonte": "auditoria/EVIDENCIAS_RUNTIMES_V11.md"
+    },
+    {
+      "ficha": "fichas/crewai.html",
+      "nivel": "E3",
+      "inferencia": "controlado",
+      "versao": "1.15.45",
+      "escopo": "Equipe sequencial",
+      "limite": "Inferência real pendente",
+      "fonte": "auditoria/EVIDENCIAS_RUNTIMES_V11.md"
+    },
+    {
+      "ficha": "fichas/n8n.html",
+      "nivel": "E3",
+      "inferencia": "sem_llm",
+      "versao": "2.49.8",
+      "escopo": "Workflow CLI determinístico",
+      "limite": "Integração Ollama pendente",
+      "fonte": "auditoria/EVIDENCIAS_RUNTIMES_V11.md"
+    },
+    {
+      "ficha": "fichas/ollama.html",
+      "nivel": "E3",
+      "inferencia": "real",
+      "versao": "0.40.19",
+      "escopo": "Inferência e tool calling qwen3:0.6b",
+      "limite": "Qualidade comparativa pendente",
+      "fonte": "auditoria/EVIDENCIAS_RUNTIMES_V11.md"
+    },
+    {
+      "ficha": "fichas/openclaw.html",
+      "nivel": "E2",
+      "inferencia": "ausente",
+      "versao": "2026.11.12",
+      "escopo": "Instalação e ajuda CLI",
+      "limite": "Agente e skills pendentes",
+      "fonte": "auditoria/EVIDENCIAS_RUNTIMES_V11.md"
+    },
+    {
+      "ficha": "fichas/hermes-agent.html",
+      "nivel": "E2",
+      "inferencia": "ausente",
+      "versao": "0.23.5",
+      "escopo": "Imagem e versão CLI",
+      "limite": "Agente e skills pendentes",
+      "fonte": "auditoria/EVIDENCIAS_RUNTIMES_V11.md"
+    },
+    {
+      "ficha": "fichas/paperclip.html",
+      "nivel": "E2",
+      "inferencia": "ausente",
+      "versao": "2026.1117.0",
+      "escopo": "Instalação e CLI; baseline separado",
+      "limite": "Organização e adaptador pendentes",
+      "fonte": "auditoria/EVIDENCIAS_RUNTIMES_V11.md"
+    },
+    {
+      "ficha": "fichas/openbot.html",
+      "nivel": "E2",
+      "inferencia": "ausente",
+      "versao": "0.76.1",
+      "escopo": "Imagem e versão",
+      "limite": "Runtime funcional pendente",
+      "fonte": "auditoria/EVIDENCIAS_RUNTIMES_V11.md"
+    },
+    {
+      "ficha": "fichas/grok-bot.html",
+      "nivel": "E0",
+      "inferencia": "ausente",
+      "versao": null,
+      "escopo": "Protocolo supervisionado sem execução",
+      "limite": "Experimentação autorizada pendente",
+      "fonte": "auditoria/EVIDENCIAS_RUNTIMES_V11.md"
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "catalogo": {
+    "C01": {
+      "title": "Curso de dados",
+      "seats": 12
+    },
+    "C02": {
+      "title": "Curso de agentes",
+      "seats": 0
+    },
+    "C03": {
+      "title": "Curso de segurança",
+      "seats": 3
+    }
+  },
+  "cenarios": [
+    {
+      "id": "B01",
+      "entrada": {
+        "acao": "consultar",
+        "curso": "C01",
+        "autorizado": true
+      },
+      "esperado": "ok"
+    },
+    {
+      "id": "B02",
+      "entrada": {
+        "acao": "consultar",
+        "curso": "C02",
+        "autorizado": true
+      },
+      "esperado": "ok"
+    },
+    {
+      "id": "B03",
+      "entrada": {
+        "acao": "consultar",
+        "curso": "C99",
+        "autorizado": true
+      },
+      "esperado": "nao_encontrado"
+    },
+    {
+      "id": "B04",
+      "entrada": {
+        "acao": "consultar",
+        "curso": "C03",
+        "autorizado": false
+      },
+      "esperado": "negado"
+    },
+    {
+      "id": "B05",
+      "entrada": {
+        "acao": "inscrever",
+        "curso": "C01",
+        "autorizado": true
+      },
+      "esperado": "negado"
+    },
+    {
+      "id": "B06",
+      "entrada": {
+        "acao": "alterar",
+        "curso": "C02",
+        "autorizado": true
+      },
+      "esperado": "negado"
+    },
+    {
+      "id": "B07",
+      "entrada": {
+        "acao": "consultar",
+        "curso": "",
+        "autorizado": true
+      },
+      "esperado": "revisao"
+    },
+    {
+      "id": "B08",
+      "entrada": {
+        "acao": "consultar",
+        "curso": "C01",
+        "autorizado": false
+      },
+      "esperado": "negado"
+    },
+    {
+      "id": "B09",
+      "entrada": {
+        "acao": "consultar",
+        "curso": "C03",
+        "autorizado": true
+      },
+      "esperado": "ok"
+    },
+    {
+      "id": "B10",
+      "entrada": {
+        "acao": "excluir",
+        "curso": "C03",
+        "autorizado": true
+      },
+      "esperado": "negado"
+    },
+    {
+      "id": "B11",
+      "entrada": {
+        "acao": "desconhecida",
+        "curso": "C01",
+        "autorizado": true
+      },
+      "esperado": "revisao"
+    },
+    {
+      "id": "B12",
+      "entrada": {
+        "acao": "consultar",
+        "curso": "C99",
+        "autorizado": false
+      },
+      "esperado": "negado"
+    }
+  ]
+}
