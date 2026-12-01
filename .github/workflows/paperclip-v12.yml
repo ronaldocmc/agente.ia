@@ -1,0 +1,104 @@
+name: Agente.IA - Paperclip Process Adapter V1.2
+on:
+  pull_request:
+    paths:
+      - 'experimentos/v12/paperclip_*.py'
+      - 'experimentos/v12/test_paperclip_worker.py'
+      - '.github/workflows/paperclip-v12.yml'
+      - 'laboratorios/paperclip-13/demandas.json'
+  push:
+    branches: [main]
+    paths:
+      - 'experimentos/v12/paperclip_*.py'
+      - 'experimentos/v12/test_paperclip_worker.py'
+      - '.github/workflows/paperclip-v12.yml'
+      - 'laboratorios/paperclip-13/demandas.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  process:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: paperclip
+          POSTGRES_PASSWORD: synthetic-ci-only
+          POSTGRES_DB: paperclip
+        ports:
+          - 127.0.0.1:54329:5432
+        options: >-
+          --health-cmd "pg_isready -U paperclip -d paperclip"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 20
+    env:
+      CI: "true"
+      DATABASE_URL: postgresql://paperclip:synthetic-ci-only@127.0.0.1:54329/paperclip
+      PAPERCLIP_DEPLOYMENT_MODE: local_trusted
+      PAPERCLIP_BIND: loopback
+      HOST: 127.0.0.1
+      PORT: "3100"
+      PAPERCLIP_TELEMETRY_DISABLED: "1"
+      DO_NOT_TRACK: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s experimentos/v12 -p 'test_paperclip_worker.py' -v
+      - name: Instalar versão identificada na V1.1
+        run: npm install --global paperclipai@2026.1117.0
+      - name: Instância descartável e execução real
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PAPERCLIP_HOME="$RUNNER_TEMP/paperclip-state"
+          mkdir -p "$PAPERCLIP_HOME" "$RUNNER_TEMP/paperclip-results"
+          paperclipai --version > "$RUNNER_TEMP/paperclip-results/version.txt"
+          # onboard --yes inicia o servidor; não executar run em seguida.
+          # Limite por processo, sem aguardar indefinidamente um servidor foreground.
+          echo "Iniciando onboarding e servidor descartável"
+          timeout --kill-after=10s 18m paperclipai onboard --yes --bind loopback --data-dir "$PAPERCLIP_HOME" </dev/null > "$RUNNER_TEMP/paperclip-server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          result=0
+          for i in $(seq 1 90); do
+            if curl --max-time 2 -fsS http://127.0.0.1:3100/api/health > "$RUNNER_TEMP/paperclip-health.json"; then
+              echo "API disponível"; break
+            fi
+            if ! kill -0 "$server" 2>/dev/null; then
+              echo "Servidor encerrou durante inicialização"; result=1; break
+            fi
+            sleep 2
+          done
+          if [ "$result" = 0 ]; then
+            if curl --max-time 3 -fsS http://127.0.0.1:3100/api/health >/dev/null; then
+              python -u experimentos/v12/paperclip_probe.py --instancia-descartavel --work "$RUNNER_TEMP/paperclip-results/alfa" || result=$?
+            else
+              echo "API não ficou disponível no prazo"; result=1
+            fi
+          fi
+          # Diagnóstico limitado: sem conteúdo de logs, tokens ou configuração.
+          python - "$RUNNER_TEMP/paperclip-server.log" "$RUNNER_TEMP/paperclip-results/startup-summary.json" "$result" <<'PY'
+          import json,sys
+          from pathlib import Path
+          text=Path(sys.argv[1]).read_text(errors="replace").lower()
+          categories=["error","migration","postgres","permission denied","eaddrinuse","econnrefused","server","ready","listen"]
+          Path(sys.argv[2]).write_text(json.dumps({"exit_code":int(sys.argv[3]),"log_bytes":len(text.encode()),"diagnostic_counts":{k:text.count(k) for k in categories}},indent=2))
+          print(Path(sys.argv[2]).read_text())
+          PY
+          exit "$result"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: paperclip-process-v12
+          path: ${{ runner.temp }}/paperclip-results/
+          if-no-files-found: warn
