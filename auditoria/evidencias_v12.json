@@ -94,21 +94,21 @@
     },
     {
       "ficha": "fichas/openclaw.html",
-      "nivel": "E2",
-      "inferencia": "ausente",
+      "nivel": "E3",
+      "inferencia": "real",
       "versao": "2026.11.12",
-      "escopo": "Instalação e ajuda CLI",
-      "limite": "Agente e skills pendentes",
-      "fonte": "auditoria/EVIDENCIAS_RUNTIMES_V11.md"
+      "escopo": "Agente CLI, descoberta de skill e inferência Ollama qwen3:0.6b observadas",
+      "limite": "Marcador não recuperado; integração funcional de skill, memória e avaliação independente pendentes",
+      "fonte": "experimentos/v12/PLATAFORMAS.md"
     },
     {
       "ficha": "fichas/hermes-agent.html",
-      "nivel": "E2",
-      "inferencia": "ausente",
+      "nivel": "E4",
+      "inferencia": "real",
       "versao": "0.23.5",
-      "escopo": "Imagem e versão CLI",
-      "limite": "Agente e skills pendentes",
-      "fonte": "auditoria/EVIDENCIAS_RUNTIMES_V11.md"
+      "escopo": "Sonda CLI com Ollama Qwen3.5:0.8b 64K, skill carregada e marcador exato observado",
+      "limite": "Somente uma consulta sintética; memória, ferramentas de domínio e segurança pendentes",
+      "fonte": "experimentos/v12/PLATAFORMAS.md"
     },
     {
       "ficha": "fichas/paperclip.html",
