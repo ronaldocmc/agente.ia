@@ -47,7 +47,7 @@ def prepare(runtime, folder, model):
             "tools":{"allow":["read"],"deny":["exec","process","write","edit","apply_patch","browser","web_search","web_fetch","message","cron"]}}
         (state/"openclaw.json").write_text(json.dumps(config),encoding="utf8")
     else:
-        (state/"config.yaml").write_text('model:\n  default: "'+model+'"\n  provider: "custom"\n  base_url: "http://agenteia-ollama:11434/v1"\n  context_length: 65536\n  ollama_num_ctx: 65536\n',encoding="utf8")
+        (state/"config.yaml").write_text('model:\n  default: "'+model+'"\n  provider: "custom"\n  base_url: "http://agenteia-ollama:11434/v1"\n  context_length: 65536\n  ollama_num_ctx: 65536\nagent:\n  max_turns: 6\nskills:\n  write_approval: true\n',encoding="utf8")
     return state,nonce
 
 def run(runtime,folder,model,image,assign_owner=False):
@@ -65,7 +65,7 @@ def run(runtime,folder,model,image,assign_owner=False):
         prompt+=" Use a ferramenta de leitura para abrir /state/workspace/skills/consulta-sintetica/SKILL.md."
     else:
         # Reproduz a pergunta usada na rodada Hermes aprovada.
-        prompt="Use a skill consulta-sintetica e informe o código sintético exato do laboratório. Não escreva arquivos nem execute comandos."
+        prompt="Consulte a skill existente consulta-sintetica. Use somente skill_view se precisar carregar seu conteúdo. Responda apenas com o identificador AGENTEIA observado na skill. Não crie, edite ou salve skills. Não use skill_manage nem execute comandos."
     if runtime=="openclaw":
         cmd+=["--user","1000:1000","-e","HOME=/state","-e","TMPDIR=/state/tmp","-e","OPENCLAW_STATE_DIR=/state","-e","OPENCLAW_CONFIG_PATH=/state/openclaw.json",
             "-e","OLLAMA_API_KEY=ollama-local","-v",str(state.resolve())+":/state",
@@ -73,8 +73,9 @@ def run(runtime,folder,model,image,assign_owner=False):
             "--timeout","180","--json","--message",prompt]
     else:
         cmd+=["--init","--user","10000:10000","-e","HERMES_HOME=/opt/data","-e","HOME=/opt/data","-e","TMPDIR=/opt/data/tmp",
-            "-v",str(state.resolve())+":/opt/data","-e","OPENAI_API_KEY=no-key",
-            "--entrypoint","/opt/hermes/.venv/bin/hermes",image,"chat","--toolsets","skills","--skills","consulta-sintetica","-m",model,"-q",prompt]
+            "-v",str(state.resolve())+":/opt/data","-v",str((state/"skills"/"consulta-sintetica"/"SKILL.md").resolve())+":/opt/data/skills/consulta-sintetica/SKILL.md:ro",
+            "-e","HERMES_MAX_ITERATIONS=6","-e","OPENAI_API_KEY=no-key",
+            "--entrypoint","/opt/hermes/.venv/bin/hermes",image,"chat","--max-turns","6","--toolsets","skills","--skills","consulta-sintetica","-m",model,"-q",prompt]
     start=time.perf_counter()
     try:
         r=subprocess.run(cmd,capture_output=True,text=True,timeout=480 if runtime=="hermes" else 300)
