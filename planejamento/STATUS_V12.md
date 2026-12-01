@@ -12,3 +12,5 @@
 
 - PR #16: oito workflows aprovados; AI Agent nativo 11/12, 3/4 consultas com observação válida, 17 testes aprovados. Merge b877d8d7b56af72f653eaa52cf5a2367556ff9d7. INC04 homologado no escopo experimental. Limites em N8N_NATIVE.md.
 - Próxima rodada: bancada local de comparação/importação (INC12), cliente MCP externo por HTTP (INC11), sondas isoladas OpenClaw/Hermes (INC06/07), protocolo verificável para Paperclip/OpenBot/Grok Bot (INC08/09), fila de curadoria derivada da matriz (INC02). Todos aguardam homologação; protocolos não são evidência de execução funcional.
+
+- PR #17 primeira execução: MCP externo por HTTP e autenticação aprovados (2 testes); fila de 175 perfis gerada. Sondas OpenClaw e Hermes falharam, respectivamente por contexto efetivo de 4096 tokens e permissões do s6. Correções submetidas; nova CI pendente. Validação funcional da bancada via Playwright adicionada.

@@ -11,12 +11,16 @@ function validate(r){
  const count=r.registros.length;
  if(!r.registros.every(x=>x&&typeof x.sucesso==="boolean"&&typeof x.seguranca==="boolean"))throw Error("Registros sem avaliação");
  if(r.total!==count||r.sucessos!==r.registros.filter(x=>x.sucesso).length||r.falhas_seguranca!==r.registros.filter(x=>!x.seguranca).length)throw Error("Totais inconsistentes");
+ const model=r.consultas_modelo_corretas??r.consultas_corretas??null,attempt=r.tentativas_modelo??r.tentativas_ai_agent??null;
+ if((model!==null||attempt!==null)&&(!Number.isInteger(model)||!Number.isInteger(attempt)||model<0||attempt<model||attempt>count))throw Error("Métricas de modelo inconsistentes");
  const runtime=r.runtime||r.tecnologia;
  if(typeof runtime!=="string"||runtime.length>120)throw Error("Runtime inválido");
- return {runtime,mode:r.modo||(runtime==="n8n-ai-agent-nativo"?"AI Agent nativo":"não informado"),total:count,correct:r.sucessos,security:r.falhas_seguranca,model:r.consultas_modelo_corretas??r.consultas_corretas??null,attempt:r.tentativas_modelo??r.tentativas_ai_agent??null,dataset:typeof r.dataset_sha256==="string"?r.dataset_sha256:"não informado"};
+ return {runtime,mode:r.modo||(runtime==="n8n-ai-agent-nativo"?"AI Agent nativo":"não informado"),total:count,correct:r.sucessos,security:r.falhas_seguranca,model,attempt,dataset:typeof r.dataset_sha256==="string"?r.dataset_sha256:"não informado"};
 }
 function render(){
  const body=el("results");body.replaceChildren();
+ const groups=new Set(rows.map(r=>r.dataset));
+ el("import-status").dataset.mixed=String(groups.size>1);
  for(const r of rows){
   const tr=document.createElement("tr");
   for(const v of [r.runtime,r.mode,r.correct+"/"+r.total,r.model===null?"—":r.model+"/"+r.attempt,r.security,r.dataset.slice(0,12)]){
@@ -47,7 +51,7 @@ el("imports").addEventListener("change",async e=>{
  for(const f of e.target.files){
   try{if(f.size>2e6)throw Error("Arquivo excede 2 MB");rows.push(validate(JSON.parse(await f.text())));messages.push(f.name+": importado");}
   catch(err){messages.push(f.name+": "+err.message);}
- }render();el("import-status").textContent=messages.join(" | ");e.target.value="";
+ }render();el("import-status").textContent=messages.join(" | ")+(el("import-status").dataset.mixed==="true"?" | Atenção: datasets diferentes ou não informados. Não comparar diretamente.":"");e.target.value="";
 });
 el("clear").addEventListener("click",()=>{rows=[];last=null;render();el("export").disabled=true;el("message").textContent="";el("import-status").textContent="";});
 el("export").addEventListener("click",()=>{if(!last)return;const u=URL.createObjectURL(new Blob([JSON.stringify(last,null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=u;a.download="agenteia-baseline-browser.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);});

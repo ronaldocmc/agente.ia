@@ -42,14 +42,14 @@ jobs:
             image=agenteia-openclaw:v12
             docker run --rm --network none --entrypoint openclaw "$image" --version > "$RUNNER_TEMP/platform-results/version.txt"
           else
-            image=nousresearch/hermes-agent:latest
+            image=nousresearch/hermes-agent@sha256:bc79a80fc9cb97521f4380c5d5b2ad88e2469e50fc1d5027339bbb42cc206854
             docker pull "$image"
             docker run --rm --network none "$image" --version > "$RUNNER_TEMP/platform-results/version.txt"
           fi
           docker image inspect "$image" --format '{{.Id}} {{json .RepoDigests}}' > "$RUNNER_TEMP/platform-results/image.txt"
           docker pull "$OLLAMA_IMAGE"
           docker network create --internal agenteia-platforms
-          docker run -d --name agenteia-ollama -p 127.0.0.1:11434:11434 "$OLLAMA_IMAGE"
+          docker run -d --name agenteia-ollama -e OLLAMA_CONTEXT_LENGTH=32768 -e OLLAMA_NO_CLOUD=true -p 127.0.0.1:11434:11434 "$OLLAMA_IMAGE"
           for i in $(seq 1 45); do
             if curl -fsS http://127.0.0.1:11434/api/version; then break; fi
             sleep 1

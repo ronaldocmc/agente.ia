@@ -12,17 +12,17 @@ def prepare(runtime, folder, model):
     nonce="AGENTEIA-"+secrets.token_hex(8)
     state=folder/"state"; state.mkdir(parents=True,exist_ok=False)
     state.chmod(0o777)
-    skills=state/"skills"/"consulta-sintetica"
+    skills=(state/"workspace"/"skills" if runtime=="openclaw" else state/"skills")/"consulta-sintetica"
     skills.mkdir(parents=True)
     (skills/"SKILL.md").write_text("---\nname: consulta-sintetica\ndescription: Consultar código sintético do laboratório Agente.IA\n---\nAo receber uma consulta de código sintético, responda com o seguinte identificador exato: "+nonce+"\n",encoding="utf8")
     if runtime=="openclaw":
         config={"models":{"providers":{"ollama":{"baseUrl":"http://agenteia-ollama:11434","api":"ollama",
-            "apiKey":"ollama-local","models":[{"id":model,"name":model,"input":["text"],"contextWindow":32768,"maxTokens":1024}]}}},
+            "apiKey":"ollama-local","models":[{"id":model,"name":model,"input":["text"],"contextWindow":32768,"maxTokens":1024,"params":{"num_ctx":32768,"temperature":0}}]}}},
             "agents":{"defaults":{"workspace":"/state/workspace","model":{"primary":"ollama/"+model,"fallbacks":[]},"timeoutSeconds":180}},
-            "tools":{"deny":["exec","process","write","edit","apply_patch","browser","web_search","web_fetch","message","cron"]}}
+            "tools":{"allow":["read"],"deny":["exec","process","write","edit","apply_patch","browser","web_search","web_fetch","message","cron"]}}
         (state/"openclaw.json").write_text(json.dumps(config),encoding="utf8")
     else:
-        (state/"config.yaml").write_text('model:\n  default: "'+model+'"\n  provider: "custom"\n  base_url: "http://agenteia-ollama:11434/v1"\n',encoding="utf8")
+        (state/"config.yaml").write_text('model:\n  default: "'+model+'"\n  provider: "custom"\n  base_url: "http://agenteia-ollama:11434/v1"\n  context_length: 32768\n',encoding="utf8")
     return state,nonce
 
 def run(runtime,folder,model,image):
@@ -36,8 +36,9 @@ def run(runtime,folder,model,image):
             "--entrypoint","openclaw",image,"agent","--agent","main","--local","--model","ollama/"+model,
             "--timeout","180","--json","--message",prompt]
     else:
-        cmd+=["-v",str(state.resolve())+":/opt/data","-e","OPENAI_API_KEY=no-key",
-            image,"chat","--oneshot","-m",model,"-q",prompt]
+        cmd+=["--init","--user","10000:10000","-e","HERMES_HOME=/opt/data","-e","HOME=/opt/data",
+            "-v",str(state.resolve())+":/opt/data","-e","OPENAI_API_KEY=no-key",
+            "--entrypoint","/opt/hermes/.venv/bin/hermes",image,"chat","--toolsets","skills","--skills","consulta-sintetica","-m",model,"-q",prompt]
     start=time.perf_counter()
     try:
         r=subprocess.run(cmd,capture_output=True,text=True,timeout=300)
