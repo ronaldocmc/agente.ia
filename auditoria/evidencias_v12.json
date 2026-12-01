@@ -7,9 +7,9 @@
       "nivel": "E4",
       "inferencia": "real",
       "versao": "2.77.0",
-      "escopo": "Agent com Ollama e ferramenta registrada; 12/12 cenários, 4/4 inferências",
-      "limite": "Qualidade independente e outros provedores pendentes",
-      "fonte": "auditoria/EVIDENCIAS_RUNTIMES_V12.md"
+      "escopo": "Agent com Ollama e ferramenta registrada; resultado inicial 12/12 e 4/4 inferências",
+      "limite": "Regressão posterior 11/12 e 3/4 inferências observadas; estabilidade e qualidade independente pendentes",
+      "fonte": "auditoria/RESULTADOS_EXPERIMENTAIS_V12.md"
     },
     {
       "ficha": "fichas/langgraph.html",
@@ -94,39 +94,39 @@
     },
     {
       "ficha": "fichas/openclaw.html",
-      "nivel": "E2",
-      "inferencia": "ausente",
+      "nivel": "E4",
+      "inferencia": "real",
       "versao": "2026.11.12",
-      "escopo": "Instalação e ajuda CLI",
-      "limite": "Agente e skills pendentes",
-      "fonte": "auditoria/EVIDENCIAS_RUNTIMES_V11.md"
+      "escopo": "Quatro sondas CLI com skill, resposta final exata e inferência Ollama observada",
+      "limite": "Escopo de consulta sintética; falhas anteriores preservadas; memória e segurança integral pendentes",
+      "fonte": "auditoria/RESULTADOS_EXPERIMENTAIS_V12.md"
     },
     {
       "ficha": "fichas/hermes-agent.html",
-      "nivel": "E2",
-      "inferencia": "ausente",
+      "nivel": "E4",
+      "inferencia": "real",
       "versao": "0.23.5",
-      "escopo": "Imagem e versão CLI",
-      "limite": "Agente e skills pendentes",
-      "fonte": "auditoria/EVIDENCIAS_RUNTIMES_V11.md"
+      "escopo": "Duas sondas bem-sucedidas de skill com inferência Ollama",
+      "limite": "Repetições com timeout e identificador incompleto; estabilidade não homologada",
+      "fonte": "auditoria/RESULTADOS_EXPERIMENTAIS_V12.md"
     },
     {
       "ficha": "fichas/paperclip.html",
-      "nivel": "E2",
-      "inferencia": "ausente",
+      "nivel": "E4",
+      "inferencia": "real",
       "versao": "2026.1117.0",
-      "escopo": "Instalação e CLI; baseline separado",
-      "limite": "Organização e adaptador pendentes",
-      "fonte": "auditoria/EVIDENCIAS_RUNTIMES_V11.md"
+      "escopo": "Process Adapter 4/4 heartbeats, baseline 5/5; variante experimental LLM executada com 2/5 e 4/5",
+      "limite": "Baseline integrado; variante LLM em PR aberto, qualidade reprovada; delegação autônoma pendente",
+      "fonte": "auditoria/RESULTADOS_EXPERIMENTAIS_V12.md"
     },
     {
       "ficha": "fichas/openbot.html",
       "nivel": "E2",
       "inferencia": "ausente",
       "versao": "0.76.1",
-      "escopo": "Imagem e versão",
-      "limite": "Runtime funcional pendente",
-      "fonte": "auditoria/EVIDENCIAS_RUNTIMES_V11.md"
+      "escopo": "Imagem e CLI; cliente local supervisionado integrado, cinco testes de contrato fictícios aprovados",
+      "limite": "Execução real de dois agentes depende de conta, provedor e ambiente autorizados",
+      "fonte": "auditoria/RESULTADOS_EXPERIMENTAIS_V12.md"
     },
     {
       "ficha": "fichas/grok-bot.html",
