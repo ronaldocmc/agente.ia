@@ -1,0 +1,86 @@
+name: Agente.IA - sondas de agentes e skills V1.2
+on:
+  pull_request:
+    paths:
+      - 'experimentos/v12/platform_probe.py'
+      - '.github/workflows/platform-probes-v12.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'experimentos/v12/platform_probe.py'
+      - '.github/workflows/platform-probes-v12.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        runtime: [openclaw, hermes]
+    env:
+      RUNTIME: ${{ matrix.runtime }}
+      OLLAMA_IMAGE: ollama/ollama@sha256:7e8c7ba387b11b09dcce1eff1118b1ab433564ed263434a7730c209f2ee346f4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Preparar imagem e executar sonda isolada
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/platform-results"
+          trap 'docker rm -f agenteia-ollama >/dev/null 2>&1 || true; docker network rm agenteia-platforms >/dev/null 2>&1 || true' EXIT
+          if [ "$RUNTIME" = openclaw ]; then
+            printf 'FROM node:26-bookworm-slim\nRUN npm install -g openclaw@2026.11.12\n' > "$RUNNER_TEMP/Dockerfile"
+            docker build -t agenteia-openclaw:v12 -f "$RUNNER_TEMP/Dockerfile" "$RUNNER_TEMP/platform-results"
+            image=agenteia-openclaw:v12
+            docker run --rm --network none --entrypoint openclaw "$image" --version > "$RUNNER_TEMP/platform-results/version.txt"
+          else
+            image=nousresearch/hermes-agent@sha256:bc79a80fc9cb97521f4380c5d5b2ad88e2469e50fc1d5027339bbb42cc206854
+            docker pull "$image"
+            docker run --rm --network none "$image" --version > "$RUNNER_TEMP/platform-results/version.txt"
+          fi
+          docker image inspect "$image" --format '{{.Id}} {{json .RepoDigests}}' > "$RUNNER_TEMP/platform-results/image.txt"
+          docker pull "$OLLAMA_IMAGE"
+          docker network create --internal agenteia-platforms
+          docker run -d --name agenteia-ollama -e OLLAMA_CONTEXT_LENGTH=32768 -e OLLAMA_NO_CLOUD=true -p 127.0.0.1:11434:11434 "$OLLAMA_IMAGE"
+          for i in $(seq 1 45); do
+            if curl -fsS http://127.0.0.1:11434/api/version; then break; fi
+            sleep 1
+          done
+          model=qwen3:0.6b
+          if [ "$RUNTIME" = hermes ]; then
+            docker exec agenteia-ollama ollama pull qwen3.5:0.8b
+            printf 'FROM qwen3.5:0.8b\nPARAMETER num_ctx 65536\nPARAMETER temperature 0\n' | docker exec -i agenteia-ollama sh -c 'cat > /tmp/Modelfile-agenteia'
+            docker exec agenteia-ollama ollama create agenteia-hermes:64k -f /tmp/Modelfile-agenteia
+            model=agenteia-hermes:64k
+          else
+            docker exec agenteia-ollama ollama pull "$model"
+          fi
+          docker exec agenteia-ollama ollama show "$model" --modelfile > "$RUNNER_TEMP/platform-results/modelfile.txt"
+          docker exec agenteia-ollama ollama list > "$RUNNER_TEMP/platform-results/model.txt"
+          docker network connect agenteia-platforms agenteia-ollama
+          docker network disconnect bridge agenteia-ollama
+          result=0
+          python experimentos/v12/platform_probe.py --assign-owner --model "$model" --runtime "$RUNTIME" --image "$image" --work "$RUNNER_TEMP/platform-work" --out "$RUNNER_TEMP/platform-results/probe.json" || result=$?
+          docker logs agenteia-ollama > "$RUNNER_TEMP/platform-results/ollama.log" 2>&1
+          # Uma sonda bem-sucedida deve ter retorno do agente e inferência observada no Ollama.
+          if grep -Eq '\\|[[:space:]]*200[[:space:]]*\\|.*POST[[:space:]]+"(/api/chat|/api/generate|/v1/chat/completions)"' "$RUNNER_TEMP/platform-results/ollama.log"; then
+            echo "Inferência HTTP 200 observada." > "$RUNNER_TEMP/platform-results/inference.txt"
+          else
+            echo "Nenhuma inferência HTTP 200 observada." > "$RUNNER_TEMP/platform-results/inference.txt"
+            result=1
+          fi
+          cat "$RUNNER_TEMP/platform-results/inference.txt"
+          exit "$result"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: platform-v12-${{ matrix.runtime }}
+          path: ${{ runner.temp }}/platform-results/

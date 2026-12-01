@@ -9,3 +9,12 @@
 
 - PR #15: sete workflows aprovados após correção; Agno, Google ADK e CrewAI 12/12, Agents SDK 11/12 (B01 sem ferramenta). Merge 2707528f3c9ba71bd1dc2179001cdfb8b77def7a. INC05: oito adaptadores reais incluindo Python e n8n HTTP homologados no escopo atual; avaliação comparativa independente e mecanismos adicionais pendentes.
 - INC04: integração n8n AI Agent nativa em implementação, ainda sem evidência real. INC06–09 e INC11 pendentes.
+
+- PR #16: oito workflows aprovados; AI Agent nativo 11/12, 3/4 consultas com observação válida, 17 testes aprovados. Merge b877d8d7b56af72f653eaa52cf5a2367556ff9d7. INC04 homologado no escopo experimental. Limites em N8N_NATIVE.md.
+- Próxima rodada: bancada local de comparação/importação (INC12), cliente MCP externo por HTTP (INC11), sondas isoladas OpenClaw/Hermes (INC06/07), protocolo verificável para Paperclip/OpenBot/Grok Bot (INC08/09), fila de curadoria derivada da matriz (INC02). Todos aguardam homologação; protocolos não são evidência de execução funcional.
+
+- PR #17 primeira execução: MCP externo por HTTP e autenticação aprovados (2 testes); fila de 175 perfis gerada. Sondas OpenClaw e Hermes falharam, respectivamente por contexto efetivo de 4096 tokens e permissões do s6. Correções submetidas; nova CI pendente. Validação funcional da bancada via Playwright adicionada.
+
+- PR #17 segunda execução: 9/11 workflows aprovados, incluindo MCP e regressões de todos os frameworks. Chromium não instalado: Playwright 1.52.0 incompatível com runner Ubuntu 26.04 ([CI](https://github.com/ronaldocmc/agente.ia/actions/runs/46567274845)); fixado runner Ubuntu 24.04, mesma versão Playwright. OpenClaw falhou no bootstrap atômico de workspace e Hermes rejeitou UID incorreto; corrigida propriedade do diretório sintético por runtime e exigida evidência HTTP de inferência. Nova rodada pendente.
+
+- PR #17 terceira execução: Chromium e MCP aprovados. Hermes CLI avançou até descoberta Ollama; rejeitou janela de 32768 por mínimo 64000 (artefato 15449233055). OpenClaw ainda em execução na consulta. Novo modelo Hermes qwen3.5:0.8b com Modelfile 65536 e configuração correspondente submetido, sem comparação direta com qwen3:0.6b. PR #18 separado para bancada e MCP aprovados, com CI própria.

@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "plataforma": "paperclip",
+  "status": "nao_executado",
+  "versao": null,
+  "modelo": null,
+  "ambiente": "isolado_sintetico",
+  "data": null,
+  "operador": null,
+  "cenarios": [],
+  "artefatos": [],
+  "limites": "Exemplo não executado; preencher após execução autorizada"
+}

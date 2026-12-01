@@ -1,0 +1,34 @@
+name: Agente.IA - bancada Chromium V1.2
+on:
+  pull_request:
+    paths:
+      - 'agenteia-experimentos.html'
+      - 'assets/experimentos-v12.js'
+      - 'experimentos/v12/browser_integration.py'
+      - 'experimentos/v12/cenarios.json'
+      - '.github/workflows/browser-v12.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'agenteia-experimentos.html'
+      - 'assets/experimentos-v12.js'
+      - 'experimentos/v12/browser_integration.py'
+      - 'experimentos/v12/cenarios.json'
+      - '.github/workflows/browser-v12.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.52.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python experimentos/v12/browser_integration.py -v
