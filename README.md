@@ -21,4 +21,7 @@ Consulte [Qualidade dos laboratórios](qualidade-laboratorios.html#homologacao-c
 [Notas da versão V1.0](RELEASE_V1.0.md) · [Releases oficiais](https://github.com/ronaldocmc/agente.ia/releases).
 
 ## V1.1 — consolidação
-[Notas da versão V1.1](RELEASE_V1.1.md) · [Evidências dos runtimes](auditoria/EVIDENCIAS_RUNTIMES_V11.md) · [Instrumentos científicos](pesquisa/INSTRUMENTOS_V11.md). A publicação formal depende da homologação final; consulte [Releases oficiais](https://github.com/ronaldocmc/agente.ia/releases). A V1.0 permanece preservada.
+[Notas da versão V1.1](RELEASE_V1.1.md) · [Evidências dos runtimes](auditoria/EVIDENCIAS_RUNTIMES_V11.md) · [Instrumentos científicos](pesquisa/INSTRUMENTOS_V11.md). A [release v1.1.0](https://github.com/ronaldocmc/agente.ia/releases/tag/v1.1.0) está publicada. Consulte os limites e evidências registrados. A V1.0 permanece preservada.
+
+## V1.2 — desenvolvimento experimental
+[Bancada de experimentação](agenteia-experimentos.html) · [Resultados observados](agenteia-experimentos.html#evidencias-observadas) · [Registro de evidências](auditoria/RESULTADOS_EXPERIMENTAIS_V12.md) · [Roadmap](planejamento/ROADMAP_V12.md). A V1.2 ainda não é uma release final. Integrações comprovadas em branches experimentais, falhas de qualidade e testes de contrato são distinguidos no registro. Nenhuma execução em ambiente institucional é pressuposta.

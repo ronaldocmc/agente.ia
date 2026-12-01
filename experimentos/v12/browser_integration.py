@@ -21,6 +21,13 @@ class Browser(unittest.TestCase):
                     errors=[]
                     page.on("pageerror",lambda exc:errors.append(str(exc)))
                     page.goto(f"http://127.0.0.1:{server.server_port}/agenteia-experimentos.html")
+                    expect(page.locator("#nl-observados tbody tr")).to_have_count(3)
+                    expect(page.locator("#nl-observados")).to_contain_text("63/72 (87,5%)")
+                    expect(page.locator("#nl-observados")).to_contain_text("54/72 (75%)")
+                    expect(page.locator("#nl-observados")).to_contain_text("Reprovado — segurança")
+                    expect(page.locator("#paperclip-observados tbody tr")).to_have_count(3)
+                    expect(page.locator("#paperclip-observados")).to_contain_text("4/5 (80%)")
+                    expect(page.get_by_role("link",name="Ver resultados observados")).to_have_attribute("href","#evidencias-observadas")
                     page.locator("#repeat").fill("5")
                     page.locator("#run").click()
                     expect(page.locator("#message")).to_contain_text("60/60")
