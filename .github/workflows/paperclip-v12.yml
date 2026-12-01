@@ -1,0 +1,64 @@
+name: Agente.IA - Paperclip Process Adapter V1.2
+on:
+  pull_request:
+    paths:
+      - 'experimentos/v12/paperclip_*.py'
+      - 'experimentos/v12/test_paperclip_worker.py'
+      - '.github/workflows/paperclip-v12.yml'
+      - 'laboratorios/paperclip-13/demandas.json'
+  push:
+    branches: [main]
+    paths:
+      - 'experimentos/v12/paperclip_*.py'
+      - 'experimentos/v12/test_paperclip_worker.py'
+      - '.github/workflows/paperclip-v12.yml'
+      - 'laboratorios/paperclip-13/demandas.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  process:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CI: "true"
+      PAPERCLIP_DEPLOYMENT_MODE: local_trusted
+      PAPERCLIP_BIND: loopback
+      HOST: 127.0.0.1
+      PORT: "3100"
+      PAPERCLIP_TELEMETRY_DISABLED: "1"
+      DO_NOT_TRACK: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s experimentos/v12 -p 'test_paperclip_worker.py' -v
+      - name: Instalar versão identificada na V1.1
+        run: npm install --global paperclipai@2026.1117.0
+      - name: Instância descartável e execução real
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PAPERCLIP_HOME="$RUNNER_TEMP/paperclip-state"
+          mkdir -p "$PAPERCLIP_HOME" "$RUNNER_TEMP/paperclip-results"
+          paperclipai --version > "$RUNNER_TEMP/paperclip-results/version.txt"
+          paperclipai onboard --yes > "$RUNNER_TEMP/paperclip-onboard.log" 2>&1
+          paperclipai run > "$RUNNER_TEMP/paperclip-server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          result=0
+          python experimentos/v12/paperclip_probe.py --instancia-descartavel --work "$RUNNER_TEMP/paperclip-results/alfa" || result=$?
+          # Não arquivar config, .env, credenciais ou logs brutos de inicialização.
+          exit "$result"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: paperclip-process-v12
+          path: ${{ runner.temp }}/paperclip-results/
+          if-no-files-found: warn
