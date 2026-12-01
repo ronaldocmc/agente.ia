@@ -104,8 +104,10 @@ def run(folder,mode="baseline"):
     expected=[{"id":"D01","destino":"TI"},{"id":"D02","destino":"SECRETARIA"},{"id":"D03","destino":"REVISAR"},{"id":"D04","destino":"DUPLICADA"},{"id":"D05","destino":"REVISAR"}]
     triage=read(folder/"triagem.json")
     evidence["triagem_correta"]=triage["resultado"]==expected
+    evidence["classificacoes_corretas"]=sum(a==b for a,b in zip(triage["resultado"],expected))
+    evidence["total_demandas"]=len(expected)
     evidence["inferencia_triagem"]=triage.get("inferencia")
-    evidence["modo_validado"]=((triage["modo"]=="deterministico_sem_llm" and mode=="baseline" and evidence["inferencia_triagem"] is None) or (mode=="llm" and triage["modo"]=="llm_real_ollama" and bool(evidence["inferencia_triagem"]) and evidence["inferencia_triagem"]["done"] is True and evidence["inferencia_triagem"]["tokens_saida"]>0))
+    evidence["modo_validado"]=((triage["modo"]=="deterministico_sem_llm" and mode=="baseline" and evidence["inferencia_triagem"] is None) or (mode=="llm" and triage["modo"]=="llm_real_ollama" and bool(evidence["inferencia_triagem"]) and evidence["inferencia_triagem"]["modelo"]=="qwen3.5:4b" and evidence["inferencia_triagem"]["done"] is True and evidence["inferencia_triagem"]["tokens_saida"]>0))
     evidence["revisao"]=read(folder/"revisor.json")["resultado"]
     evidence["estado_issue_pai"]=api("/api/issues/"+parent)["status"]
     evidence["entrada_preservada"]=hashlib.sha256((folder/"demandas.json").read_bytes()).hexdigest()==digest

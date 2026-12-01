@@ -3,7 +3,7 @@ Nenhuma ferramenta, fallback, escrita externa ou aprovação automática."""
 import json
 from urllib.request import Request, build_opener, ProxyHandler, HTTPRedirectHandler
 
-MODEL="qwen3.5:0.8b"
+MODEL="qwen3.5:4b"
 URL="http://127.0.0.1:11434/api/chat"
 DESTINOS=("TI","SECRETARIA","REVISAR","DUPLICADA")
 SCHEMA={"type":"object","properties":{"triagem":{"type":"array","items":{"type":"object",

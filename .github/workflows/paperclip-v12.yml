@@ -77,7 +77,7 @@ jobs:
               if curl -fsS --max-time 2 http://127.0.0.1:11434/api/version > "$RUNNER_TEMP/paperclip-results/ollama-version.json"; then break; fi
               sleep 1
             done
-            docker exec paperclip-ollama ollama pull qwen3.5:0.8b
+            docker exec paperclip-ollama ollama pull qwen3.5:4b
             docker exec paperclip-ollama ollama list > "$RUNNER_TEMP/paperclip-results/models.txt"
           fi
           # onboard --yes inicia o servidor; não executar run em seguida.
