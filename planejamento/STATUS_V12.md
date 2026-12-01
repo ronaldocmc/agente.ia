@@ -9,3 +9,6 @@
 
 - PR #15: sete workflows aprovados após correção; Agno, Google ADK e CrewAI 12/12, Agents SDK 11/12 (B01 sem ferramenta). Merge 2707528f3c9ba71bd1dc2179001cdfb8b77def7a. INC05: oito adaptadores reais incluindo Python e n8n HTTP homologados no escopo atual; avaliação comparativa independente e mecanismos adicionais pendentes.
 - INC04: integração n8n AI Agent nativa em implementação, ainda sem evidência real. INC06–09 e INC11 pendentes.
+
+- PR #16: oito workflows aprovados; AI Agent nativo 11/12, 3/4 consultas com observação válida, 17 testes aprovados. Merge b877d8d7b56af72f653eaa52cf5a2367556ff9d7. INC04 homologado no escopo experimental. Limites em N8N_NATIVE.md.
+- Próxima rodada: bancada local de comparação/importação (INC12), cliente MCP externo por HTTP (INC11), sondas isoladas OpenClaw/Hermes (INC06/07), protocolo verificável para Paperclip/OpenBot/Grok Bot (INC08/09), fila de curadoria derivada da matriz (INC02). Todos aguardam homologação; protocolos não são evidência de execução funcional.

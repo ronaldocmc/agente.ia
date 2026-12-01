@@ -79,9 +79,9 @@
       "nivel": "E4",
       "inferencia": "real",
       "versao": "2.49.8",
-      "escopo": "Workflow HTTP real para Ollama e executor Python; 12/12, 4/4 inferências",
-      "limite": "Nó AI Agent nativo e credencial Ollama pendentes",
-      "fonte": "auditoria/EVIDENCIAS_RUNTIMES_V12.md"
+      "escopo": "AI Agent nativo, modelo Ollama e Code Tool; 11/12 cenários, 3/4 consultas validadas; HTTP externo 12/12",
+      "limite": "B09 sem observação intermediária válida; Chat Trigger, memória e avaliação independente pendentes",
+      "fonte": "experimentos/v12/N8N_NATIVE.md"
     },
     {
       "ficha": "fichas/ollama.html",
