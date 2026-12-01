@@ -94,30 +94,30 @@
     },
     {
       "ficha": "fichas/openclaw.html",
-      "nivel": "E2",
-      "inferencia": "ausente",
+      "nivel": "E4",
+      "inferencia": "real",
       "versao": "2026.11.12",
-      "escopo": "Instalação e ajuda CLI",
-      "limite": "Agente e skills pendentes",
-      "fonte": "auditoria/EVIDENCIAS_RUNTIMES_V11.md"
+      "escopo": "Três sondas CLI com Qwen3.5 0.8B 64K e resposta final exata; inferência HTTP e leitura da skill observadas",
+      "limite": "Escopo restrito; uma falha intermediária tool_describe na segunda sonda; memória, estabilidade e ferramentas de domínio pendentes",
+      "fonte": "experimentos/v12/PLATAFORMAS.md"
     },
     {
       "ficha": "fichas/hermes-agent.html",
-      "nivel": "E2",
-      "inferencia": "ausente",
+      "nivel": "E4",
+      "inferencia": "real",
       "versao": "0.23.5",
-      "escopo": "Imagem e versão CLI",
-      "limite": "Agente e skills pendentes",
-      "fonte": "auditoria/EVIDENCIAS_RUNTIMES_V11.md"
+      "escopo": "Duas sondas bem-sucedidas com Qwen3.5 0.8B 64K; última resposta final exata e HTTP 200",
+      "limite": "Dois timeouts intermediários preservados; condição limitada a seis iterações aprovada uma vez; estabilidade, memória e segurança pendentes",
+      "fonte": "experimentos/v12/PLATAFORMAS.md"
     },
     {
       "ficha": "fichas/paperclip.html",
-      "nivel": "E2",
+      "nivel": "E4",
       "inferencia": "ausente",
       "versao": "2026.1117.0",
-      "escopo": "Instalação e CLI; baseline separado",
-      "limite": "Organização e adaptador pendentes",
-      "fonte": "auditoria/EVIDENCIAS_RUNTIMES_V11.md"
+      "escopo": "API real, organização, 4 agentes e issues, 4 heartbeats Process Adapter; 5/5 demandas, revisão pendente",
+      "limite": "Trabalhadores determinísticos; LLM, delegação autônoma, aprovação humana real e isolamento institucional pendentes",
+      "fonte": "experimentos/v12/PAPERCLIP.md"
     },
     {
       "ficha": "fichas/openbot.html",
