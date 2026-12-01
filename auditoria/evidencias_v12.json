@@ -40,12 +40,12 @@
     },
     {
       "ficha": "fichas/mcp.html",
-      "nivel": "E3",
+      "nivel": "E4",
       "inferencia": "nao_aplicavel",
       "versao": "1.30.0",
-      "escopo": "SDK stdio real",
-      "limite": "HTTP protegido e interoperabilidade pendentes",
-      "fonte": "auditoria/EVIDENCIAS_2026-11-29.md"
+      "escopo": "SDK stdio e cliente SDK externo sobre HTTP real com Uvicorn; descoberta, consultas e autorização",
+      "limite": "Subset stateless JSON; TLS, OAuth, conformidade integral e implantação pendentes",
+      "fonte": "experimentos/v12/MCP.md"
     },
     {
       "ficha": "fichas/openai-agents-sdk.html",
@@ -79,9 +79,9 @@
       "nivel": "E4",
       "inferencia": "real",
       "versao": "2.49.8",
-      "escopo": "Workflow HTTP real para Ollama e executor Python; 12/12, 4/4 inferências",
-      "limite": "Nó AI Agent nativo e credencial Ollama pendentes",
-      "fonte": "auditoria/EVIDENCIAS_RUNTIMES_V12.md"
+      "escopo": "AI Agent nativo, modelo Ollama e Code Tool; 11/12 cenários, 3/4 consultas validadas; HTTP externo 12/12",
+      "limite": "B09 sem observação intermediária válida; Chat Trigger, memória e avaliação independente pendentes",
+      "fonte": "experimentos/v12/N8N_NATIVE.md"
     },
     {
       "ficha": "fichas/ollama.html",
