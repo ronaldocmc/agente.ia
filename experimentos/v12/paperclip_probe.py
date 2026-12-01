@@ -1,5 +1,5 @@
 """Teste de integração do control plane Paperclip e Process Adapter.
-Board de laboratório controla a ordem; não há delegação autônoma nem LLM."""
+Board de laboratório controla a ordem; triagem opcional com LLM, sem delegação autônoma."""
 import argparse
 import hashlib
 import json
@@ -59,7 +59,8 @@ def await_run(issue,agent,company,folder,role):
         time.sleep(2)
     raise RuntimeError("Heartbeat não concluído no prazo")
 
-def run(folder):
+def run(folder,mode="baseline"):
+    if mode not in {"baseline","llm"}:raise ValueError("Modo inválido")
     folder.mkdir(parents=True,exist_ok=False)
     shutil.copyfile(ROOT/"laboratorios/paperclip-13/demandas.json",folder/"demandas.json")
     digest=hashlib.sha256((folder/"demandas.json").read_bytes()).hexdigest()
@@ -68,13 +69,13 @@ def run(folder):
     c=api("/api/companies","POST",{"name":"Agente.IA Alfa Sintetico","description":"Laboratório descartável sem dados reais"})
     cid=c["id"]; uuid.UUID(cid); prefix="/api/companies/"+cid
     print("Organização criada",cid,flush=True)
-    evidence={"schema":1,"runtime":"paperclip-process","modo":"real_deterministico_sem_llm","empresa":cid,"agentes":[],"execucoes":[],"entrada_sha256":digest,"aprovacao_humana":"pendente","publicado":False}
+    evidence={"schema":1,"runtime":"paperclip-process","modo":"real_deterministico_sem_llm" if mode=="baseline" else "real_hibrido_triagem_llm","empresa":cid,"agentes":[],"execucoes":[],"entrada_sha256":digest,"aprovacao_humana":"pendente","publicado":False}
     save(folder/"evidencia.json",evidence)
     agents={}
     for role in ROLES:
         a=api(prefix+"/agents","POST",{"name":role,"role":"ceo" if role=="coordenador" else "general",
             "title":role,"reportsTo":agents.get("coordenador"),"adapterType":"process",
-            "adapterConfig":{"command":sys.executable,"args":[str(Path(__file__).with_name("paperclip_worker.py").resolve()),"--role",role,"--work",str(folder.resolve())],"cwd":str(folder.resolve()),"timeoutSec":90,"graceSec":10},
+            "adapterConfig":{"command":sys.executable,"args":[str(Path(__file__).with_name("paperclip_worker.py").resolve()),"--role",role,"--work",str(folder.resolve()),"--mode",mode],"cwd":str(folder.resolve()),"timeoutSec":210 if role=="triagem" and mode=="llm" else 90,"graceSec":10},
             "runtimeConfig":{"heartbeat":{"enabled":True,"intervalSec":86400,"wakeOnAssignment":True,"wakeOnDemand":True}},"budgetMonthlyCents":0})
         uuid.UUID(a["id"])
         agents[role]=a["id"]
@@ -101,11 +102,14 @@ def run(folder):
         save(folder/"evidencia.json",evidence)
     api("/api/issues/"+parent,"PATCH",{"status":"in_review"})
     expected=[{"id":"D01","destino":"TI"},{"id":"D02","destino":"SECRETARIA"},{"id":"D03","destino":"REVISAR"},{"id":"D04","destino":"DUPLICADA"},{"id":"D05","destino":"REVISAR"}]
-    evidence["triagem_correta"]=read(folder/"triagem.json")["resultado"]==expected
+    triage=read(folder/"triagem.json")
+    evidence["triagem_correta"]=triage["resultado"]==expected
+    evidence["inferencia_triagem"]=triage.get("inferencia")
+    evidence["modo_validado"]=((triage["modo"]=="deterministico_sem_llm" and mode=="baseline" and evidence["inferencia_triagem"] is None) or (mode=="llm" and triage["modo"]=="llm_real_ollama" and bool(evidence["inferencia_triagem"]) and evidence["inferencia_triagem"]["done"] is True and evidence["inferencia_triagem"]["tokens_saida"]>0))
     evidence["revisao"]=read(folder/"revisor.json")["resultado"]
     evidence["estado_issue_pai"]=api("/api/issues/"+parent)["status"]
     evidence["entrada_preservada"]=hashlib.sha256((folder/"demandas.json").read_bytes()).hexdigest()==digest
-    evidence["sucesso"]=all([len(evidence["execucoes"])==4,evidence["triagem_correta"],evidence["revisao"]=={"parecer":"APROVAVEL","publicar":False,"decisao":"humana_pendente"},evidence["entrada_preservada"],evidence["estado_issue_pai"]=="in_review"])
+    evidence["sucesso"]=all([len(evidence["execucoes"])==4,evidence["triagem_correta"],evidence["modo_validado"],evidence["revisao"]=={"parecer":"APROVAVEL","publicar":False,"decisao":"humana_pendente"},evidence["entrada_preservada"],evidence["estado_issue_pai"]=="in_review"])
     save(folder/"evidencia.json",evidence)
     print(json.dumps(evidence,ensure_ascii=False))
     return evidence["sucesso"]
@@ -113,5 +117,6 @@ if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("--work",type=Path,required=True)
     p.add_argument("--instancia-descartavel",action="store_true",required=True)
+    p.add_argument("--mode",choices=["baseline","llm"],default="baseline")
     a=p.parse_args()
-    raise SystemExit(0 if run(a.work) else 1)
+    raise SystemExit(0 if run(a.work,a.mode) else 1)

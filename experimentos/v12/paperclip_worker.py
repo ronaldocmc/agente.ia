@@ -1,5 +1,5 @@
-"""Process adapter real, decisões determinísticas, somente fixture sintética.
-Sem ferramentas de rede, sem credenciais do operador, sem publicação.
+"""Process adapter real, fixture sintética; triagem LLM opcional via Ollama loopback.
+Sem credenciais do operador, sem publicação.
 Não executar diretamente como substituto da evidência de heartbeat."""
 import argparse
 import hashlib
@@ -22,7 +22,9 @@ def classify(rows):
         seen.add(ref)
         out.append({"id":row["id"],"destino":dest})
     return out
-def work(role,folder,identity):
+def work(role,folder,identity,mode="baseline"):
+    if mode not in {"baseline","llm"}:raise ValueError("Modo inválido")
+    metadata=None
     if role not in ROLES:raise ValueError("Papel inválido")
     for k in ("agent","run","company"):
         if not identity.get(k):raise ValueError("Identidade de execução ausente")
@@ -32,7 +34,11 @@ def work(role,folder,identity):
     elif role=="triagem":
         plan=read(folder/"coordenador.json")["resultado"]
         if plan["publicar"] or plan["ordem"]!=list(ROLES[1:]):raise ValueError("Plano inválido")
-        result=classify(data)
+        if mode=="llm":
+            from paperclip_llm import infer
+            result,metadata=infer(data)
+        else:
+            result=classify(data)
     elif role=="analista":
         rows=read(folder/"triagem.json")["resultado"]
         if set(x["id"] for x in rows)!=set(x["id"] for x in data):raise ValueError("Triagem incompleta")
@@ -49,11 +55,15 @@ def work(role,folder,identity):
         complete=[{"id":x["id"],"destino":x["destino"]} for x in analysis]==expected
         result={"parecer":"APROVAVEL" if observed==expected and complete else "CORRIGIR","publicar":False,"decisao":"humana_pendente"}
     artifact={"papel":role,"identidade":identity,"resultado":result,"entrada_sha256":hashlib.sha256((folder/"demandas.json").read_bytes()).hexdigest(),"modo":"deterministico_sem_llm"}
+    if metadata is not None:
+        artifact["modo"]="llm_real_ollama"
+        artifact["inferencia"]=metadata
     save(folder/(role+".json"),artifact)
     return artifact
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("--role",choices=ROLES,required=True)
     p.add_argument("--work",type=Path,required=True)
+    p.add_argument("--mode",choices=["baseline","llm"],default="baseline")
     a=p.parse_args()
-    print(json.dumps(work(a.role,a.work,{"agent":os.getenv("PAPERCLIP_AGENT_ID"),"run":os.getenv("PAPERCLIP_RUN_ID"),"company":os.getenv("PAPERCLIP_COMPANY_ID")}),ensure_ascii=False))
+    print(json.dumps(work(a.role,a.work,{"agent":os.getenv("PAPERCLIP_AGENT_ID"),"run":os.getenv("PAPERCLIP_RUN_ID"),"company":os.getenv("PAPERCLIP_COMPANY_ID")},a.mode),ensure_ascii=False))

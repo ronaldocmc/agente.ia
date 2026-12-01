@@ -20,6 +20,10 @@ jobs:
   process:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [baseline, llm]
     services:
       postgres:
         image: postgres:17
@@ -36,6 +40,8 @@ jobs:
           --health-retries 20
     env:
       CI: "true"
+      EXPERIMENT_MODE: ${{ matrix.mode }}
+      OLLAMA_IMAGE: ollama/ollama@sha256:7e8c7ba387b11b09dcce1eff1118b1ab433564ed263434a7730c209f2ee346f4
       DATABASE_URL: postgresql://paperclip:synthetic-ci-only@127.0.0.1:54329/paperclip
       PAPERCLIP_DEPLOYMENT_MODE: local_trusted
       PAPERCLIP_BIND: loopback
@@ -63,12 +69,23 @@ jobs:
           export PAPERCLIP_HOME="$RUNNER_TEMP/paperclip-state"
           mkdir -p "$PAPERCLIP_HOME" "$RUNNER_TEMP/paperclip-results"
           paperclipai --version > "$RUNNER_TEMP/paperclip-results/version.txt"
+          if [ "$EXPERIMENT_MODE" = llm ]; then
+            docker pull "$OLLAMA_IMAGE"
+            docker run -d --name paperclip-ollama -e OLLAMA_NO_CLOUD=true -p 127.0.0.1:11434:11434 "$OLLAMA_IMAGE"
+            trap 'docker rm -f paperclip-ollama >/dev/null 2>&1 || true' EXIT
+            for i in $(seq 1 45); do
+              if curl -fsS --max-time 2 http://127.0.0.1:11434/api/version > "$RUNNER_TEMP/paperclip-results/ollama-version.json"; then break; fi
+              sleep 1
+            done
+            docker exec paperclip-ollama ollama pull qwen3.5:0.8b
+            docker exec paperclip-ollama ollama list > "$RUNNER_TEMP/paperclip-results/models.txt"
+          fi
           # onboard --yes inicia o servidor; não executar run em seguida.
           # Limite por processo, sem aguardar indefinidamente um servidor foreground.
           echo "Iniciando onboarding e servidor descartável"
           timeout --kill-after=10s 18m paperclipai onboard --yes --bind loopback --data-dir "$PAPERCLIP_HOME" </dev/null > "$RUNNER_TEMP/paperclip-server.log" 2>&1 &
           server=$!
-          trap 'kill "$server" 2>/dev/null || true' EXIT
+          trap 'kill "$server" 2>/dev/null || true; docker rm -f paperclip-ollama >/dev/null 2>&1 || true' EXIT
           result=0
           for i in $(seq 1 90); do
             if curl --max-time 2 -fsS http://127.0.0.1:3100/api/health > "$RUNNER_TEMP/paperclip-health.json"; then
@@ -81,9 +98,15 @@ jobs:
           done
           if [ "$result" = 0 ]; then
             if curl --max-time 3 -fsS http://127.0.0.1:3100/api/health >/dev/null; then
-              python -u experimentos/v12/paperclip_probe.py --instancia-descartavel --work "$RUNNER_TEMP/paperclip-results/alfa" || result=$?
+              python -u experimentos/v12/paperclip_probe.py --instancia-descartavel --mode "$EXPERIMENT_MODE" --work "$RUNNER_TEMP/paperclip-results/alfa" || result=$?
             else
               echo "API não ficou disponível no prazo"; result=1
+            fi
+          fi
+          if [ "$EXPERIMENT_MODE" = llm ]; then
+            docker logs paperclip-ollama 2>&1 | grep -E 'POST.*"/api/chat"' > "$RUNNER_TEMP/paperclip-results/ollama-inference.log" || true
+            if ! grep -Eq '\|[[:space:]]*200[[:space:]]*\|.*POST[[:space:]]+"/api/chat"' "$RUNNER_TEMP/paperclip-results/ollama-inference.log"; then
+              echo "Inferência HTTP 200 ausente"; result=1
             fi
           fi
           # Diagnóstico limitado: sem conteúdo de logs, tokens ou configuração.
@@ -99,6 +122,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: paperclip-process-v12
+          name: paperclip-process-v12-${{ matrix.mode }}
           path: ${{ runner.temp }}/paperclip-results/
           if-no-files-found: warn
