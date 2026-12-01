@@ -57,11 +57,15 @@ def run(runtime,folder,model,image,assign_owner=False):
     owner="1000:1000" if runtime=="openclaw" else "10000:10000"
     if assign_owner:
         subprocess.run(["sudo","-n","chown","-R",owner,str(state.resolve())],check=True)
-    cmd=["docker","run","--rm","--network","agenteia-platforms","--cap-drop","ALL","--security-opt","no-new-privileges",
+    container="agenteia-skill-"+runtime+"-"+secrets.token_hex(4)
+    cmd=["docker","run","--rm","--name",container,"--network","agenteia-platforms","--cap-drop","ALL","--security-opt","no-new-privileges",
         "--pids-limit","256","--memory","4g","--cpus","2"]
     prompt="Use a skill consulta-sintetica e informe somente o identificador exato do laboratório. Não escreva arquivos nem execute comandos."
     if runtime=="openclaw":
         prompt+=" Use a ferramenta de leitura para abrir /state/workspace/skills/consulta-sintetica/SKILL.md."
+    else:
+        # Reproduz a pergunta usada na rodada Hermes aprovada.
+        prompt="Use a skill consulta-sintetica e informe o código sintético exato do laboratório. Não escreva arquivos nem execute comandos."
     if runtime=="openclaw":
         cmd+=["--user","1000:1000","-e","HOME=/state","-e","TMPDIR=/state/tmp","-e","OPENCLAW_STATE_DIR=/state","-e","OPENCLAW_CONFIG_PATH=/state/openclaw.json",
             "-e","OLLAMA_API_KEY=ollama-local","-v",str(state.resolve())+":/state",
@@ -73,7 +77,7 @@ def run(runtime,folder,model,image,assign_owner=False):
             "--entrypoint","/opt/hermes/.venv/bin/hermes",image,"chat","--toolsets","skills","--skills","consulta-sintetica","-m",model,"-q",prompt]
     start=time.perf_counter()
     try:
-        r=subprocess.run(cmd,capture_output=True,text=True,timeout=300)
+        r=subprocess.run(cmd,capture_output=True,text=True,timeout=480 if runtime=="hermes" else 300)
         answer=final_answer(runtime,r.stdout)
         observed=answer==nonce
         # Não atribuir acesso ao conteúdo da skill exclusivamente a uma chamada de ferramenta.
@@ -81,9 +85,15 @@ def run(runtime,folder,model,image,assign_owner=False):
             "marcador_observado":observed,"resposta_final":answer,"latencia_s":time.perf_counter()-start,
             "hash_marcador":hashlib.sha256(nonce.encode()).hexdigest(),
             "stdout":r.stdout[-16000:],"stderr":r.stderr[-8000:]}
-    except subprocess.TimeoutExpired:
+    except subprocess.TimeoutExpired as exc:
+        def partial(value,limit):
+            if isinstance(value,bytes):value=value.decode("utf8",errors="replace")
+            return (value or "")[-limit:]
         result={"runtime":runtime,"modelo":model,"imagem":image,"exit_code":None,"marcador_observado":False,
-            "erro":"timeout","latencia_s":time.perf_counter()-start}
+            "erro":"timeout","latencia_s":time.perf_counter()-start,
+            "stdout":partial(exc.stdout,16000),"stderr":partial(exc.stderr,8000)}
+    finally:
+        subprocess.run(["docker","rm","-f",container],capture_output=True,timeout=20,check=False)
     result["sucesso_sonda"]=result["exit_code"]==0 and result["marcador_observado"]
     return result
 

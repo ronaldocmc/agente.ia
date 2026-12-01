@@ -94,11 +94,11 @@
     },
     {
       "ficha": "fichas/openclaw.html",
-      "nivel": "E3",
+      "nivel": "E4",
       "inferencia": "real",
       "versao": "2026.11.12",
-      "escopo": "Agente CLI, descoberta de skill e inferência Ollama qwen3:0.6b observadas",
-      "limite": "Marcador não recuperado; integração funcional de skill, memória e avaliação independente pendentes",
+      "escopo": "Agente CLI com Qwen3.5 0.8B 64K, skill e resposta final exata validadas, inferência HTTP observada",
+      "limite": "Uma sonda sintética aprovada após falhas anteriores; memória, ferramentas de domínio e estabilidade pendentes",
       "fonte": "experimentos/v12/PLATAFORMAS.md"
     },
     {
@@ -107,7 +107,7 @@
       "inferencia": "real",
       "versao": "0.23.5",
       "escopo": "Sonda CLI com Ollama Qwen3.5:0.8b 64K, skill carregada e marcador exato observado",
-      "limite": "Somente uma consulta sintética; memória, ferramentas de domínio e segurança pendentes",
+      "limite": "Uma sonda aprovada; repetição PR #19 excedeu 300 s; memória, ferramentas de domínio, estabilidade e segurança pendentes",
       "fonte": "experimentos/v12/PLATAFORMAS.md"
     },
     {

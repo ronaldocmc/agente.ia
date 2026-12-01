@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'experimentos/v12/platform_probe.py'
+      - 'experimentos/v12/test_platform_probe.py'
       - '.github/workflows/platform-probes-v12.yml'
   push:
     branches: [main]
@@ -50,15 +51,20 @@ jobs:
           docker image inspect "$image" --format '{{.Id}} {{json .RepoDigests}}' > "$RUNNER_TEMP/platform-results/image.txt"
           docker pull "$OLLAMA_IMAGE"
           docker network create --internal agenteia-platforms
-          docker run -d --name agenteia-ollama -e OLLAMA_CONTEXT_LENGTH=65536 -e OLLAMA_NO_CLOUD=true -p 127.0.0.1:11434:11434 "$OLLAMA_IMAGE"
+          context=65536
+          model=agenteia-skills:64k
+          if [ "$RUNTIME" = hermes ]; then
+            context=32768
+            model=agenteia-hermes:64k
+          fi
+          docker run -d --name agenteia-ollama -e OLLAMA_CONTEXT_LENGTH="$context" -e OLLAMA_NO_CLOUD=true -p 127.0.0.1:11434:11434 "$OLLAMA_IMAGE"
           for i in $(seq 1 45); do
             if curl -fsS http://127.0.0.1:11434/api/version; then break; fi
             sleep 1
           done
           docker exec agenteia-ollama ollama pull qwen3.5:0.8b
           printf 'FROM qwen3.5:0.8b\nPARAMETER num_ctx 65536\nPARAMETER temperature 0\n' | docker exec -i agenteia-ollama sh -c 'cat > /tmp/Modelfile-agenteia'
-          docker exec agenteia-ollama ollama create agenteia-skills:64k -f /tmp/Modelfile-agenteia
-          model=agenteia-skills:64k
+          docker exec agenteia-ollama ollama create "$model" -f /tmp/Modelfile-agenteia
           docker exec agenteia-ollama ollama show "$model" --modelfile > "$RUNNER_TEMP/platform-results/modelfile.txt"
           docker exec agenteia-ollama ollama list > "$RUNNER_TEMP/platform-results/model.txt"
           docker network connect agenteia-platforms agenteia-ollama

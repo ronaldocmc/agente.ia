@@ -21,3 +21,5 @@
 
 - PR #18 integrado (14826eb283e5ec3caf173d9d4991c263af99a43a), 10/10 workflows aprovados antes do merge. Bancada estática, MCP HTTP e fila de curadoria entregues. INC12: execução baseline/importação/exportação; servidor de execução remota não implementado. INC11: subset HTTP homologado; segurança e conformidade integral pendentes.
 - PR #17 quarta rodada: Hermes 0.23.5 com Qwen3.5 0.8B e 64K aprovado em sonda de skill; OpenClaw realizou inferência real, mas não recuperou marcador (skill descoberta, recusa final). Evidências em PLATAFORMAS.md. Nova branch baseada na main pós-PR #18 isola sondas e aplica validação estrita; ainda aguarda execução. Não confundir sonda de skill com homologação completa de plataforma.
+
+- PR #19 quinta rodada: OpenClaw aprovado em resposta final estrita (job 142379792527); Hermes timeout 300 s apesar de HTTP 200 (job 142379792096). Nove outros workflows aprovados. Reteste Hermes com condição anteriormente aprovada e timeout de 480 s, sem aceitar execução parcial como sucesso. Evidências históricas preservadas; E4 restrito a uma sonda por plataforma, não homologação integral.
