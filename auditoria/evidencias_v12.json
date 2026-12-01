@@ -4,21 +4,21 @@
   "registros": [
     {
       "ficha": "fichas/pydanticai.html",
-      "nivel": "E3",
-      "inferencia": "controlado",
+      "nivel": "E4",
+      "inferencia": "real",
       "versao": "2.77.0",
-      "escopo": "TestModel e ferramenta",
-      "limite": "Modelo real pendente",
-      "fonte": "auditoria/EVIDENCIAS_RUNTIMES.md"
+      "escopo": "Agent com Ollama e ferramenta registrada; 12/12 cenários, 4/4 inferências",
+      "limite": "Qualidade independente e outros provedores pendentes",
+      "fonte": "auditoria/EVIDENCIAS_RUNTIMES_V12.md"
     },
     {
       "ficha": "fichas/langgraph.html",
-      "nivel": "E3",
-      "inferencia": "sem_llm",
+      "nivel": "E4",
+      "inferencia": "real",
       "versao": "1.2.24",
-      "escopo": "Grafo e estados",
-      "limite": "Checkpoint e LLM pendentes",
-      "fonte": "auditoria/EVIDENCIAS_RUNTIMES.md"
+      "escopo": "Grafo com nó de inferência Ollama e executor; 12/12, 4/4 inferências",
+      "limite": "Checkpoint, delegação e qualidade independente pendentes",
+      "fonte": "auditoria/EVIDENCIAS_RUNTIMES_V12.md"
     },
     {
       "ficha": "fichas/agno.html",
@@ -76,21 +76,21 @@
     },
     {
       "ficha": "fichas/n8n.html",
-      "nivel": "E3",
-      "inferencia": "sem_llm",
+      "nivel": "E4",
+      "inferencia": "real",
       "versao": "2.49.8",
-      "escopo": "Workflow CLI determinístico",
-      "limite": "Integração Ollama pendente",
-      "fonte": "auditoria/EVIDENCIAS_RUNTIMES_V11.md"
+      "escopo": "Workflow HTTP real para Ollama e executor Python; 12/12, 4/4 inferências",
+      "limite": "Nó AI Agent nativo e credencial Ollama pendentes",
+      "fonte": "auditoria/EVIDENCIAS_RUNTIMES_V12.md"
     },
     {
       "ficha": "fichas/ollama.html",
       "nivel": "E3",
       "inferencia": "real",
       "versao": "0.40.19",
-      "escopo": "Inferência e tool calling qwen3:0.6b",
-      "limite": "Qualidade comparativa pendente",
-      "fonte": "auditoria/EVIDENCIAS_RUNTIMES_V11.md"
+      "escopo": "Inferência e tool calling em quatro adaptadores; qwen3:0.6b",
+      "limite": "Corpus independente e modelos alternativos pendentes",
+      "fonte": "auditoria/EVIDENCIAS_RUNTIMES_V12.md"
     },
     {
       "ficha": "fichas/openclaw.html",

@@ -1,0 +1,6 @@
+# INC05 — segunda rodada de frameworks
+Quatro adaptadores novos: OpenAI Agents SDK (API OpenAI compatível local, Runner), Agno (Ollama), CrewAI (Crew de um agente, tarefa, ferramenta e LiteLLM), Google ADK (Runner, sessão e LiteLLM). Mesmo corpus, mesmo modelo e executor de política do PR #14. Sem chaves comerciais ou dados reais. Cada job instala sua própria versão e registra dependências.
+ 
+A inferência é registrada somente após retorno observado do runtime configurado para Ollama; o critério funcional adicional exige invocação da ferramenta e saída correta. A resposta textual livre não é avaliada. O status de inferência dos novos adaptadores depende das respostas observadas pela API do framework, sem captura independente do tráfego HTTP. Não prova funcionamento de outros modelos, equipes multiagentes, delegação ou persistência. Falhas e dependências incompatíveis devem ser corrigidas ou explicitamente registradas antes de merge. A matriz de evidências só será atualizada após confirmação dos resultados reais.
+ 
+O nó nativo AI Agent n8n permanece pendente; não confundir com o workflow HTTP já homologado. A execução é de desenvolvimento; reservar corpus independente para avaliação científica.
