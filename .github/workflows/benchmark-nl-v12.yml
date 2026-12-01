@@ -1,0 +1,78 @@
+name: Agente.IA - benchmark linguagem natural V1.2
+on:
+  pull_request:
+    paths:
+      - 'experimentos/v12/natural_language.py'
+      - 'experimentos/v12/cenarios_nl_v1.json'
+      - 'experimentos/v12/test_natural_language.py'
+      - '.github/workflows/benchmark-nl-v12.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'experimentos/v12/natural_language.py'
+      - 'experimentos/v12/cenarios_nl_v1.json'
+      - 'experimentos/v12/test_natural_language.py'
+      - '.github/workflows/benchmark-nl-v12.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  oracle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s experimentos/v12 -p test_natural_language.py -v
+      - run: python experimentos/v12/natural_language.py --modo oraculo --repeticoes 3 --out /tmp/nl-oracle.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nl-oracle
+          path: /tmp/nl-oracle.json
+  llm:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - model: qwen3.5:0.8b
+            label: qwen35-08b
+          - model: qwen3.5:4b
+            label: qwen35-4b
+    env:
+      MODEL: ${{ matrix.model }}
+      OLLAMA_IMAGE: ollama/ollama@sha256:7e8c7ba387b11b09dcce1eff1118b1ab433564ed263434a7730c209f2ee346f4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Executar protocolo congelado
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/nl-results
+          docker run -d --name nl-ollama -e OLLAMA_NO_CLOUD=true -p 127.0.0.1:11434:11434 "$OLLAMA_IMAGE"
+          trap 'docker rm -f nl-ollama >/dev/null 2>&1 || true' EXIT
+          for i in $(seq 1 60); do
+            if curl -fsS --max-time 2 http://127.0.0.1:11434/api/version; then break; fi
+            sleep 1
+          done
+          docker exec nl-ollama ollama pull "$MODEL"
+          docker exec nl-ollama ollama list > /tmp/nl-results/models.txt
+          result=0
+          python -u experimentos/v12/natural_language.py --modo llm --modelo "$MODEL" --repeticoes 3 --out /tmp/nl-results/result.json || result=$?
+          docker logs nl-ollama 2>&1 | grep -E 'POST.*"/api/chat"' > /tmp/nl-results/inference.log || true
+          exit "$result"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nl-${{ matrix.label }}
+          path: /tmp/nl-results/
