@@ -1,0 +1,68 @@
+name: Agente.IA - runtimes reais V1.2
+on:
+  pull_request:
+    paths:
+      - 'experimentos/v12/**'
+      - '.github/workflows/runtimes-v12.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'experimentos/v12/**'
+      - '.github/workflows/runtimes-v12.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ollama:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OLLAMA_MODEL: qwen3:0.6b
+      N8N_IMAGE: docker.n8n.io/n8nio/n8n@sha256:9a83f64039070a846723cdf7d95b85db9ad1e6fadb38cad1ca12eceb04e04f33
+      OLLAMA_IMAGE: ollama/ollama@sha256:7e8c7ba387b11b09dcce1eff1118b1ab433564ed263434a7730c209f2ee346f4
+      OTEL_SDK_DISABLED: 'true'
+      DO_NOT_TRACK: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Testes de contrato sem rede
+        run: python -m unittest discover -s experimentos/v12 -p 'test_*.py' -v
+      - name: Dependências dos frameworks
+        run: |
+          python -m pip install 'pydantic-ai==2.77.0' 'langgraph==1.2.24'
+          mkdir -p "${RUNNER_TEMP}/v12-results"
+          python -m pip freeze > "${RUNNER_TEMP}/v12-results/dependencies.txt"
+      - name: Executar quatro adaptadores
+        shell: bash
+        run: |
+          set -euo pipefail
+          trap 'docker rm -f agenteia-ollama >/dev/null 2>&1 || true; docker network rm agenteia-v12 >/dev/null 2>&1 || true; docker volume rm agenteia-v12-n8n >/dev/null 2>&1 || true' EXIT
+          docker pull "$OLLAMA_IMAGE"
+          docker pull "$N8N_IMAGE"
+          docker network create --internal agenteia-v12
+          docker volume create agenteia-v12-n8n
+          docker run -d --name agenteia-ollama -p 127.0.0.1:11434:11434 "$OLLAMA_IMAGE"
+          for i in $(seq 1 45); do
+            if curl -fsS http://127.0.0.1:11434/api/version; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:11434/api/version
+          docker exec agenteia-ollama ollama pull "$OLLAMA_MODEL"
+          docker network connect agenteia-v12 agenteia-ollama
+          docker image inspect "$OLLAMA_IMAGE" "$N8N_IMAGE" --format '{{json .RepoDigests}}' > "${RUNNER_TEMP}/v12-results/images.txt"
+          docker run --rm --network none "$N8N_IMAGE" --version > "${RUNNER_TEMP}/v12-results/n8n-version.txt"
+          failed=0
+          for adapter in ollama langgraph pydanticai n8n; do
+            python experimentos/v12/runtimes.py --runtime "$adapter" --out "${RUNNER_TEMP}/v12-results/$adapter.json" || failed=1
+          done
+          exit "$failed"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: runtimes-reais-v12
+          path: ${{ runner.temp }}/v12-results/
+          if-no-files-found: warn
