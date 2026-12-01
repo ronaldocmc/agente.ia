@@ -134,8 +134,10 @@ def run(data, adapter, repetitions=1):
             for c in data["cenarios"] for i in range(1,repetitions+1)]
 
 def main():
+    from frameworks import COMPLEMENTARES
+    adapters={**ADAPTERS,**COMPLEMENTARES}
     p=argparse.ArgumentParser()
-    p.add_argument("--runtime",choices=ADAPTERS,required=True)
+    p.add_argument("--runtime",choices=adapters,required=True)
     p.add_argument("--out",type=Path,required=True)
     p.add_argument("--repeticoes",type=int,default=1)
     a=p.parse_args()
@@ -146,10 +148,10 @@ def main():
     model_info=next((m for m in tags.get("models",[]) if m.get("name")==MODEL),None)
     if model_info is None:
         raise RuntimeError("Modelo solicitado não encontrado no servidor")
-    records=run(data,ADAPTERS[a.runtime],a.repeticoes)
+    records=run(data,adapters[a.runtime],a.repeticoes)
     inferred=[r for r in records if r["rota"]=="modelo"]
     deterministic=[r for r in records if r["rota"]=="politica_deterministica"]
-    package={"pydanticai":"pydantic-ai","langgraph":"langgraph"}.get(a.runtime)
+    package={"pydanticai":"pydantic-ai","langgraph":"langgraph","agents_sdk":"openai-agents","agno":"agno","crewai":"crewai","google_adk":"google-adk"}.get(a.runtime)
     summary={"schema":1,"runtime":a.runtime,"modo":"real_com_executor_deterministico",
         "dataset_sha256":hashlib.sha256(raw).hexdigest(),"modelo":MODEL,"digest_modelo":model_info.get("digest"),
         "ollama":version,"python":platform.python_version(),"plataforma":platform.platform(),
@@ -163,6 +165,12 @@ def main():
     a.out.parent.mkdir(parents=True,exist_ok=True)
     a.out.write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
     print(json.dumps({k:v for k,v in summary.items() if k!="registros"},ensure_ascii=False))
+    # Diagnóstico explícito no log; o corpus é exclusivamente sintético.
+    for r in records:
+        if not r["sucesso"]:
+            print(json.dumps({"cenario":r["cenario"],"rota":r["rota"],"erro":r["erro"],
+                "inferencia":r["inferencia"],"chamadas":len(r["chamadas"]),
+                "estado":r["saida"].get("estado")},ensure_ascii=False))
     # Gate de mecanismo, não aprovação de qualidade de todas as respostas.
     return int(not inferred or not any(r["inferencia"] and r["sucesso"] for r in inferred)
         or any(r["erro"] or not r["inferencia"] for r in inferred)

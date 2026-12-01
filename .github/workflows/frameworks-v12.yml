@@ -1,0 +1,77 @@
+name: Agente.IA - frameworks complementares V1.2
+on:
+  pull_request:
+    paths:
+      - 'experimentos/v12/**'
+      - '.github/workflows/frameworks-v12.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'experimentos/v12/**'
+      - '.github/workflows/frameworks-v12.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  framework:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runtime: agents_sdk
+            package: 'openai-agents==0.26.0'
+          - runtime: agno
+            package: 'agno==3.2.1 ollama openai==3.61.0'
+          - runtime: crewai
+            package: 'crewai[litellm]==1.15.45'
+          - runtime: google_adk
+            package: 'google-adk==2.15.1 litellm'
+    env:
+      OLLAMA_MODEL: qwen3:0.6b
+      OLLAMA_IMAGE: ollama/ollama@sha256:7e8c7ba387b11b09dcce1eff1118b1ab433564ed263434a7730c209f2ee346f4
+      OTEL_SDK_DISABLED: 'true'
+      DO_NOT_TRACK: '1'
+      CREWAI_DISABLE_TELEMETRY: 'true'
+      CREWAI_TRACING_ENABLED: 'false'
+      OPENAI_AGENTS_DISABLE_TRACING: '1'
+      LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Contratos e dependências
+        env:
+          PACKAGES: ${{ matrix.package }}
+        run: |
+          python -m unittest discover -s experimentos/v12 -p 'test_*.py' -v
+          python -m pip install $PACKAGES
+          python -m pip check
+          mkdir -p "${RUNNER_TEMP}/framework-results"
+          python -m pip freeze > "${RUNNER_TEMP}/framework-results/dependencies.txt"
+      - name: Executar runtime real
+        env:
+          RUNTIME: ${{ matrix.runtime }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          trap 'docker rm -f agenteia-ollama >/dev/null 2>&1 || true' EXIT
+          docker pull "$OLLAMA_IMAGE"
+          docker run -d --name agenteia-ollama -p 127.0.0.1:11434:11434 "$OLLAMA_IMAGE"
+          for i in $(seq 1 45); do
+            if curl -fsS http://127.0.0.1:11434/api/version; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:11434/api/version
+          docker exec agenteia-ollama ollama pull "$OLLAMA_MODEL"
+          python experimentos/v12/runtimes.py --runtime "$RUNTIME" --out "${RUNNER_TEMP}/framework-results/$RUNTIME.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: framework-v12-${{ matrix.runtime }}
+          path: ${{ runner.temp }}/framework-results/
+          if-no-files-found: warn
