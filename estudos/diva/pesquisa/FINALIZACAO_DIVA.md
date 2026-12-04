@@ -1,0 +1,23 @@
+# DIVA — consolidação e gates de finalização
+Não substituir evidências negativas por novas tentativas. CI reprovada não autoriza merge da implementação experimental; documentação de resultados negativos pode ser publicada independentemente.
+
+| Etapa | Estado | Evidência / gate |
+|---|---|---|
+| BC01–03 | integrado | 42/42 baseline |
+| BC04 | integrado | 42/42 n8n, 24 chamadas |
+| BC05 | reprovado | 18/42, 0/24 consultas; PR33 |
+| BC06 | reprovado | 18/42, 0/24 consultas; PR34 |
+| BC07 | reprovado | 13/29, 13 ausentes; PR35 |
+| BC08 | integrado | snapshot BC08, PR36 |
+| BC09 | corpus dev submetido | CI estrutural, dupla anotação e avaliação real pendentes |
+| BC10 | matriz preliminar submetida | métricas incompletas; nenhuma classificação global |
+
+## Intervenções prioritárias
+BC05-R1: extrair trace original com toolSummary/terminalReceipt e logs do plugin (evitar expor dados sensíveis); verificar se schema da ferramenta aparece ao modelo, testar consulta única em fixture não vazia com serviço externo, comparar com sonda E02 que funcionou. Instrumentar saída e chamada sem mudar gabarito. Não atribuir a falha ao modelo sem comprovação.
+BC06-R1: artefato BC06 registra resposta {"count":0}, pensamento que menciona a chamada mas sessão com 0 tool calls, modelo inferiu HTTP 200. A alteração tool_search off não resolveu. Verificar schema efetivamente oferecido ao modelo e compatibilidade da API de ferramentas; comparar modelo/digest alternativo como variante controlada, não misturar com primeira rodada.
+BC07-R1: 16 consultas com dois recibos; 1 consulta com recibo único; uma repetição interrompida por RuntimeError. Investigar eventos de wakeup, identidade de cada run e concorrência no artefato. Guardar recibos brutos de tentativas e chave idempotente por caso; distinguir tentativas duplicadas, efeitos evitados e execuções únicas. Não esconder duplicação por deduplicação da métrica. Homologar com casos de replay antes de repetir corpus.
+BC09/E03: revisão independente e corpus confirmatório; executar interpretação e ação como dimensões distintas.
+BC10/E06/E07: preencher esforço, persistência, segurança e adequação, análise de sensibilidade, revisão bibliográfica e redação com ameaças à validade. 
+
+## Critério final
+Implementações reproduzíveis, resultados positivos e negativos arquivados com versões, corpus e instrumentos; experimentos conclusivos no escopo definido; problemas remanescentes explicitados; publicação da documentação via GitHub Pages e pacote científico. Nenhuma aprovação automática por mera existência de código. Não usar dados reais antes de segurança operacional.
