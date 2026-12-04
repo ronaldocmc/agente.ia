@@ -1,0 +1,1 @@
+(()=>{"use strict";const f=document.getElementById("bc08-filtro"),t=document.getElementById("bc08-cenarios");if(!f||!t)return;f.addEventListener("change",()=>{for(const r of t.querySelectorAll("tbody tr"))r.hidden=f.value!=="todos"&&r.dataset.grupo!==f.value;});})();
