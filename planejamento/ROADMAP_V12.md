@@ -42,3 +42,6 @@ Base imutável: v1.1.0, commit 682d4ab4b20146b89ba3137ba2d88c13768dc80f. Preserv
 - INC12: configurar, executar, comparar, exportar resultados com proveniência; separar simulado de real, não misturar custos ou latências de ambientes distintos.
 - Release: CI aprovada no mesmo SHA, revisão de segurança, limites publicados; resultados negativos e indisponíveis são registrados, não convertidos em aprovação. Não publicar nova tag automaticamente neste incremento.
 - Antes de qualquer execução real: dados sintéticos, ferramentas somente leitura, credenciais de laboratório, isolamento e autorização. Implantação multiusuário depende de INC21–24.
+
+## Projeto integrador Mar.IA
+A [Mar.IA — Personal Intelligence System](../estudos/diva/MARIA_PERSONAL_INTELLIGENCE.md) aplica os incrementos INC13–20 em uma jornada pessoal sintética e os INC21–24 como pré-requisitos de operação com dados reais. Roadmap MA01–MA10 complementar; sem substituir os critérios da V1.2.
