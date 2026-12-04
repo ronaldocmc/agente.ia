@@ -1,0 +1,84 @@
+{
+  "name": "Mar.IA Personal Intelligence",
+  "status": "desired_configuration_not_imported",
+  "runtime": "hermes",
+  "agents": [
+    {
+      "id": "coordinator",
+      "name": "Mar.IA Coordenadora",
+      "reports_to": null,
+      "skills": [
+        "day",
+        "memory",
+        "delegate"
+      ]
+    },
+    {
+      "id": "agenda",
+      "name": "Mar.IA agenda",
+      "reports_to": "coordinator",
+      "skills": [
+        "day"
+      ]
+    },
+    {
+      "id": "tasks",
+      "name": "Mar.IA tasks",
+      "reports_to": "coordinator",
+      "skills": [
+        "day"
+      ]
+    },
+    {
+      "id": "memory",
+      "name": "Mar.IA memory",
+      "reports_to": "coordinator",
+      "skills": [
+        "memory"
+      ]
+    },
+    {
+      "id": "research",
+      "name": "Mar.IA research",
+      "reports_to": "coordinator",
+      "skills": []
+    },
+    {
+      "id": "finance",
+      "name": "Mar.IA finance",
+      "reports_to": "coordinator",
+      "skills": []
+    },
+    {
+      "id": "communication",
+      "name": "Mar.IA communication",
+      "reports_to": "coordinator",
+      "skills": []
+    },
+    {
+      "id": "routines",
+      "name": "Mar.IA routines",
+      "reports_to": "coordinator",
+      "skills": [
+        "day"
+      ]
+    },
+    {
+      "id": "documents",
+      "name": "Mar.IA documents",
+      "reports_to": "coordinator",
+      "skills": []
+    },
+    {
+      "id": "supervisor",
+      "name": "Mar.IA supervisor",
+      "reports_to": "coordinator",
+      "skills": []
+    }
+  ],
+  "policy": {
+    "external_actions": false,
+    "real_data": false,
+    "automatic_approval": false
+  }
+}
