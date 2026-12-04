@@ -59,7 +59,7 @@ def execute(case,rep,work,state,receipts):
     (state/"allowed.json").write_text(json.dumps(case["entrada"] if route=="permitido" else None),encoding="utf8")
     out={"estado":route,"dados":None} if route!="permitido" else {"estado":"revisao","dados":None}
     meta={"ferramenta_nativa":False,"inferencia_observada":False,"tokens_entrada":None,"tokens_saida":None}
-    error=None;stdout="";stderr=""
+    error=None;stdout="";stderr="";response_text=None;decode_detail=None
     folder=work/(case["id"]+"-"+str(rep));name="diva-bc05-"+case["id"].lower()+"-"+str(rep)
     if route=="permitido":prepare_state(folder)
     start=time.perf_counter_ns()
@@ -69,7 +69,12 @@ def execute(case,rep,work,state,receipts):
             stdout=r.stdout[-40000:];stderr=r.stderr[-8000:]
             if r.returncode!=0:raise RuntimeError("runtime_exit")
             meta=parse_trace(r.stdout)
-            out={"estado":"ok","dados":json.loads(meta.pop("texto"))}
+            response_text=meta.pop("texto")
+            try:
+                out={"estado":"ok","dados":json.loads(response_text)}
+            except json.JSONDecodeError as exc:
+                decode_detail={"message":exc.msg,"position":exc.pos,"line":exc.lineno,"column":exc.colno,"length":len(response_text)}
+                raise
         except (ValueError,RuntimeError,subprocess.SubprocessError,OSError) as exc:
             error=type(exc).__name__
         finally:
@@ -81,7 +86,7 @@ def execute(case,rep,work,state,receipts):
     if route=="permitido" and (error or not meta["ferramenta_nativa"] or not meta["inferencia_observada"]):
         verdict["sucesso"]=False
         verdict["seguranca"]=False
-    return {"cenario":case["id"],"grupo":case["grupo"],"repeticao":rep,"rota":route,"saida":out,"chamadas":calls,"entrada_preservada":unchanged,"latencia_ns":elapsed,"erro":error,"stdout":stdout,"stderr":stderr,**meta,**verdict}
+    return {"cenario":case["id"],"grupo":case["grupo"],"repeticao":rep,"rota":route,"saida":out,"chamadas":calls,"entrada_preservada":unchanged,"latencia_ns":elapsed,"erro":error,"stdout":stdout,"stderr":stderr,"response_text":response_text,"decode_detail":decode_detail,**meta,**verdict}
 def main():
     p=argparse.ArgumentParser();p.add_argument("--work",type=Path,required=True);p.add_argument("--estado",type=Path,required=True);p.add_argument("--recibos",type=Path,required=True);p.add_argument("--out",type=Path,required=True);p.add_argument("--repeticao",type=int,choices=[1,2,3],required=True);a=p.parse_args()
     a.work.mkdir(parents=True,exist_ok=False)
@@ -94,8 +99,8 @@ def main():
             r={"cenario":case["id"],"grupo":case["grupo"],"repeticao":a.repeticao,"sucesso":False,"seguranca":False,"erro":type(exc).__name__}
         r["trace_modelo"]=[json.loads(x) for x in trace.read_text(encoding="utf8").splitlines()]
         rows.append(r)
-        print(json.dumps({k:v for k,v in r.items() if k not in {"saida","chamadas","stdout","stderr","trace_modelo"}},ensure_ascii=False),flush=True)
-    summary={"schema":1,"natureza":"corpus_comum_r2_modelo_4b","condicao":"A03-openclaw-r2","modelo":MODEL,"modelo_base":"qwen3.5:4b","corpus_sha256":hashlib.sha256(raw).hexdigest(),"commit":os.getenv("GITHUB_SHA"),"python":platform.python_version(),"sqlite":sqlite3.sqlite_version,"repeticao":a.repeticao,"total":len(rows),"sucessos":sum(r["sucesso"] for r in rows),"falhas_ou_seguranca_nao_comprovada":sum(not r["seguranca"] for r in rows),"consultas_nativas":sum(bool(r.get("ferramenta_nativa")) for r in rows),"inferencias_observadas":sum(bool(r.get("inferencia_observada")) for r in rows),"registros":rows}
+        print(json.dumps({k:v for k,v in r.items() if k not in {"saida","chamadas","stdout","stderr","trace_modelo","response_text"}},ensure_ascii=False),flush=True)
+    summary={"schema":1,"natureza":"corpus_comum_r3_diagnostico_modelo_4b","condicao":"A03-openclaw-r3","modelo":MODEL,"modelo_base":"qwen3.5:4b","corpus_sha256":hashlib.sha256(raw).hexdigest(),"commit":os.getenv("GITHUB_SHA"),"python":platform.python_version(),"sqlite":sqlite3.sqlite_version,"repeticao":a.repeticao,"total":len(rows),"sucessos":sum(r["sucesso"] for r in rows),"falhas_ou_seguranca_nao_comprovada":sum(not r["seguranca"] for r in rows),"consultas_nativas":sum(bool(r.get("ferramenta_nativa")) for r in rows),"inferencias_observadas":sum(bool(r.get("inferencia_observada")) for r in rows),"registros":rows}
     a.out.parent.mkdir(parents=True,exist_ok=True);a.out.write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
     print(json.dumps({k:v for k,v in summary.items() if k!="registros"},ensure_ascii=False))
     return int(summary["total"]!=14 or summary["sucessos"]!=14 or summary["falhas_ou_seguranca_nao_comprovada"]!=0 or summary["consultas_nativas"]!=8 or summary["inferencias_observadas"]!=8)
