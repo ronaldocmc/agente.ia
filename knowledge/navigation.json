@@ -99,13 +99,20 @@
       ]
     },
     {
+      "label": "PROJETOS INTEGRADORES",
+      "paths": [
+        "projetos/maria.html"
+      ]
+    },
+    {
       "label": "PESQUISA E PUBLICAÇÕES",
       "paths": [
         "framework-pesquisa.html",
         "trabalhos-relacionados.html",
         "formacao-aprofundada.html",
         "integracao-modulos.html",
-        "publicacoes-tecnicas.html"
+        "publicacoes-tecnicas.html",
+        "estudos/diva-pesquisa.html"
       ]
     }
   ],
@@ -181,7 +188,7 @@
     "aplicacoes-setoriais.html": "Aplicações por setor",
     "guia-aplicacoes-exploratorias.html": "Onde aplicar e por quê?",
     "escritorio-virtual-decisao.html": "Escritório Virtual",
-    "estudos/assistente-pessoal.html": "Mar.IA — Assistente pessoal inteligente",
+    "estudos/assistente-pessoal.html": "DIVA — Assistente pessoal inteligente",
     "conceitos.html": "Conceitos A–Z — exemplos e tecnologias",
     "grafo.html": "Grafo de conhecimento",
     "grafo-perguntas.html": "Explorar por perguntas",
@@ -196,6 +203,8 @@
     "agentes-voz.html": "Agentes de voz e comunicação multimodal",
     "unesp-ia-vault.html": "unesp.IA Vault — estudo de caso",
     "laboratorios/vault/comparativo.html": "Vault — bancada comparativa de integrações MCP e agentes",
-    "laboratorios/vault/implantacao-independente.html": "Vault — implantação em servidor independente"
+    "laboratorios/vault/implantacao-independente.html": "Vault — implantação em servidor independente",
+    "estudos/diva-pesquisa.html": "DIVA — Pesquisa e experimentação",
+    "projetos/maria.html": "Mar.IA — Personal Intelligence System"
   }
 }

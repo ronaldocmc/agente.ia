@@ -72,7 +72,7 @@ function runSync(){const start=performance.now();let result='',extra='',what='',
    else {try{localStorage.removeItem('agentia241_diva_demo');}catch(e){}}
    const expenses=state.diva.filter(x=>x.kind==='despesas').reduce((s,x)=>s+x.amount,0);
    result=`Registro adicionado: ${desc}.\n\nDIVA.Dia (demonstração)\nTarefas: ${state.diva.filter(x=>x.kind==='tarefas').length}\nAnotações: ${state.diva.filter(x=>x.kind==='anotacoes').length}\nDespesas registradas: ${currency(expenses)}`;
-   steps=['Validar informação','Registrar em memória','Consolidar Mar.IA Dia'];what='Registrou um dado e consolidou um resumo.';how='Usou um array de registros e cálculos por função.';risk='localStorage não é criptografado; não insira informações pessoais reais.';next='Registre uma tarefa e uma despesa; observe a atualização do Mar.IA Dia.';break;
+   steps=['Validar informação','Registrar em memória','Consolidar DIVA.Dia'];what='Registrou um dado e consolidou um resumo.';how='Usou um array de registros e cálculos por função.';risk='localStorage não é criptografado; não insira informações pessoais reais.';next='Registre uma tarefa e uma despesa; observe a atualização do DIVA.Dia.';break;
  }
  case 'comparador':{
    const budget=n('lab241-budget'),hours=n('lab241-hours');if(budget===null||hours===null||hours<1){setOutput('Informe parâmetros válidos.');return;}

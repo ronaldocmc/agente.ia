@@ -2421,7 +2421,7 @@
       },
       {
         "id": "s:assistente-pessoal",
-        "label": "Mar.IA — Assistente pessoal",
+        "label": "DIVA — Assistente pessoal",
         "kind": "estudo",
         "href": "estudos/assistente-pessoal.html",
         "cat": "Casos de estudo",
@@ -4811,6 +4811,14 @@
         "kind": "tecnologia",
         "href": "fichas/google-drive.html",
         "summary": "Armazenamento e compartilhamento de arquivos utilizados em automações autorizadas."
+      },
+      {
+        "id": "s:maria",
+        "label": "Mar.IA — Personal Intelligence System",
+        "kind": "estudo",
+        "href": "projetos/maria.html",
+        "cat": "Projetos integradores",
+        "summary": "Projeto integrador independente, arquitetura-alvo em desenvolvimento."
       }
     ],
     "edges": [
@@ -8208,6 +8216,11 @@
         "source": "t:n8n",
         "target": "t:google-drive",
         "relation": "pode integrar"
+      },
+      {
+        "source": "s:assistente-pessoal",
+        "target": "s:maria",
+        "relation": "referência experimental"
       }
     ],
     "version": "integrada-automacao",
@@ -9320,7 +9333,7 @@
       "type": "Segurança"
     },
     {
-      "title": "Mar.IA — Assistente pessoal inteligente",
+      "title": "DIVA — Assistente pessoal inteligente",
       "url": "estudos/assistente-pessoal.html",
       "type": "Aplicação"
     },
@@ -11044,6 +11057,16 @@
       "title": "Google Drive",
       "url": "fichas/google-drive.html",
       "type": "Tecnologia"
+    },
+    {
+      "title": "Mar.IA — Personal Intelligence System",
+      "url": "projetos/maria.html",
+      "type": "Projeto integrador"
+    },
+    {
+      "title": "DIVA — Pesquisa e Experimentação Científica",
+      "url": "estudos/diva-pesquisa.html",
+      "type": "Pesquisa"
     }
   ]
 }

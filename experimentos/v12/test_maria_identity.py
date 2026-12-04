@@ -1,31 +1,28 @@
 import json
 import unittest
 from pathlib import Path
-
 ROOT=Path(__file__).resolve().parents[2]
-
-class MariaIdentity(unittest.TestCase):
-    def test_visible_identity(self):
-        p=(ROOT/"estudos/assistente-pessoal.html").read_text(encoding="utf8")
-        self.assertIn("Mar.IA — Estudo de caso",p)
-        self.assertIn('id="identidade-maria"',p)
-        self.assertIn("Mar.IA Dia",p)
-        self.assertNotIn("Digital Intelligence for Virtual Assistance",p)
-        self.assertIn('id="diva-comparativo"',p)
-        self.assertIn("interativo/diva.html",p)
-        self.assertIn("Minha primeira Mar.IA",(ROOT/"interativo/diva.html").read_text(encoding="utf8"))
-    def test_contracts_unchanged(self):
+class SeparateProjects(unittest.TestCase):
+    def test_identities(self):
+        diva=(ROOT/"estudos/assistente-pessoal.html").read_text(encoding="utf8")
+        maria=(ROOT/"projetos/maria.html").read_text(encoding="utf8")
+        self.assertIn("DIVA — Estudo de caso",diva)
+        self.assertIn("DIVA.Dia",diva)
+        self.assertIn('id="diva-comparativo"',diva)
+        self.assertIn("Minha primeira DIVA",(ROOT/"interativo/diva.html").read_text(encoding="utf8"))
+        self.assertIn("Mar.IA — Personal Intelligence System",maria)
+        self.assertIn("diva-pesquisa.html",diva)
+        self.assertIn("projetos/maria.html",diva)
+    def test_contracts_and_menu(self):
         p=ROOT/"estudos/diva/implementacoes"
         for runtime in ("openclaw","hermes"):
             skill=(p/runtime/"skills/diva/SKILL.md").read_text(encoding="utf8")
             self.assertIn("name: diva",skill)
-            self.assertIn("Mar.IA",skill)
-        plugin=json.loads((p/"openclaw/plugin-diva/openclaw.plugin.json").read_text(encoding="utf8"))
-        self.assertEqual(plugin["id"],"diva-local")
-        self.assertIn("diva_local",(p/"openclaw/plugin-diva/index.ts").read_text(encoding="utf8"))
-        self.assertIn("DIVA_BRIDGE_SCRIPT",(p/"openclaw/plugin-diva/index.ts").read_text(encoding="utf8"))
-    def test_navigation(self):
+            self.assertIn("DIVA",skill)
+        self.assertEqual(json.loads((p/"openclaw/plugin-diva/openclaw.plugin.json").read_text(encoding="utf8"))["id"],"diva-local")
         nav=json.loads((ROOT/"knowledge/navigation.json").read_text(encoding="utf8"))
-        reg=json.loads((ROOT/"knowledge/registry.json").read_text(encoding="utf8"))
-        self.assertIn("Mar.IA",nav["labels"]["estudos/assistente-pessoal.html"])
-        self.assertTrue(any(x["url"]=="estudos/assistente-pessoal.html" and "Mar.IA" in x["title"] for x in reg["search"]))
+        group=next(g for g in nav["groups"] if g["label"]=="PROJETOS INTEGRADORES")
+        self.assertIn("projetos/maria.html",group["paths"])
+        self.assertNotIn("estudos/assistente-pessoal.html",group["paths"])
+        self.assertIn("DIVA",nav["labels"]["estudos/assistente-pessoal.html"])
+        self.assertTrue((ROOT/"estudos/diva/pesquisa/PROTOCOLO.md").is_file())
