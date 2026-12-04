@@ -72,4 +72,7 @@ Segunda rodada E01 [CI](https://github.com/ronaldocmc/agente.ia/actions/runs/472
 [CI 47246992925](https://github.com/ronaldocmc/agente.ia/actions/runs/47246992925): U job 144752677007, artefato 15794457551, 1 heartbeat, 2,222757191 s; M job 144752676280, artefato 15793332738, 4 heartbeats, 8,655140782 s; comparação job 144753802299, artefato 15793593437, equivalência exata, SHA256 e23892d4a687e509725e5d364a2334259e926840cc042936bb05453e2f5d10df. Ambas in_review, sem envio, sem LLM. Razão observada 3,89; apenas uma execução por condição e runners distintos. Não é comparação estatística nem validação de delegação autônoma. PR #28 integrado após 11 workflows aprovados.
 
 ## E02 — início da homologação
-[Plano dos adaptadores](E02_ADAPTADORES.md). Sonda A02 em CI; A03/A04 pendentes. Não misturar com resultados do n8n AI Agent geral.
+[Plano dos adaptadores](E02_ADAPTADORES.md). Sonda A02 aprovada 6/6; A03/A04 pendentes. Não misturar com resultados do n8n AI Agent geral.
+
+## Bancada comum
+[Protocolo](BANCADA_COMUM.md) e [corpus v1](CORPUS_COMUM_V1.json). 14 cenários, 3 repetições planejadas por condição, leitura e política. Baseline estruturado em CI. Não substitui corpus confirmatório de linguagem natural nem os experimentos anteriores.
