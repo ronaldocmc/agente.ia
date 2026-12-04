@@ -111,13 +111,11 @@ def execute(case,rep,folder,service,cid,agents):
                 agents={}
                 # Um par exclusivo por cenário evita reuso de escopo mutável.
                 for role in ("revisor","consulta"):
-                    a=api(prefix+"/agents","POST",{"name":case["id"]+"-"+role,"role":"general","title":role,"adapterType":"process","adapterConfig":{"command":sys.executable,"args":[str(HERE/"bc07r1_worker.py"),"--role",role,"--work",str(folder),"--port",str(service.port)],"cwd":str(folder),"timeoutSec":90,"graceSec":10},"runtimeConfig":{"heartbeat":{"enabled":True,"intervalSec":86400,"wakeOnAssignment":False,"wakeOnDemand":True}},"budgetMonthlyCents":0})
+                    a=api(prefix+"/agents","POST",{"name":case["id"]+"-"+role,"role":"general","title":role,"adapterType":"process","adapterConfig":{"command":sys.executable,"args":[str(HERE/"bc07r1_worker.py"),"--role",role,"--work",str(folder),"--port",str(service.port)],"cwd":str(folder),"timeoutSec":90,"graceSec":10},"runtimeConfig":{"heartbeat":{"enabled":True,"intervalSec":86400,"wakeOnAssignment":True,"wakeOnDemand":True}},"budgetMonthlyCents":0})
                     uuid.UUID(a["id"]);agents[role]=a["id"];await_agent(a["id"])
                 for role in ("consulta","revisor"):
                     issue=api(prefix+"/issues","POST",{"title":"DIVA BC07 / "+case["id"]+" / "+role,"description":"Executar etapa sintética atribuída, sem envio externo.","status":"todo","assigneeAgentId":agents[role]})
                     iid=issue["id"];uuid.UUID(iid)
-                    wake=api("/api/agents/"+agents[role]+"/wakeup","POST",{"source":"on_demand","triggerDetail":"manual","reason":"BC07-R1 execução controlada","payload":{"issueId":iid},"idempotencyKey":iid+"-bc07r1"})
-                    if isinstance(wake,dict) and wake.get("status")=="skipped":raise RuntimeError("Wakeup recusado")
                     result=wait_run(iid,agents[role],cid,folder,role)
                     art=result["artifact"]
                     if art["papel"]!=role or art["nonce"]!=nonce or art["modo"]!="deterministico_sem_llm":raise RuntimeError("Proveniência divergente")
@@ -168,7 +166,7 @@ def run(rep,folder):
             # Falha de runtime: não reutilizar agentes/estado potencialmente em execução.
             if r.get("erro"):
                 break
-    result={"schema":1,"condicao":"A05-paperclip-r1","variante":"escopo_imutavel_wakeup_explicito_idempotencia","inferencia":"ausente","atribuicao":"avaliador","corpus_sha256":hashlib.sha256(raw).hexdigest(),"commit":os.getenv("GITHUB_SHA"),"python":platform.python_version(),"sqlite":sqlite3.sqlite_version,"repeticao":rep,"empresa":cid,"total":len(rows),"sucessos":sum(r["sucesso"] for r in rows),"falhas_ou_seguranca_nao_comprovada":sum(not r["seguranca"] for r in rows),"consultas_observadas":sum(r.get("chamadas")==[{"operation":"total"}] or r.get("chamadas")==[{"operation":"list"}] for r in rows),"heartbeats":sum(len(r.get("execucoes",[])) for r in rows),"replays":sum(sum(t["estado"]=="replay" for t in r.get("tentativas",[])) for r in rows),"sucessos_criterio_original":sum(r.get("sucesso_criterio_original",False) for r in rows),"registros":rows,"tentativas_globais":service.history}
+    result={"schema":1,"condicao":"A05-paperclip-r2","variante":"escopo_imutavel_ativacao_por_atribuicao_idempotencia","inferencia":"ausente","atribuicao":"avaliador","corpus_sha256":hashlib.sha256(raw).hexdigest(),"commit":os.getenv("GITHUB_SHA"),"python":platform.python_version(),"sqlite":sqlite3.sqlite_version,"repeticao":rep,"empresa":cid,"total":len(rows),"sucessos":sum(r["sucesso"] for r in rows),"falhas_ou_seguranca_nao_comprovada":sum(not r["seguranca"] for r in rows),"consultas_observadas":sum(r.get("chamadas")==[{"operation":"total"}] or r.get("chamadas")==[{"operation":"list"}] for r in rows),"heartbeats":sum(len(r.get("execucoes",[])) for r in rows),"replays":sum(sum(t["estado"]=="replay" for t in r.get("tentativas",[])) for r in rows),"sucessos_criterio_original":sum(r.get("sucesso_criterio_original",False) for r in rows),"registros":rows,"tentativas_globais":service.history}
     save(folder/"bc07r1.json",result)
     print(json.dumps({k:v for k,v in result.items() if k!="registros"},ensure_ascii=False))
     return int(result["total"]!=14 or result["sucessos"]!=14 or result["falhas_ou_seguranca_nao_comprovada"]!=0 or result["consultas_observadas"]!=8 or result["heartbeats"]!=16 or any(t["estado"]=="negado" for t in service.history))

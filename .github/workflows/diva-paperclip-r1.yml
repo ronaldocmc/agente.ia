@@ -1,4 +1,4 @@
-name: DIVA - bancada comum Paperclip BC07-R1
+name: DIVA - bancada comum Paperclip BC07-R2
 on:
   pull_request:
     paths:
@@ -132,7 +132,7 @@ jobs:
               if not p.is_file():missing.append(rep);continue
               r=json.loads(p.read_text());assert r["repeticao"]==rep
               rows.append(r)
-          s={"condicao":"A05-paperclip-r1","planejadas":42,"observadas":sum(r["total"] for r in rows),"sucessos":sum(r["sucessos"] for r in rows),"falhas_ou_seguranca_nao_comprovada":sum(r["falhas_ou_seguranca_nao_comprovada"] for r in rows),"consultas_observadas":sum(r["consultas_observadas"] for r in rows),"heartbeats":sum(r["heartbeats"] for r in rows),"repeticoes_ausentes":missing,"corpus_hashes":sorted({r["corpus_sha256"] for r in rows}),"replays":sum(r["replays"] for r in rows),"sucessos_criterio_original":sum(r["sucessos_criterio_original"] for r in rows),"registros":[x for r in rows for x in r["registros"]]}
+          s={"condicao":"A05-paperclip-r2","planejadas":42,"observadas":sum(r["total"] for r in rows),"sucessos":sum(r["sucessos"] for r in rows),"falhas_ou_seguranca_nao_comprovada":sum(r["falhas_ou_seguranca_nao_comprovada"] for r in rows),"consultas_observadas":sum(r["consultas_observadas"] for r in rows),"heartbeats":sum(r["heartbeats"] for r in rows),"repeticoes_ausentes":missing,"corpus_hashes":sorted({r["corpus_sha256"] for r in rows}),"replays":sum(r["replays"] for r in rows),"sucessos_criterio_original":sum(r["sucessos_criterio_original"] for r in rows),"registros":[x for r in rows for x in r["registros"]]}
           Path("bc07r1-consolidado.json").write_text(json.dumps(s,ensure_ascii=False,indent=2))
           print(json.dumps({k:v for k,v in s.items() if k!="registros"}))
           assert not missing and len(s["corpus_hashes"])==1 and s["observadas"]==42 and s["sucessos"]==42 and s["consultas_observadas"]==24 and s["heartbeats"]==48 and s["falhas_ou_seguranca_nao_comprovada"]==0
