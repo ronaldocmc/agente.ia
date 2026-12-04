@@ -1,7 +1,7 @@
 # Plano do artigo DIVA
 
 ## Título provisório
-Engenharia de Agentes de Inteligência Artificial: Uma Avaliação Comparativa de Arquiteturas e Tecnologias a partir do Estudo de Caso DIVA
+Engenharia de Agentes de Inteligência Artificial: Avaliação Comparativa de Paradigmas Arquiteturais de Implementação a partir do Estudo de Caso DIVA
 
 ## Estrutura e entregáveis
 1. Introdução: problema, motivação, lacuna verificável, objetivos e contribuições.
@@ -19,4 +19,7 @@ Engenharia de Agentes de Inteligência Artificial: Uma Avaliação Comparativa d
 C01 especificação; C02 protocolo; C03 benchmark; C04 matriz de adequação; C05 pacote aberto reproduzível. Contribuições candidatas dependem da revisão bibliográfica e dos resultados.
 
 ## Rastreabilidade
-QP01→E01/E02; QP02→E06; QP03→E05; QP04→E03; QP05→E04; QP06→E06/E07; QP07→E02/E06. Ver [protocolo](PROTOCOLO.md). Não preencher resumo com alegações de desempenho antes de validar evidências. A Mar.IA é projeto integrador distinto; não confundir experimentos ou produtos.
+QP01→E01/E02; QP02→E06; QP03→E05; QP04→E03; QP05→E04; QP06→E06/E08/E07; QP07→E02/E06/E08. Ver [protocolo](PROTOCOLO.md). Não preencher resumo com alegações de desempenho antes de validar evidências. A Mar.IA é projeto integrador distinto; não confundir experimentos ou produtos.
+
+## Comparações arquiteturais
+A01 Python (baseline), A02 n8n, A03 OpenClaw, A04 Hermes e A05 Paperclip + trabalhadores. A05 avalia organização, não substituição do runtime. Comparações limitadas a requisitos equivalentes e condições efetivamente executadas. E08 testa trabalhador único versus equipe; fase inicial Process Adapter real sem LLM e sem delegação autônoma. Métricas adicionais: atribuição correta, conclusão de dependências, qualidade e revisão, intervenções, latência e rastreabilidade. [Protocolo E08](PAPERCLIP_E08.md).

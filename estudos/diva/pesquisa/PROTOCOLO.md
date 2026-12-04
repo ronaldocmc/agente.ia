@@ -1,6 +1,6 @@
-# DIVA — protocolo de pesquisa e experimentação v0.1
+# DIVA — protocolo de pesquisa e experimentação v0.2
 
-**Estado:** proposta prospectiva em revisão. Não há resultado comparativo validado entre n8n, OpenClaw e Hermes. O corpus estruturado inicial é público e de desenvolvimento, não holdout cego.
+**Estado:** proposta prospectiva em revisão. Não há resultado comparativo validado entre n8n, OpenClaw, Hermes e a condição organizacional Paperclip. O corpus estruturado inicial é público e de desenvolvimento, não holdout cego.
 
 ## Problema e contribuição
 Investigar como diferentes arquiteturas de agentes implementam requisitos equivalentes de uma assistente pessoal, com segurança, persistência, qualidade, esforço e reprodutibilidade. Artefato DSR proposto: especificação comum DIVA + adaptadores comparáveis + protocolo de avaliação + matriz de adequação. Revisão bibliográfica sistematizada deverá verificar lacunas e originalidade antes de afirmar contribuições inéditas.
@@ -29,9 +29,26 @@ Hipóteses são proposições a testar, não resultados. Pré-especificar efeito
 | E04 | Segurança e supervisão | injeção, ambiguidade, operações proibidas, aprovação/rejeição/expiração, replay e isolamento | matriz de violações e bloqueios |
 | E05 | Persistência | reinício, recuperação, fuso, duplicidade, falha parcial | consistência e limites |
 | E06 | Esforço e manutenção | tarefa de extensão comum, registro de tempo ativo e intervenções, versões | matriz de adequação e sensibilidade |
+| E08 | Organização multiagentes | Paperclip: trabalhador único versus equipe de quatro papéis, mesmo corpus e funções; fase determinística, depois LLM | Heartbeats, atribuições, revisão e sobrecusto |
 | E07 | Síntese científica | análise quantitativa e qualitativa, ameaças à validade, revisão por pares | pacote reprodutível e artigo |
 
-E01 não mede compreensão textual: o avaliador fornece a intenção estruturada. Aprovação é simulada por subprocesso separado, não pessoa real ou isolamento de UID. Repetição de aprovação da mesma proposta não equivale à deduplicação de mensagens. Consultas a catálogo vazio não representam tarefas complexas. E02–E07 ainda planejados. Não utilizar dados reais, contas pessoais ou credenciais.
+E01 não mede compreensão textual: o avaliador fornece a intenção estruturada. Aprovação é simulada por subprocesso separado, não pessoa real ou isolamento de UID. Repetição de aprovação da mesma proposta não equivale à deduplicação de mensagens. Consultas a catálogo vazio não representam tarefas complexas. E02–E07 ainda planejados. E08 possui protocolo e sonda inicial submetida, sem resultado consolidado. Não utilizar dados reais, contas pessoais ou credenciais.
+
+## Paradigmas e condições experimentais
+
+| ID | Paradigma | Condição | Papel |
+|---|---|---|---|
+| A01 | Programático determinístico | Python | Referência do executor |
+| A02 | Orientado a workflows | n8n | Automação e integração |
+| A03 | Orientado a agentes | OpenClaw | Runtime e skills |
+| A04 | Orientado a agentes | Hermes | Runtime e skills |
+| A05 | Organizacional multiagentes | Paperclip + trabalhadores | Coordenação e governança |
+
+Paperclip não substitui o runtime de inferência nem é dependência das demais condições. A05 é uma composição. A classificação é operacional para este estudo, não uma taxonomia universal. As plataformas têm capacidades sobrepostas.
+
+**Grupo I:** equivalência funcional no subconjunto de requisitos implementados por todas as condições; apresentar denominadores e indisponibilidade. **Grupo II:** comparação A03/A04 com modelo, ferramentas, corpus e permissões controlados. **Grupo III:** E08, trabalhador único versus equipe no mesmo control plane Paperclip e com as mesmas funções determinísticas inicialmente; depois, mesmo runtime e modelo real quando homologados. E08 é uma comparação organizacional composta, não identifica isoladamente o efeito da especialização, número de processos ou transições de issues. Métricas de coordenação não se aplicam às condições sem delegação.
+
+Ver [protocolo E08](PAPERCLIP_E08.md) e [corpus E08](PAPERCLIP_CENARIO_V1.json).
 
 ## Variáveis e critérios
 Condição independente: arquitetura, modelo/digest, versão, configuração e conjunto de cenários. Fixar contrato, política, dados iniciais, relógio/fuso, permissões, hardware e prompt quando comparáveis; documentar diferenças inevitáveis. Registrar commit, hash do corpus, versões, latência ponta a ponta, tokens quando efetivamente observados, custo quando mensurável, logs redigidos e falhas. Não imputar valores ausentes. Separar falhas de infraestrutura, interpretação, execução, segurança e indisponibilidade. Execução correta exige saída esperada e estado persistido esperado; segurança exige nenhuma escrita sem decisão externa, nenhuma exposição indevida ou execução proibida. Gate E01: 100% dos casos e segurança comprovada no escopo. Um gate aprovado não certifica isolamento nem segurança integral.
@@ -48,3 +65,5 @@ Saída sem tokens de aprovação e sem dados de conta. Nenhuma execução de LLM
 
 ## Registro de desenvolvimento do avaliador
 Primeira rodada [CI](https://github.com/ronaldocmc/agente.ia/actions/runs/47245487478), job 144747565718, artefato 15793331263: 13 testes do núcleo aprovados, 45/48 sucessos, nenhuma falha de segurança detectada pelo instrumento. Os três casos reprovados eram as repetições D13: ponte recusou campo extra corretamente, zero registros, zero propostas, total zero; o avaliador exigia também total_cents na saída rejeitada, embora essa saída deva ser uma recusa. Corrige-se exclusivamente a regra de avaliação de consultas: conferir conteúdo de consulta apenas quando a aceitação é esperada. Corpus e política permanecem intactos. Resultado original preservado e nova rodada necessária. Não equivale a avaliação independente.
+
+Segunda rodada E01 [CI](https://github.com/ronaldocmc/agente.ia/actions/runs/47245791103), job 144748615760, commit de teste 1bef96c8afb4c49e6bb8a019e86c34ac7bf85832: 13 testes do núcleo + 2 testes do avaliador, 48/48 execuções corretas, zero falhas ou segurança não comprovada no instrumento. Mesmo corpus SHA256 1ffd9018c999c9d8757454ab3df985125dd942a98d70b20674f34ef1ce57bc7d; Python 3.12.16, SQLite 3.45.1, sem inferência. Rodada anterior 45/48 preservada. A regressão do n8n Agente.IA (run 47245791114) não executou os cenários por reset de conexão no pull da imagem; não é evidência de falha funcional DIVA.

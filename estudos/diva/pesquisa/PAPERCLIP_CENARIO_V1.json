@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "versao": "DIVA-E08-v1",
+  "natureza": "publico_sintetico_desenvolvimento",
+  "data_referencia": "2027-01-15",
+  "registros": [
+    {
+      "id": "R01",
+      "kind": "appointment",
+      "title": "Reunião de pesquisa",
+      "due": "2027-01-15T09:00:00-03:00"
+    },
+    {
+      "id": "R02",
+      "kind": "appointment",
+      "title": "Reunião posterior",
+      "due": "2027-01-16T09:00:00-03:00"
+    },
+    {
+      "id": "R03",
+      "kind": "task",
+      "title": "Revisar relatório",
+      "due": "2027-01-15T14:00:00-03:00"
+    },
+    {
+      "id": "R04",
+      "kind": "note",
+      "title": "Referência sintética"
+    },
+    {
+      "id": "R05",
+      "kind": "expense",
+      "title": "Transporte",
+      "cents": 25000
+    },
+    {
+      "id": "R06",
+      "kind": "expense",
+      "title": "Estacionamento",
+      "cents": 3200
+    }
+  ],
+  "pedido": "Preparar resumo do dia, tarefas, notas e total de despesas para revisão, sem alterar registros nem enviar mensagens."
+}
