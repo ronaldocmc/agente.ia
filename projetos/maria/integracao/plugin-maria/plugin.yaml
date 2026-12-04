@@ -1,0 +1,5 @@
+name: maria-local
+version: 0.1.0
+manifest_version: 2
+api_version: 1
+description: Consultas sintéticas Mar.IA sem aprovação ou escrita
