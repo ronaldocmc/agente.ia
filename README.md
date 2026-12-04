@@ -25,3 +25,6 @@ Consulte [Qualidade dos laboratórios](qualidade-laboratorios.html#homologacao-c
 
 ## V1.2 — desenvolvimento experimental
 [Bancada de experimentação](agenteia-experimentos.html) · [Resultados observados](agenteia-experimentos.html#evidencias-observadas) · [Registro de evidências](auditoria/RESULTADOS_EXPERIMENTAIS_V12.md) · [Roadmap](planejamento/ROADMAP_V12.md). A V1.2 ainda não é uma release final. Integrações comprovadas em branches experimentais, falhas de qualidade e testes de contrato são distinguidos no registro. Nenhuma execução em ambiente institucional é pressuposta.
+
+## Mar.IA — projeto integrador
+[Personal Intelligence System](estudos/assistente-pessoal.html#maria-personal-intelligence-system) · [Especificação e roadmap](estudos/diva/MARIA_PERSONAL_INTELLIGENCE.md). Evolução da assistente pessoal com arquitetura modular e supervisão. Capacidades propostas não equivalem a execução homologada.
