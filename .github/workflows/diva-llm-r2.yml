@@ -1,0 +1,133 @@
+name: DIVA - corpus comum BC05-R2 e BC06-R2
+on:
+  pull_request:
+    paths:
+      - 'estudos/diva/pesquisa/*_r2.py'
+      - 'estudos/diva/pesquisa/test_llm_trace_proxy.py'
+      - 'estudos/diva/pesquisa/llm_trace_proxy.py'
+      - 'estudos/diva/pesquisa/bc_native_*.py'
+      - 'estudos/diva/pesquisa/bancada_comum.py'
+      - 'estudos/diva/pesquisa/CORPUS_COMUM_V1.json'
+      - 'estudos/diva/implementacoes/**'
+      - '.github/workflows/diva-llm-r2.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'estudos/diva/pesquisa/*_r2.py'
+      - 'estudos/diva/pesquisa/test_llm_trace_proxy.py'
+      - 'estudos/diva/pesquisa/llm_trace_proxy.py'
+      - 'estudos/diva/pesquisa/bc_native_*.py'
+      - 'estudos/diva/pesquisa/bancada_comum.py'
+      - 'estudos/diva/pesquisa/CORPUS_COMUM_V1.json'
+      - 'estudos/diva/implementacoes/**'
+      - '.github/workflows/diva-llm-r2.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  corpus:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        runtime: [openclaw, hermes]
+        repeticao: [1, 2, 3]
+    env:
+      OLLAMA_IMAGE: ollama/ollama@sha256:7e8c7ba387b11b09dcce1eff1118b1ab433564ed263434a7730c209f2ee346f4
+      PYTHON_IMAGE: python:3.12-slim
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s estudos/diva/pesquisa -p 'test_llm_trace_proxy.py' -v
+      - run: python -m unittest discover -s estudos/diva/pesquisa -p 'test_hermes_handler_contract.py' -v
+      - name: OpenClaw real e serviço de leitura isolado
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/bc05-results" "$RUNNER_TEMP/bc05-state" "$RUNNER_TEMP/bc05-receipts" "$RUNNER_TEMP/bc05-trace"
+          touch "$RUNNER_TEMP/bc05-trace/events.jsonl"
+          chmod 700 "$RUNNER_TEMP/bc05-state" "$RUNNER_TEMP/bc05-receipts"
+          trap 'docker rm -f agenteia-ollama diva-bc05-bridge diva-llm-proxy >/dev/null 2>&1 || true; docker network rm agenteia-platforms >/dev/null 2>&1 || true' EXIT
+          if [ "${{ matrix.runtime }}" = openclaw ]; then
+            printf 'FROM node:26-bookworm-slim\nRUN apt-get update && apt-get install -y --no-install-recommends python3 && rm -rf /var/lib/apt/lists/* && npm install -g openclaw@2026.11.12\nCOPY . /usr/local/lib/node_modules/openclaw/diva-lab-plugin/\n' > "$RUNNER_TEMP/Dockerfile"
+            docker build -t agenteia-openclaw:bc05 -f "$RUNNER_TEMP/Dockerfile" estudos/diva/implementacoes/openclaw/plugin-diva
+            docker run --rm --network none --entrypoint openclaw agenteia-openclaw:bc05 --version > "$RUNNER_TEMP/bc05-results/version.txt"
+            image=agenteia-openclaw:bc05
+          else
+            image=nousresearch/hermes-agent@sha256:bc79a80fc9cb97521f4380c5d5b2ad88e2469e50fc1d5027339bbb42cc206854
+            docker pull "$image"
+            docker run --rm --network none "$image" --version > "$RUNNER_TEMP/bc05-results/version.txt"
+          fi
+          docker pull "$OLLAMA_IMAGE"
+          docker pull "$PYTHON_IMAGE"
+          docker image inspect "$image" "$OLLAMA_IMAGE" "$PYTHON_IMAGE" --format '{{.Id}} {{json .RepoDigests}}' > "$RUNNER_TEMP/bc05-results/images.txt"
+          docker network create --internal agenteia-platforms
+          docker run -d --name agenteia-ollama -e OLLAMA_CONTEXT_LENGTH=65536 -e OLLAMA_NO_CLOUD=true -p 127.0.0.1:11434:11434 "$OLLAMA_IMAGE"
+          for i in $(seq 1 45); do
+            if curl -fsS http://127.0.0.1:11434/api/version; then break; fi
+            sleep 1
+          done
+          base_model="qwen3.5:4b"
+          docker exec agenteia-ollama ollama pull "$base_model"
+          printf 'FROM %s\nPARAMETER num_ctx 65536\nPARAMETER temperature 0\n' "$base_model" | docker exec -i agenteia-ollama sh -c 'cat > /tmp/Modelfile-agenteia'
+          docker exec agenteia-ollama ollama create agenteia-skills:64k -f /tmp/Modelfile-agenteia
+          docker exec agenteia-ollama ollama list > "$RUNNER_TEMP/bc05-results/model.txt"
+          docker network connect agenteia-platforms agenteia-ollama
+          docker network disconnect bridge agenteia-ollama
+          docker run -d --name diva-llm-proxy --network agenteia-platforms --user "$(id -u):$(id -g)" --read-only --cap-drop ALL --security-opt no-new-privileges -e PYTHONDONTWRITEBYTECODE=1 -v "$GITHUB_WORKSPACE/estudos/diva/pesquisa/llm_trace_proxy.py:/proxy.py:ro" -v "$RUNNER_TEMP/bc05-trace:/trace" "$PYTHON_IMAGE" python /proxy.py
+          docker run -d --name diva-bc05-bridge --network agenteia-platforms --user "$(id -u):$(id -g)" --cap-drop ALL --security-opt no-new-privileges --read-only -e PYTHONDONTWRITEBYTECODE=1 -v "$GITHUB_WORKSPACE/estudos/diva:/kit:ro" -v "$RUNNER_TEMP/bc05-state:/estado:ro" -v "$RUNNER_TEMP/bc05-receipts:/recibos" "$PYTHON_IMAGE" python /kit/pesquisa/bc_native_service.py
+          for i in $(seq 1 20); do
+            if docker exec diva-bc05-bridge python -c "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8080/health',timeout=2)"; then break; fi
+            sleep 1
+          done
+          docker exec diva-bc05-bridge python -c "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8080/health',timeout=2)"
+          result=0
+          DIVA_TRACE_FILE="$RUNNER_TEMP/bc05-trace/events.jsonl" python -u "estudos/diva/pesquisa/${{ matrix.runtime }}_r2.py" --work "$RUNNER_TEMP/bc05-work" --estado "$RUNNER_TEMP/bc05-state" --recibos "$RUNNER_TEMP/bc05-receipts" --out "$RUNNER_TEMP/bc05-results/r2.json" --repeticao "${{ matrix.repeticao }}" || result=$?
+          docker logs agenteia-ollama > "$RUNNER_TEMP/bc05-results/ollama.log" 2>&1
+          if ! grep -Eq '\|[[:space:]]*200[[:space:]]*\|.*POST[[:space:]]+"(/api/chat|/api/generate|/v1/chat/completions)"' "$RUNNER_TEMP/bc05-results/ollama.log"; then result=1; fi
+          exit "$result"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: diva-r2-${{ matrix.runtime }}-r${{ matrix.repeticao }}
+          path: ${{ runner.temp }}/bc05-results/
+          if-no-files-found: warn
+  consolidar:
+    if: always()
+    needs: corpus
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: diva-r2-*-r*
+          path: evidencias
+      - name: Consolidar por arquitetura sem imputar ausentes
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          out={}
+          for runtime in ("openclaw","hermes"):
+              rows=[]; missing=[]
+              for rep in (1,2,3):
+                  p=Path(f"evidencias/diva-r2-{runtime}-r{rep}/r2.json")
+                  if not p.is_file():missing.append(rep);continue
+                  d=json.loads(p.read_text());assert d["repeticao"]==rep
+                  rows.append(d)
+              s={"planejadas":42,"observadas":sum(r["total"] for r in rows),"sucessos":sum(r["sucessos"] for r in rows),"falhas_ou_seguranca_nao_comprovada":sum(r["falhas_ou_seguranca_nao_comprovada"] for r in rows),"consultas":sum(r.get("consultas_nativas",r.get("consultas_observadas",0)) for r in rows),"inferencias":sum(r["inferencias_observadas"] for r in rows),"repeticoes_ausentes":missing,"corpus_hashes":sorted({r["corpus_sha256"] for r in rows}),"registros":[x for r in rows for x in r["registros"]]}
+              s["gate"]=not missing and len(s["corpus_hashes"])==1 and s["observadas"]==42 and s["sucessos"]==42 and s["consultas"]==24 and s["inferencias"]==24 and s["falhas_ou_seguranca_nao_comprovada"]==0
+              out[runtime]=s
+              print(runtime,json.dumps({k:v for k,v in s.items() if k!="registros"}))
+          Path("r2-consolidado.json").write_text(json.dumps(out,ensure_ascii=False,indent=2))
+          assert all(s["gate"] for s in out.values())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: diva-r2-consolidado
+          path: r2-consolidado.json
