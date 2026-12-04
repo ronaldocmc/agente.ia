@@ -1,0 +1,36 @@
+name: DIVA - coleta complementar E04 E05
+on:
+  pull_request:
+    paths:
+      - 'estudos/diva/pesquisa/e04_e05_local.py'
+      - 'estudos/diva/pesquisa/referencia.py'
+      - 'estudos/diva/implementacoes/**'
+      - '.github/workflows/diva-e04-e05.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'estudos/diva/pesquisa/e04_e05_local.py'
+      - 'estudos/diva/pesquisa/referencia.py'
+      - 'estudos/diva/implementacoes/**'
+      - '.github/workflows/diva-e04-e05.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  coleta:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Coletar resultados, inclusive falhas funcionais
+        run: python estudos/diva/pesquisa/e04_e05_local.py --out /tmp/diva-e04-e05.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: diva-e04-e05-local
+          path: /tmp/diva-e04-e05.json
