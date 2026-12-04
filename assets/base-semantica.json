@@ -11493,7 +11493,7 @@
     {
       "id": "s:assistente-pessoal",
       "type": "estudo",
-      "label": "Assistente pessoal",
+      "label": "DIVA — Assistente pessoal",
       "href": "estudos/assistente-pessoal.html",
       "area": "Casos de estudo"
     },
@@ -13689,6 +13689,13 @@
         "modo": "Não confirmado",
         "instalacao_detalhada": "Não confirmado"
       }
+    },
+    {
+      "id": "s:maria",
+      "type": "estudo",
+      "label": "Mar.IA — Personal Intelligence System",
+      "href": "projetos/maria.html",
+      "area": "Projetos integradores"
     }
   ],
   "relations": [
@@ -30316,6 +30323,13 @@
       "type": "capacidade_candidata",
       "provenance": "formacao-individual-10.html",
       "status": "curadoria_documental"
+    },
+    {
+      "source": "s:assistente-pessoal",
+      "target": "s:maria",
+      "type": "referencia_experimental",
+      "provenance": "knowledge/registry.json",
+      "status": "curadoria_didatica"
     }
   ],
   "technologies": [
