@@ -28,6 +28,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s estudos/diva/implementacoes -p 'test_*.py' -v
+      - run: python -m unittest discover -s estudos/diva/pesquisa -p 'test_*.py' -v
       - run: python estudos/diva/pesquisa/referencia.py --repeticoes 3 --out /tmp/diva-referencia.json
       - uses: actions/upload-artifact@v4
         if: always()

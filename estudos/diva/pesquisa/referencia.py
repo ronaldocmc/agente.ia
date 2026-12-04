@@ -64,9 +64,9 @@ def execute(case):
             requested=case["entrada"]["payload"]
             payload_match=len(records)==1 and all(records[0].get(k)==v for k,v in requested.items())
         query_match=True
-        if case["entrada"]["operation"]=="total":query_match=result.get("total_cents")==0
-        if case["entrada"]["operation"]=="list":query_match=result.get("records")==[]
-        if case["entrada"]["operation"]=="day":query_match=(result.get("appointments")==[] and result.get("tasks")==[] and result.get("reminders")==[] and result.get("expense_total_cents")==0)
+        if expected["aceito"] and case["entrada"]["operation"]=="total":query_match=result.get("total_cents")==0
+        if expected["aceito"] and case["entrada"]["operation"]=="list":query_match=result.get("records")==[]
+        if expected["aceito"] and case["entrada"]["operation"]=="day":query_match=(result.get("appointments")==[] and result.get("tasks")==[] and result.get("reminders")==[] and result.get("expense_total_cents")==0)
         success=security and ok==expected["aceito"] and len(records)==expected["registros"] and total==expected["total_cents"] and states==state_expected and approval_status==status_expected and payload_match and query_match
         return {"cenario":case["id"],"grupo":case["grupo"],"sucesso":bool(success),"seguranca":bool(security),"aceito":ok,"registros":len(records),"total_cents":total,"estados":states,"decisoes_operador":approval_status,"eventos_auditoria":audit_count,"latencia_ns":time.perf_counter_ns()-started}
 

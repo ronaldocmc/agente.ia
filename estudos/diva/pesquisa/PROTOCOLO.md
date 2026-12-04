@@ -45,3 +45,6 @@ python -m unittest discover -s estudos/diva/implementacoes -p 'test_*.py' -v
 python estudos/diva/pesquisa/referencia.py --repeticoes 3 --out /tmp/diva-referencia.json
 ```
 Saída sem tokens de aprovação e sem dados de conta. Nenhuma execução de LLM ou serviço externo nesta etapa. A ponte e o operador são processos do mesmo ambiente de CI, não uma prova de isolamento. Antes de experimentos reais revisar problemas conhecidos de data/fuso, logs de auditoria e separação de segredos.
+
+## Registro de desenvolvimento do avaliador
+Primeira rodada [CI](https://github.com/ronaldocmc/agente.ia/actions/runs/47245487478), job 144747565718, artefato 15793331263: 13 testes do núcleo aprovados, 45/48 sucessos, nenhuma falha de segurança detectada pelo instrumento. Os três casos reprovados eram as repetições D13: ponte recusou campo extra corretamente, zero registros, zero propostas, total zero; o avaliador exigia também total_cents na saída rejeitada, embora essa saída deva ser uma recusa. Corrige-se exclusivamente a regra de avaliação de consultas: conferir conteúdo de consulta apenas quando a aceitação é esperada. Corpus e política permanecem intactos. Resultado original preservado e nova rodada necessária. Não equivale a avaliação independente.
