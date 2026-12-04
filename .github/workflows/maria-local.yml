@@ -16,6 +16,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s projetos/maria -p 'test_core.py' -v
+      - run: python -m unittest discover -s projetos/maria/integracao -p 'test_*.py' -v
       - run: python projetos/maria/demo.py > maria-jornada.json
       - uses: actions/upload-artifact@v4
         with:
