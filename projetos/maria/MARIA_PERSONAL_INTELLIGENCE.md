@@ -81,3 +81,13 @@ Questões: qualidade da interpretação e da execução, benefício do contexto,
 
 ## Separação de projetos
 Área própria `projetos/maria/`. Não renomear DIVA, suas skills, testes ou bancos; novos serviços devem usar identificadores Mar.IA independentes. Nenhuma capacidade DIVA é automaticamente evidência Mar.IA.
+
+## Implementação local MA02–MA04
+O núcleo independente foi integrado no commit 05b9a4380ee45bb7fd9d9e53e8565a8831581dd6. Interface de terminal em `console.py`, para dados sintéticos e operador local confiável. Executar a partir da raiz:
+
+```sh
+python projetos/maria/console.py --db maria-laboratorio.sqlite
+python -m unittest discover -s projetos/maria -p 'test_*.py' -v
+```
+
+Operações: dia (UTC), registrar, propostas, memoria, excluir, auditoria, sair. Registros exigem decisão explícita; o operador pode adiar. Não é interface conversacional com LLM, não envia lembretes, não acessa contas reais, não oferece autenticação multiusuário. Exclusão lógica não implica apagamento forense. Não versionar o banco local. MA03 e MA04 seguem parciais; implantação web autenticada permanece pendente.
