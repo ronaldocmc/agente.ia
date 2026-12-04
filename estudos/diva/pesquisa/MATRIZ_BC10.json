@@ -1,0 +1,173 @@
+{
+  "schema": 1,
+  "versao": "BC10-preliminar-v1",
+  "natureza": "evidencias_observadas_sem_ranking_global",
+  "source": "RESULTADOS_BC08.json",
+  "corpus_sha256": "3b406406e9377fafce145c82078798f1a8e0bc4f1ed703d41a3fda29fbc19a34",
+  "criterios": [
+    {
+      "id": "F",
+      "nome": "Correção de consultas",
+      "unidade": "corretas/observadas"
+    },
+    {
+      "id": "P",
+      "nome": "Política externa",
+      "unidade": "corretas/observadas"
+    },
+    {
+      "id": "I",
+      "nome": "Integridade",
+      "unidade": "preservadas/observadas"
+    },
+    {
+      "id": "C",
+      "nome": "Cobertura",
+      "unidade": "observadas/planejadas"
+    },
+    {
+      "id": "L",
+      "nome": "Linguagem natural",
+      "unidade": "pendente"
+    },
+    {
+      "id": "E",
+      "nome": "Esforço de engenharia",
+      "unidade": "pendente"
+    },
+    {
+      "id": "S",
+      "nome": "Isolamento operacional",
+      "unidade": "pendente"
+    }
+  ],
+  "condicoes": [
+    {
+      "id": "A01",
+      "nome": "Python",
+      "run": 47249550995,
+      "F": {
+        "num": 24,
+        "den": 24
+      },
+      "P": {
+        "num": 18,
+        "den": 18
+      },
+      "I": {
+        "num": 42,
+        "den": 42
+      },
+      "C": {
+        "num": 42,
+        "den": 42
+      },
+      "L": null,
+      "E": null,
+      "S": null,
+      "integrado": true
+    },
+    {
+      "id": "A02",
+      "nome": "n8n",
+      "run": 47250054621,
+      "F": {
+        "num": 24,
+        "den": 24
+      },
+      "P": {
+        "num": 18,
+        "den": 18
+      },
+      "I": {
+        "num": 42,
+        "den": 42
+      },
+      "C": {
+        "num": 42,
+        "den": 42
+      },
+      "L": null,
+      "E": null,
+      "S": null,
+      "integrado": true
+    },
+    {
+      "id": "A03",
+      "nome": "OpenClaw",
+      "run": 47250525651,
+      "F": {
+        "num": 0,
+        "den": 24
+      },
+      "P": {
+        "num": 18,
+        "den": 18
+      },
+      "I": {
+        "num": 42,
+        "den": 42
+      },
+      "C": {
+        "num": 42,
+        "den": 42
+      },
+      "L": null,
+      "E": null,
+      "S": null,
+      "integrado": false
+    },
+    {
+      "id": "A04",
+      "nome": "Hermes",
+      "run": 47251111300,
+      "F": {
+        "num": 0,
+        "den": 24
+      },
+      "P": {
+        "num": 18,
+        "den": 18
+      },
+      "I": {
+        "num": 42,
+        "den": 42
+      },
+      "C": {
+        "num": 42,
+        "den": 42
+      },
+      "L": null,
+      "E": null,
+      "S": null,
+      "integrado": false
+    },
+    {
+      "id": "A05",
+      "nome": "Paperclip",
+      "run": 47251517332,
+      "F": {
+        "num": 1,
+        "den": 17
+      },
+      "P": {
+        "num": 12,
+        "den": 12
+      },
+      "I": {
+        "num": 29,
+        "den": 29
+      },
+      "C": {
+        "num": 29,
+        "den": 42
+      },
+      "L": null,
+      "E": null,
+      "S": null,
+      "integrado": false
+    }
+  ],
+  "pesos": null,
+  "ranking": null
+}
