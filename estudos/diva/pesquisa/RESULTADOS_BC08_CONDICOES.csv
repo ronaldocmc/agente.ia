@@ -1,0 +1,6 @@
+"condicao","planejadas","observadas","corretas","consultas_observadas","consultas_corretas","politica_observada","politica_correta","recibo_unico","inferencias","heartbeats","integridade","falhas_ou_seguranca_nao_comprovada","mediana_consultas_s","escopo_latencia","run","artifact","sha256"
+"A01","42","42","42","24","24","18","18","24",,,"42","0","0.000223135","Consulta interna; exclui preparação","47249550995","15797145850","e1aa267f89dd807a49a404c518d255533563865393622cf0bf3f7f620fff42fd"
+"A02","42","42","42","24","24","18","18","24",,,"42","0","6.6930035305","Importação, startup CLI e execução","47250054621","15799430677","41ea5f29e3c0da696af95e655840c2e2746e7f8754708bb1d128656a06744804"
+"A03","42","42","18","24","0","18","18","0","24",,"42","24","30.769098417","Container e inferência; exclui preparação","47250525651","15802580375","8616912dd42d03161bfc2e67e7801deb16f989dc10759de4bd11a3a445c89314"
+"A04","42","42","18","24","0","18","18","0","24",,"42","24","26.599299617","CLI e inferência; exclui habilitação","47251111300","15802846121","928f74a82721f865d69c7013e0aef302a60878eb8e54e61d1888f038f85ed3e4"
+"A05","42","29","13","17","1","12","12","1",,"33","29","16","4.317097067","Issues, heartbeats e revisão; exclui provisionamento","47251517332","15803176441","131a5d2aaa1e27d6c5f4425f5507f6c0ef57e881987aa5cea468e063b307aac8"

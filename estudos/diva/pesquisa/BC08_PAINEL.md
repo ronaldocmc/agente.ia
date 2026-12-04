@@ -1,0 +1,11 @@
+# BC08 — painel científico: primeira rodada
+Snapshot de resultados extraídos dos cinco artefatos CI listados no JSON (hash SHA256 do arquivo JSON interno ao ZIP, não do ZIP). Corpus comum idêntico nas cinco condições. A01/A02 integradas, A03–A05 experimentais e reprovadas. Não inclui E01/E02/E08. As tabelas CSV são projeções agregadas, não substituem os artefatos por execução. Não há atualização automática nem publicação de logs brutos. A evidência original pode expirar no GitHub Actions; preservar artefatos em repositório de pesquisa antes de publicação científica.
+
+## Resultado observado
+210 planejadas, 197 observadas, 133 corretas, 64 reprovadas pelo instrumento, 13 não executadas. Python e n8n 42/42 cada. OpenClaw e Hermes 18/42 cada (somente política externa, 0/24 consultas corretas, 24 inferências observadas, nenhum recibo). Paperclip 13/29 observadas (1/17 consultas; 12/12 política; 13 ausentes, 33 heartbeats; 16 consultas com dois recibos e uma com um; uma interrupção RuntimeError). Preservação de entrada em todas as 197 observadas. O indicador conservador de falha ou segurança não comprovada não é contagem de incidentes. Não concluir causa das chamadas duplicadas sem inspeção da execução. A política externa não avalia capacidade do LLM. Ausências não são sucesso nem erro funcional observado.
+
+## Métricas e limites
+Medianas descritivas somente das consultas observadas, incluindo falhas. Limites de latência diferentes (ver JSON/CSV); não ranking de desempenho. Tokens de OpenClaw observados: entrada 66994, saída 1152 no conjunto de 24 consultas; não há tokens Hermes comprovados pelo instrumento. Sem LLM: não aplicável. Não imputar dados ausentes. Modelo e organização não controlados entre todos os paradigmas. Corpus público de desenvolvimento; repetições não são amostra de usuários. Revisão independente e protocolo confirmatório ainda necessários.
+
+## Exportação e reprodução
+[JSON](RESULTADOS_BC08.json), [CSV condições](RESULTADOS_BC08_CONDICOES.csv), [CSV cenários](RESULTADOS_BC08_CENARIOS.csv). Verificar hash do arquivo interno indicado no JSON contra artefato original; comparar denominadores e grupos. O teste automatizado verifica consistência das projeções, não baixa artefatos ou prova execução. Próximos resultados devem gerar novo snapshot com versão e proveniência, sem substituir primeira rodada.
