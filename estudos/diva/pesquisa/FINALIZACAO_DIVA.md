@@ -9,8 +9,8 @@ Não substituir evidências negativas por novas tentativas. CI reprovada não au
 | BC06 | reprovado | 18/42, 0/24 consultas; PR34 |
 | BC07 | reprovado | 13/29, 13 ausentes; PR35 |
 | BC08 | integrado | snapshot BC08, PR36 |
-| BC09 | corpus dev submetido | CI estrutural, dupla anotação e avaliação real pendentes |
-| BC10 | matriz preliminar submetida | métricas incompletas; nenhuma classificação global |
+| BC09 | corpus dev integrado | CI estrutural, dupla anotação e avaliação real pendentes |
+| BC10 | matriz preliminar integrada | métricas incompletas; nenhuma classificação global |
 
 ## Intervenções prioritárias
 BC05-R1: extrair trace original com toolSummary/terminalReceipt e logs do plugin (evitar expor dados sensíveis); verificar se schema da ferramenta aparece ao modelo, testar consulta única em fixture não vazia com serviço externo, comparar com sonda E02 que funcionou. Instrumentar saída e chamada sem mudar gabarito. Não atribuir a falha ao modelo sem comprovação.
@@ -21,3 +21,6 @@ BC10/E06/E07: preencher esforço, persistência, segurança e adequação, anál
 
 ## Critério final
 Implementações reproduzíveis, resultados positivos e negativos arquivados com versões, corpus e instrumentos; experimentos conclusivos no escopo definido; problemas remanescentes explicitados; publicação da documentação via GitHub Pages e pacote científico. Nenhuma aprovação automática por mera existência de código. Não usar dados reais antes de segurança operacional.
+
+## Fechamento da versão experimental
+PR37 integrado e GitHub Pages confirmado. [Manuscrito preliminar](MANUSCRITO_PRELIMINAR.md), [reprodução](REPRODUCAO.md), [experimentos complementares](E04_E05_E06.md). R1 Paperclip reprovada (47323771643); R2 submetida. Diagnóstico BC05/BC06 em CI (47324025131). Não confundir fechamento documental com homologação integral ou conclusão do artigo.
