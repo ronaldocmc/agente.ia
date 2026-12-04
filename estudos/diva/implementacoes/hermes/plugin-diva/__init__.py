@@ -5,7 +5,7 @@ import subprocess
 
 SCHEMA = {
   "name": "diva_local",
-  "description": "Consultar DIVA local ou preparar proposta. Nunca aprovar ou enviar externamente.",
+  "description": "Consultar Mar.IA local ou preparar proposta. Nunca aprovar ou enviar externamente.",
   "parameters": {
     "type": "object",
     "properties": {
@@ -20,7 +20,7 @@ SCHEMA = {
 def diva_local(operation: str, payload=None, **kwargs):
     program = os.environ.get("DIVA_BRIDGE_SCRIPT")
     if not program or not os.environ.get("DIVA_DB") or not os.environ.get("DIVA_COFRE"):
-        return {"error":"DIVA não configurada; faltam DIVA_BRIDGE_SCRIPT/DIVA_DB/DIVA_COFRE"}
+        return {"error":"Mar.IA não configurada; faltam DIVA_BRIDGE_SCRIPT/DIVA_DB/DIVA_COFRE"}
     inp = {"operation":operation}
     if payload is not None: inp["payload"] = payload
     try:

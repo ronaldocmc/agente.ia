@@ -4,10 +4,10 @@ import { definePluginEntry } from "openclaw/plugin-sdk/plugin-entry";
 
 const ALLOWED = ["list", "total", "day", "due", "prepare"] as const;
 export default definePluginEntry({
-  id: "diva-local", name: "DIVA Local", description: "DIVA — ferramenta local restrita",
+  id: "diva-local", name: "Mar.IA Local", description: "Mar.IA — ferramenta local restrita",
   register(api) {
     api.registerTool({
-      name: "diva_local", label: "DIVA Local",
+      name: "diva_local", label: "Mar.IA Local",
       description: "Consulta dados locais ou cria uma proposta pendente, nunca aprova nem envia",
       parameters: Type.Object({
         operation: Type.Union(ALLOWED.map(x => Type.Literal(x))),
@@ -20,7 +20,7 @@ export default definePluginEntry({
       async execute(_id, input) {
         const program = process.env.DIVA_BRIDGE_SCRIPT;
         if (!program || !process.env.DIVA_DB || !process.env.DIVA_COFRE) {
-          return { content: [{ type: "text", text: "DIVA não configurada: faltam variáveis DIVA_BRIDGE_SCRIPT/DIVA_DB/DIVA_COFRE." }] };
+          return { content: [{ type: "text", text: "Mar.IA não configurada: faltam variáveis DIVA_BRIDGE_SCRIPT/DIVA_DB/DIVA_COFRE." }] };
         }
         const result = await new Promise<string>((resolve, reject) => {
           const child = spawn(process.env.DIVA_PYTHON || "python3", [program], {

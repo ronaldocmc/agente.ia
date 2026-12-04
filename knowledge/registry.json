@@ -2421,7 +2421,7 @@
       },
       {
         "id": "s:assistente-pessoal",
-        "label": "Assistente pessoal",
+        "label": "Mar.IA — Assistente pessoal",
         "kind": "estudo",
         "href": "estudos/assistente-pessoal.html",
         "cat": "Casos de estudo",
@@ -9320,7 +9320,7 @@
       "type": "Segurança"
     },
     {
-      "title": "Assistente pessoal inteligente",
+      "title": "Mar.IA — Assistente pessoal inteligente",
       "url": "estudos/assistente-pessoal.html",
       "type": "Aplicação"
     },
