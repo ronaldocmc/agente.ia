@@ -1,0 +1,36 @@
+name: DIVA - pesquisa e referencia experimental
+on:
+  pull_request:
+    paths:
+      - 'estudos/diva/**'
+      - 'estudos/diva-pesquisa.html'
+      - 'estudos/assistente-pessoal.html'
+      - '.github/workflows/diva-pesquisa.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'estudos/diva/**'
+      - 'estudos/diva-pesquisa.html'
+      - 'estudos/assistente-pessoal.html'
+      - '.github/workflows/diva-pesquisa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  referencia:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s estudos/diva/implementacoes -p 'test_*.py' -v
+      - run: python estudos/diva/pesquisa/referencia.py --repeticoes 3 --out /tmp/diva-referencia.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: diva-referencia-v1
+          path: /tmp/diva-referencia.json
