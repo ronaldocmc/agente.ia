@@ -1,0 +1,65 @@
+name: DIVA - bancada comum n8n BC04
+on:
+  pull_request:
+    paths:
+      - 'estudos/diva/pesquisa/n8n_comum*.py'
+      - 'estudos/diva/pesquisa/test_n8n_comum.py'
+      - 'estudos/diva/pesquisa/n8n_e02.py'
+      - 'estudos/diva/pesquisa/bancada_comum.py'
+      - 'estudos/diva/pesquisa/CORPUS_COMUM_V1.json'
+      - 'estudos/diva/implementacoes/**'
+      - '.github/workflows/diva-n8n-comum.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'estudos/diva/pesquisa/n8n_comum*.py'
+      - 'estudos/diva/pesquisa/test_n8n_comum.py'
+      - 'estudos/diva/pesquisa/n8n_e02.py'
+      - 'estudos/diva/pesquisa/bancada_comum.py'
+      - 'estudos/diva/pesquisa/CORPUS_COMUM_V1.json'
+      - 'estudos/diva/implementacoes/**'
+      - '.github/workflows/diva-n8n-comum.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  n8n:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      N8N_IMAGE: docker.n8n.io/n8nio/n8n@sha256:9a83f64039070a846723cdf7d95b85db9ad1e6fadb38cad1ca12eceb04e04f33
+      PYTHON_IMAGE: python:3.12-slim
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s estudos/diva/pesquisa -p 'test_n8n_comum.py' -v
+      - name: n8n real e ponte isolada de laboratório
+        shell: bash
+        run: |
+          set -euo pipefail
+          trap 'docker rm -f diva-e02-bridge >/dev/null 2>&1 || true; docker network rm diva-e02-internal >/dev/null 2>&1 || true; docker volume rm diva-e02-n8n >/dev/null 2>&1 || true' EXIT
+          mkdir -p "$RUNNER_TEMP/diva-e02-results" "$RUNNER_TEMP/diva-e02-state" "$RUNNER_TEMP/diva-e02-receipts"
+          chmod 700 "$RUNNER_TEMP/diva-e02-state" "$RUNNER_TEMP/diva-e02-receipts"
+          docker pull "$N8N_IMAGE"
+          docker pull "$PYTHON_IMAGE"
+          docker image inspect "$N8N_IMAGE" "$PYTHON_IMAGE" --format '{{json .RepoDigests}}' > "$RUNNER_TEMP/diva-e02-results/images.txt"
+          docker run --rm --network none "$N8N_IMAGE" --version > "$RUNNER_TEMP/diva-e02-results/n8n-version.txt"
+          docker network create --internal diva-e02-internal
+          docker volume create diva-e02-n8n
+          docker run -d --name diva-e02-bridge --network diva-e02-internal --user "$(id -u):$(id -g)" --cap-drop ALL --security-opt no-new-privileges --read-only -e PYTHONDONTWRITEBYTECODE=1 -v "$GITHUB_WORKSPACE/estudos/diva:/kit:ro" -v "$RUNNER_TEMP/diva-e02-state:/estado:ro" -v "$RUNNER_TEMP/diva-e02-receipts:/recibos" "$PYTHON_IMAGE" python /kit/pesquisa/n8n_comum_bridge.py
+          for i in $(seq 1 20); do
+            if docker exec diva-e02-bridge python -c "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8080/health',timeout=2)" ; then break; fi
+            sleep 1
+          done
+          docker exec diva-e02-bridge python -c "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8080/health',timeout=2)"
+          python estudos/diva/pesquisa/n8n_comum.py --fixtures "$RUNNER_TEMP/diva-e02-fixtures" --estado "$RUNNER_TEMP/diva-e02-state" --recibos "$RUNNER_TEMP/diva-e02-receipts" --out "$RUNNER_TEMP/diva-e02-results/bc04-n8n.json" --repeticoes 3
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: diva-bc04-n8n
+          path: ${{ runner.temp }}/diva-e02-results/
+          if-no-files-found: warn

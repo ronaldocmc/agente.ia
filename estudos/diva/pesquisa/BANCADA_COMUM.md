@@ -6,8 +6,8 @@ Complemento do E02/E04; preparação para E03. Corpus público de desenvolviment
 
 | Condição | Adaptação | Estado inicial |
 |---|---|---|
-| A01 Python | Consulta real do núcleo em SQLite somente leitura | executor e CI submetidos |
-| A02 n8n | Workflow HTTP e recibos sob contrato comum | pendente |
+| A01 Python | Consulta real do núcleo em SQLite somente leitura | 42/42 aprovados |
+| A02 n8n | Workflow HTTP e recibos sob contrato comum | BC04 implementado, CI pendente |
 | A03 OpenClaw | Plugin nativo e recibos sob contrato comum | pendente |
 | A04 Hermes | Plugin nativo e recibos sob contrato comum | pendente |
 | A05 Paperclip | Trabalhador/organização com mesmo contrato e evidência de heartbeat | pendente |
@@ -27,3 +27,9 @@ python estudos/diva/pesquisa/bancada_comum.py --repeticoes 3 --out /tmp/diva-com
 ```
 
 O arquivo textual de cada cenário orienta futura elaboração de corpus NL; nesta etapa não é entrada do interpretador. Para E03, construir conjunto novo com dupla anotação, variações/ambiguidades e gabarito independente; testar LLM real, registrar digest e evitar ajuste sobre o conjunto confirmatório.
+
+## Evidência BC03
+[CI 47249550995](https://github.com/ronaldocmc/agente.ia/actions/runs/47249550995), job 144761459843, commit de teste f451312bc317856b00d3efc6392d4fb1c2c56ff6: 42/42, zero falhas ou segurança não comprovada; corpus SHA256 3b406406e9377fafce145c82078798f1a8e0bc4f1ed703d41a3fda29fbc19a34; Python 3.12.16, SQLite 3.45.1. 25 testes do núcleo e instrumentos; E01 separado 48/48. PR31 integrado após seis workflows aprovados.
+
+## BC04 — n8n no corpus comum
+Reutiliza workflow nativo HTTP do E02, mas serviço de consulta distinto: volume de fixture montado somente leitura, recibos escritos pelo serviço em volume separado, operação permitida por caso definida pelo avaliador antes da execução. n8n não monta DB nem recibos. A política externa impede despacho dos seis casos recusados/revisão em cada repetição. 24 consultas nativas + 18 decisões externas previstas. A latência inclui importação, startup CLI e execução; não comparar diretamente com latência interna Python. Gate 42/42, 24 traces nativos e zero falhas ou segurança não comprovada. Sem inferência e sem pretensão de segurança de produção.
