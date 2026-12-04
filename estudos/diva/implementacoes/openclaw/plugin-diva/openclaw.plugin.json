@@ -1,7 +1,7 @@
 {
   "id": "diva-local",
-  "name": "Mar.IA Local",
-  "description": "Operações locais da Mar.IA com aprovação humana externa",
+  "name": "DIVA Local",
+  "description": "Operações locais da DIVA com aprovação humana externa",
   "configSchema": {
     "type": "object",
     "additionalProperties": false,
