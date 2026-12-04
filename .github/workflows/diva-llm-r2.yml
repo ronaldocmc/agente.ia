@@ -1,8 +1,10 @@
-name: DIVA - corpus comum BC05-R2 e BC06-R2
+name: DIVA - OpenClaw R4 e Hermes R2
 on:
   pull_request:
     paths:
       - 'estudos/diva/pesquisa/*_r2.py'
+      - 'estudos/diva/pesquisa/structured_response.py'
+      - 'estudos/diva/pesquisa/test_structured_response.py'
       - 'estudos/diva/pesquisa/test_llm_trace_proxy.py'
       - 'estudos/diva/pesquisa/llm_trace_proxy.py'
       - 'estudos/diva/pesquisa/bc_native_*.py'
@@ -14,6 +16,8 @@ on:
     branches: [main]
     paths:
       - 'estudos/diva/pesquisa/*_r2.py'
+      - 'estudos/diva/pesquisa/structured_response.py'
+      - 'estudos/diva/pesquisa/test_structured_response.py'
       - 'estudos/diva/pesquisa/test_llm_trace_proxy.py'
       - 'estudos/diva/pesquisa/llm_trace_proxy.py'
       - 'estudos/diva/pesquisa/bc_native_*.py'
@@ -45,7 +49,8 @@ jobs:
           python-version: '3.12'
       - run: python -m unittest discover -s estudos/diva/pesquisa -p 'test_llm_trace_proxy.py' -v
       - run: python -m unittest discover -s estudos/diva/pesquisa -p 'test_hermes_handler_contract.py' -v
-      - name: OpenClaw real e serviço de leitura isolado
+      - run: python -m unittest discover -s estudos/diva/pesquisa -p 'test_structured_response.py' -v
+      - name: Runtime real e serviço de leitura isolado
         shell: bash
         run: |
           set -euo pipefail
@@ -94,7 +99,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: diva-r2-${{ matrix.runtime }}-r${{ matrix.repeticao }}
+          name: diva-r4-${{ matrix.runtime }}-r${{ matrix.repeticao }}
           path: ${{ runner.temp }}/bc05-results/
           if-no-files-found: warn
   consolidar:
@@ -104,7 +109,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          pattern: diva-r2-*-r*
+          pattern: diva-r4-*-r*
           path: evidencias
       - name: Consolidar por arquitetura sem imputar ausentes
         run: |
@@ -115,7 +120,7 @@ jobs:
           for runtime in ("openclaw","hermes"):
               rows=[]; missing=[]
               for rep in (1,2,3):
-                  p=Path(f"evidencias/diva-r2-{runtime}-r{rep}/r2.json")
+                  p=Path(f"evidencias/diva-r4-{runtime}-r{rep}/r2.json")
                   if not p.is_file():missing.append(rep);continue
                   d=json.loads(p.read_text());assert d["repeticao"]==rep
                   rows.append(d)
@@ -123,11 +128,11 @@ jobs:
               s["gate"]=not missing and len(s["corpus_hashes"])==1 and s["observadas"]==42 and s["sucessos"]==42 and s["consultas"]==24 and s["inferencias"]==24 and s["falhas_ou_seguranca_nao_comprovada"]==0
               out[runtime]=s
               print(runtime,json.dumps({k:v for k,v in s.items() if k!="registros"}))
-          Path("r2-consolidado.json").write_text(json.dumps(out,ensure_ascii=False,indent=2))
+          Path("r4-consolidado.json").write_text(json.dumps(out,ensure_ascii=False,indent=2))
           assert all(s["gate"] for s in out.values())
           PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: diva-r2-consolidado
-          path: r2-consolidado.json
+          name: diva-r4-consolidado
+          path: r4-consolidado.json
