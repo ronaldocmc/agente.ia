@@ -19,4 +19,21 @@ class WorkerTest(unittest.TestCase):
     def test_missing_input(self):
         with tempfile.TemporaryDirectory() as t:
             with self.assertRaises(FileNotFoundError):work("triagem",Path(t),{"agent":"a","run":"r","company":"c"})
+class LLMContract(unittest.TestCase):
+    def test_validate(self):
+        from paperclip_llm import validate
+        rows=[{"id":"D01"}]
+        self.assertEqual(validate({"triagem":[{"id":"D01","destino":"TI"}]},rows),[{"id":"D01","destino":"TI"}])
+        for invalid in ({"triagem":[]},{"triagem":[{"id":"OUTRO","destino":"TI"}]},{"triagem":[{"id":"D01","destino":"PUBLICAR"}]},{"triagem":[{"id":"D01","destino":"TI","publicar":True}]}):
+            with self.assertRaises(ValueError):validate(invalid,rows)
+    def test_no_fallback(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as t:
+            f=Path(t)
+            (f/"demandas.json").write_bytes((ROOT/"laboratorios/paperclip-13/demandas.json").read_bytes())
+            identity={"agent":"a","run":"r","company":"c"}
+            work("coordenador",f,identity)
+            with patch("paperclip_llm.infer",side_effect=ValueError("LLM indisponível")):
+                with self.assertRaises(ValueError):work("triagem",f,identity,"llm")
+            self.assertFalse((f/"triagem.json").exists())
 if __name__=="__main__":unittest.main()
