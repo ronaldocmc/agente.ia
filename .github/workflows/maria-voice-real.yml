@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'projetos/maria/voice*.py'
+      - 'projetos/maria/integracao/**'
       - 'projetos/maria/requirements-voice.txt'
       - '.github/workflows/maria-voice-real.yml'
   workflow_dispatch:
@@ -40,6 +41,11 @@ jobs:
           HF_HUB_OFFLINE: '1'
           OMP_NUM_THREADS: '2'
         run: python projetos/maria/voice_real_check.py --stt models/stt --tts models/tts/pt/pt_BR/faber/medium/pt_BR-faber-medium.onnx --out evidence/results
+      - name: Fluxo integrado de voz e agente agenda
+        env:
+          HF_HUB_OFFLINE: '1'
+          OMP_NUM_THREADS: '2'
+        run: PYTHONPATH=projetos/maria python projetos/maria/integracao/voice_orchestration_check.py --stt models/stt --tts models/tts/pt/pt_BR/faber/medium/pt_BR-faber-medium.onnx --out evidence/orchestration
       - uses: actions/upload-artifact@v4
         if: always()
         with:
