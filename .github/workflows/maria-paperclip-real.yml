@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'projetos/maria/integracao/paperclip_maria_*.py'
+      - 'projetos/maria/integracao/specialists.py'
+      - 'projetos/maria/integracao/test_specialists.py'
       - '.github/workflows/maria-paperclip-real.yml'
   workflow_dispatch:
 permissions:
@@ -71,7 +73,7 @@ jobs:
           done
           if [ "$result" = 0 ]; then
             if curl --max-time 3 -fsS http://127.0.0.1:3100/api/health >/dev/null; then
-              python -u projetos/maria/integracao/paperclip_maria_check.py --instancia-descartavel --work "$RUNNER_TEMP/paperclip-results/maria" || result=$?
+              python -u projetos/maria/integracao/paperclip_maria_check.py --specialists --instancia-descartavel --work "$RUNNER_TEMP/paperclip-results/maria" || result=$?
             else
               echo "API não ficou disponível no prazo"; result=1
             fi
