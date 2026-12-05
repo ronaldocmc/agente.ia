@@ -3,6 +3,7 @@ import argparse
 import json
 import os
 import uuid
+import subprocess
 from pathlib import Path
 from worker import execute
 
@@ -17,6 +18,16 @@ def main():
     if identity["company"]!=scope["company"] or identity["agent"]!=scope["agents"][a.role]:raise ValueError("Identidade divergente")
     if a.role=="coordinator":
         result={"delegate":"agenda","request":{"op":"day","date":"2026-12-05"}}
+    elif scope.get("hermes") is True:
+        r=subprocess.run(["bash",str(Path(__file__).with_name("combined_run.sh")),str(a.work)],capture_output=True,text=True,timeout=330,check=True)
+        lines=r.stdout.splitlines()
+        ends=[i for i,x in enumerate(lines) if x.strip()=="☤ Hermes"]
+        if not ends:raise ValueError("Resposta final ausente")
+        answer=[]
+        for line in lines[ends[-1]+1:]:
+            if line.strip().startswith(("─","Resume this session")):break
+            answer.append(line)
+        result={"runtime":"hermes","answer":"\n".join(answer).strip()}
     else:
         result=execute(a.work/"core.db",a.work/"ledger.db",{"task_id":scope["task"],"agent":"agenda","request":{"op":"day","date":"2026-12-05"}})
     artifact={"role":a.role,"identity":identity,"result":result}
