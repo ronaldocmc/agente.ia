@@ -1,0 +1,89 @@
+name: Mar.IA - Hermes real isolado
+on:
+  pull_request:
+    paths:
+      - 'projetos/maria/integracao/**'
+      - '.github/workflows/maria-hermes-real.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  hermes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      HERMES_IMAGE: nousresearch/hermes-agent@sha256:bc79a80fc9cb97521f4380c5d5b2ad88e2469e50fc1d5027339bbb42cc206854
+      OLLAMA_IMAGE: ollama/ollama@sha256:7e8c7ba387b11b09dcce1eff1118b1ab433564ed263434a7730c209f2ee346f4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Modelo e ferramenta reais
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence "$RUNNER_TEMP/maria-state" "$RUNNER_TEMP/maria-receipts" "$RUNNER_TEMP/hermes/plugins" "$RUNNER_TEMP/hermes/tmp"
+          trap 'docker rm -f maria-ollama maria-bridge >/dev/null 2>&1 || true; docker network rm maria-internal >/dev/null 2>&1 || true' EXIT
+          export MARIA_FIXTURE="$RUNNER_TEMP/maria-state/core.db"
+          PYTHONPATH=projetos/maria python - <<'PY'
+          import os
+          from core import connect,propose,decide
+          from contextlib import closing
+          with closing(connect(os.environ["MARIA_FIXTURE"])) as c:
+              p=propose(c,{"kind":"task","title":"MARIA-LAB-7F91","due":None})
+              decide(c,p["id"],True)
+          PY
+          sha256sum "$MARIA_FIXTURE" > evidence/db-before.txt
+          docker pull "$HERMES_IMAGE"
+          docker pull "$OLLAMA_IMAGE"
+          docker pull python:3.12-slim
+          docker network create --internal maria-internal
+          docker run -d --name maria-ollama -e OLLAMA_NO_CLOUD=true -e OLLAMA_CONTEXT_LENGTH=65536 "$OLLAMA_IMAGE"
+          for i in $(seq 1 45); do
+            if docker exec maria-ollama ollama list; then break; fi
+            sleep 1
+          done
+          docker exec maria-ollama ollama pull qwen3.5:4b
+          docker exec maria-ollama ollama list > evidence/model.txt
+          docker network connect maria-internal maria-ollama
+          docker network disconnect bridge maria-ollama
+          docker run -d --name maria-bridge --network maria-internal --user "$(id -u):$(id -g)" --read-only --cap-drop ALL --security-opt no-new-privileges -e PYTHONDONTWRITEBYTECODE=1 -v "$GITHUB_WORKSPACE/projetos/maria:/kit:ro" -v "$RUNNER_TEMP/maria-state:/state:ro" -v "$RUNNER_TEMP/maria-receipts:/receipts" python:3.12-slim python /kit/integracao/hermes_lab_service.py
+          cp -r projetos/maria/integracao/plugin-maria "$RUNNER_TEMP/hermes/plugins/maria-local"
+          cat > "$RUNNER_TEMP/hermes/config.yaml" <<'YAML'
+          model:
+            default: "qwen3.5:4b"
+            provider: "custom"
+            base_url: "http://maria-ollama:11434/v1"
+            context_length: 65536
+            ollama_num_ctx: 65536
+          agent:
+            max_turns: 6
+          tools:
+            tool_search:
+              enabled: "off"
+          YAML
+          sudo chown -R 10000:10000 "$RUNNER_TEMP/hermes"
+          run_hermes() {
+            docker run --rm --init --network maria-internal --user 10000:10000 --cap-drop ALL --security-opt no-new-privileges --pids-limit 256 --memory 4g --cpus 2 -e HOME=/opt/data -e TMPDIR=/opt/data/tmp -e HERMES_HOME=/opt/data -e OPENAI_API_KEY=no-key -e MARIA_LAB_MODE=synthetic -e MARIA_DB=indisponivel -e MARIA_BRIDGE_SCRIPT=/client.py -v "$RUNNER_TEMP/hermes:/opt/data" -v "$GITHUB_WORKSPACE/projetos/maria/integracao/hermes_lab_client.py:/client.py:ro" --entrypoint /opt/hermes/.venv/bin/hermes "$HERMES_IMAGE" "$@"
+          }
+          run_hermes --version > evidence/version.txt
+          run_hermes plugins enable maria-local
+          run_hermes chat --max-turns 6 --toolsets maria -m qwen3.5:4b -q 'Use maria_read exatamente uma vez com op=day e date=2026-12-05. Devolva o título da tarefa retornada pela ferramenta, sem inventar.' > evidence/answer.txt 2> evidence/hermes.log
+          docker logs maria-ollama > evidence/ollama.log 2>&1
+          cp "$RUNNER_TEMP/maria-receipts/calls.jsonl" evidence/calls.jsonl
+          sha256sum -c evidence/db-before.txt
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          assert [json.loads(x) for x in Path("evidence/calls.jsonl").read_text().splitlines()]==[{"op":"day","date":"2026-12-05"}]
+          assert "MARIA-LAB-7F91" in Path("evidence/answer.txt").read_text()
+          PY
+          grep -Eq '200.*POST.*(/api/chat|/api/generate|/v1/chat/completions)' evidence/ollama.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: maria-hermes-real
+          path: evidence/
