@@ -20,11 +20,16 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -r projetos/maria/requirements-voice.txt
-      - name: Modelos públicos com revisão fixa
+      - name: Modelos públicos com revisão registrada
         run: |
           python - <<'PY'
-          from huggingface_hub import snapshot_download
-          snapshot_download("Systran/faster-whisper-tiny",revision="d90ca5fe260221311c53c58e660288d3deb8d356",local_dir="models/stt",allow_patterns=["*.json","*.bin","vocabulary.txt"])
+          from huggingface_hub import snapshot_download, model_info
+          from pathlib import Path
+          repo = "Systran/faster-whisper-small"
+          revision = model_info(repo).sha
+          Path("evidence").mkdir(exist_ok=True)
+          Path("evidence/stt-revision.txt").write_text(repo + " " + revision + "\n".replace("\n", chr(10)))
+          snapshot_download(repo,revision=revision,local_dir="models/stt",allow_patterns=["*.json","*.bin","vocabulary.txt"])
           snapshot_download("rhasspy/piper-voices",revision="1af0d6b01d3dbe698a426f0c3424650ef77fc131",local_dir="models/tts",allow_patterns=["pt/pt_BR/faber/medium/*"])
           PY
           mkdir -p evidence
