@@ -1,3 +1,4 @@
-# Optional local providers; exact versions must be locked after real-model acceptance.
-faster-whisper>=1.1,<2
-piper-tts>=1.3,<2
+# Candidate versions for real-model acceptance; PyAV 19 removed metadata_errors.
+faster-whisper==1.2.1
+piper-tts==1.3.0
+av==15.1.0
