@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'projetos/maria/voice*.py'
+      - 'projetos/maria/integracao/**'
       - 'projetos/maria/requirements-voice.txt'
       - '.github/workflows/maria-voice-real.yml'
   workflow_dispatch:
@@ -25,7 +26,7 @@ jobs:
           python - <<'PY'
           from huggingface_hub import snapshot_download, model_info
           from pathlib import Path
-          repo = "Systran/faster-whisper-small"
+          repo = "Systran/faster-whisper-medium"
           revision = model_info(repo).sha
           Path("evidence").mkdir(exist_ok=True)
           Path("evidence/stt-revision.txt").write_text(repo + " " + revision + "\n".replace("\n", chr(10)))
@@ -36,10 +37,17 @@ jobs:
           find models -type f -not -path '*/.cache/*' -print0 | sort -z | xargs -0 sha256sum > evidence/model-sha256.txt
           python -m pip freeze > evidence/packages.txt
       - name: Síntese e reconhecimento reais
+        id: speech_quality
         env:
           HF_HUB_OFFLINE: '1'
           OMP_NUM_THREADS: '2'
         run: python projetos/maria/voice_real_check.py --stt models/stt --tts models/tts/pt/pt_BR/faber/medium/pt_BR-faber-medium.onnx --out evidence/results
+      - name: Fluxo integrado de voz e agente agenda
+        if: ${{ !cancelled() && (steps.speech_quality.outcome == 'success' || steps.speech_quality.outcome == 'failure') }}
+        env:
+          HF_HUB_OFFLINE: '1'
+          OMP_NUM_THREADS: '2'
+        run: PYTHONPATH=projetos/maria python projetos/maria/integracao/voice_orchestration_check.py --stt models/stt --tts models/tts/pt/pt_BR/faber/medium/pt_BR-faber-medium.onnx --out evidence/orchestration
       - uses: actions/upload-artifact@v4
         if: always()
         with:
