@@ -1,0 +1,46 @@
+name: Mar.IA - PydanticAI real
+on:
+  pull_request:
+    paths:
+      - 'projetos/maria/integracao/intelligent_router.py'
+      - 'projetos/maria/integracao/router_real_check.py'
+      - 'projetos/maria/requirements-agents.txt'
+      - '.github/workflows/maria-pydantic-real.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  router:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r projetos/maria/requirements-agents.txt
+      - name: Inferência local real
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          trap 'docker rm -f maria-router-ollama >/dev/null 2>&1 || true' EXIT
+          docker run -d --name maria-router-ollama -e OLLAMA_NO_CLOUD=true -e OLLAMA_CONTEXT_LENGTH=16384 -p 127.0.0.1:11434:11434 ollama/ollama@sha256:7e8c7ba387b11b09dcce1eff1118b1ab433564ed263434a7730c209f2ee346f4
+          for i in $(seq 1 45); do
+            if curl -fsS http://127.0.0.1:11434/api/version; then break; fi
+            sleep 1
+          done
+          docker exec maria-router-ollama ollama pull qwen3.5:4b
+          docker exec maria-router-ollama ollama list > evidence/model.txt
+          python -m pip freeze > evidence/packages.txt
+          result=0
+          python projetos/maria/integracao/router_real_check.py || result=$?
+          docker logs maria-router-ollama > evidence/ollama.log 2>&1
+          grep -Eq '200.*POST.*(/api/chat|/api/generate|/v1/chat/completions)' evidence/ollama.log
+          exit "$result"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: maria-pydantic-real
+          path: evidence/
