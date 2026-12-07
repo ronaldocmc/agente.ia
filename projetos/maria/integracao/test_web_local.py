@@ -15,7 +15,7 @@ class WebTest(unittest.TestCase):
             db,ledger,gate=[Path(tmp)/x for x in ("db","ledger","gate")]
             with closing(connect(db)) as c:
                 p=propose(c,{"kind":"task","title":"<script>synthetic</script>","due":None});decide(c,p["id"],True)
-            with server(db,ledger,gate,0) as s:
+            with server(db,ledger,gate,0,classifier=lambda text:{"role":"tasks" if text=="tarefas" else "unsupported","status":"review_required","executed":False}) as s:
                 t=threading.Thread(target=s.serve_forever,daemon=True);t.start()
                 try:
                     origin=f"http://127.0.0.1:{s.server_port}"
@@ -27,7 +27,9 @@ class WebTest(unittest.TestCase):
                     self.assertEqual(status,200)
                     token=re.search(r'name="token" value="([0-9a-f]+)"',body)[1]
                     h={"Origin":origin,"Content-Type":"application/x-www-form-urlencoded"}
-                    data={"token":token,"action":"propose","role":"tasks","date":"2026-12-07","query":""}
+                    data={"token":token,"action":"classify","text":"tarefas","date":"2026-12-07","query":""}
+                    self.assertEqual(req("POST",{**data,"text":"excluir"},h)[0],200)
+                    self.assertFalse(ledger.exists())
                     self.assertEqual(req("POST",data)[0],403)
                     self.assertEqual(req("POST",{**data,"token":"wrong"},h)[0],403)
                     self.assertEqual(req(headers={"Host":"evil.test"})[0],403)
