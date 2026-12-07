@@ -10,7 +10,7 @@ from pathlib import Path
 from urllib.parse import parse_qs
 from authorization import open_gate,propose,decide,dispatch,ROLE_OP
 
-def page(token,rows,result=None):
+def page(token,rows,result=None,ai=False):
     e=html.escape
     listing=""
     for r in rows:
@@ -22,9 +22,10 @@ def page(token,rows,result=None):
             listing+=f'<form method="post"><input type="hidden" name="token" value="{token}"><input type="hidden" name="id" value="{ident}"><button name="action" value="dispatch">Consultar</button></form>'
         listing+="</article>"
     output="" if result is None else "<h2>Resultado</h2><pre>"+e(json.dumps(result,ensure_ascii=False,indent=2))+"</pre>"
-    return f'''<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Mar.IA</title><style>body{{font:16px system-ui;background:#f5f7fb;color:#17243b;max-width:780px;margin:2rem auto;padding:1rem}}article,section{{background:white;border:1px solid #d9e0eb;border-radius:12px;padding:1rem;margin:1rem 0}}label{{display:block;margin:.5rem 0}}input,select,button{{font:inherit;padding:.5rem;max-width:100%;box-sizing:border-box}}button{{background:#203e70;color:white;border:0;border-radius:6px;cursor:pointer}}pre{{white-space:pre-wrap;overflow-wrap:anywhere}}</style><main><h1>Mar.IA</h1><p>Assistente pessoal · laboratório local com dados sintéticos</p><section><h2>Nova consulta</h2><form method="post"><input type="hidden" name="token" value="{token}"><input type="hidden" name="action" value="propose"><label>Especialista <select name="role"><option value="agenda">Agenda</option><option value="tasks">Tarefas</option><option value="memory">Memória</option><option value="routines">Rotinas</option></select></label><label>Data UTC <input name="date" type="date" value="{date.today().isoformat()}"></label><label>Busca de memória <input name="query" maxlength="500"></label><button>Criar proposta</button></form></section><h2>Propostas</h2>{listing or "<p>Nenhuma proposta.</p>"}{output}</main></html>'''
+    natural=f'<section><h2>Pergunte à Mar.IA</h2><form method="post"><input type="hidden" name="token" value="{token}"><input type="hidden" name="action" value="classify"><label>Pergunta <input name="text" maxlength="1000" required></label><label>Data UTC <input name="date" type="date" value="{date.today().isoformat()}"></label><label>Termo de busca, se memória <input name="query" maxlength="500"></label><button>Interpretar</button></form></section>' if ai else ''
+    return f'''<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Mar.IA</title><style>body{{font:16px system-ui;background:#f5f7fb;color:#17243b;max-width:780px;margin:2rem auto;padding:1rem}}article,section{{background:white;border:1px solid #d9e0eb;border-radius:12px;padding:1rem;margin:1rem 0}}label{{display:block;margin:.5rem 0}}input,select,button{{font:inherit;padding:.5rem;max-width:100%;box-sizing:border-box}}button{{background:#203e70;color:white;border:0;border-radius:6px;cursor:pointer}}pre{{white-space:pre-wrap;overflow-wrap:anywhere}}</style><main><h1>Mar.IA</h1><p>Assistente pessoal · laboratório local com dados sintéticos</p><section><h2>Nova consulta</h2><form method="post"><input type="hidden" name="token" value="{token}"><input type="hidden" name="action" value="propose"><label>Especialista <select name="role"><option value="agenda">Agenda</option><option value="tasks">Tarefas</option><option value="memory">Memória</option><option value="routines">Rotinas</option></select></label><label>Data UTC <input name="date" type="date" value="{date.today().isoformat()}"></label><label>Busca de memória <input name="query" maxlength="500"></label><button>Criar proposta</button></form></section>{natural}<h2>Propostas</h2>{listing or "<p>Nenhuma proposta.</p>"}{output}</main></html>'''
 
-def server(db,ledger,gate,port=8765):
+def server(db,ledger,gate,port=8765,classifier=None):
     if len({Path(x).resolve() for x in (db,ledger,gate)})!=3:raise ValueError("Bancos distintos")
     if not Path(db).is_file():raise ValueError("Banco sintético existente obrigatório")
     token=secrets.token_hex(32)
@@ -32,7 +33,7 @@ def server(db,ledger,gate,port=8765):
         def render(self,status=200,result=None):
             with closing(open_gate(gate)) as c:
                 rows=list(c.execute("SELECT * FROM approvals ORDER BY rowid DESC LIMIT 100"))
-            data=page(token,rows,result).encode()
+            data=page(token,rows,result,ai=classifier is not None).encode()
             self.send_response(status)
             self.send_header("Content-Type","text/html; charset=utf-8")
             self.send_header("Cache-Control","no-store")
@@ -61,6 +62,15 @@ def server(db,ledger,gate,port=8765):
                         if role not in ROLE_OP:raise ValueError()
                         req={"op":"memory","query":f["query"]} if role=="memory" else {"op":"day","date":f["date"]}
                         result=propose(c,role,req)
+                    elif action=="classify" and classifier is not None and set(f)=={"text","date","query"}:
+                        if not 1<=len(f["text"].strip())<=1000:raise ValueError()
+                        route=classifier(f["text"])
+                        if not isinstance(route,dict) or route.get("status")!="review_required" or route.get("executed") is not False:raise ValueError()
+                        role=route.get("role")
+                        if role not in ROLE_OP:result={"status":"unsupported","executed":False}
+                        else:
+                            req={"op":"memory","query":f["query"]} if role=="memory" else {"op":"day","date":f["date"]}
+                            result=propose(c,role,req)
                     elif action in ("approve","reject") and set(f)=={"id"}:result={"status":decide(c,f["id"],action=="approve")}
                     elif action=="dispatch" and set(f)=={"id"}:result=dispatch(db,ledger,gate,f["id"])
                     else:raise ValueError()
@@ -73,7 +83,12 @@ if __name__=="__main__":
     for name in ("db","ledger","gate"):p.add_argument("--"+name,type=Path,required=True)
     p.add_argument("--port",type=int,default=8765)
     p.add_argument("--synthetic",action="store_true",required=True)
+    p.add_argument("--ai",action="store_true")
     a=p.parse_args()
-    with server(a.db,a.ledger,a.gate,a.port) as s:
+    classifier=None
+    if a.ai:
+        from intelligent_router import classify
+        classifier=classify
+    with server(a.db,a.ledger,a.gate,a.port,classifier=classifier) as s:
         print(f"Mar.IA: http://127.0.0.1:{s.server_port}",flush=True)
         s.serve_forever()
