@@ -2,8 +2,8 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from contextlib import closing
-from core import connect,propose as seed,decide as approve
 from authorization import open_gate,propose,decide,dispatch
+from core import connect,propose as seed,decide as approve
 
 class ApprovalTest(unittest.TestCase):
     def test_gate(self):
