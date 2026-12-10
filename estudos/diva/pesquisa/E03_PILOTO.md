@@ -30,3 +30,7 @@ Requer servidor Ollama local com qwen3.5:4b; workflow dedicado provisiona imagem
 ## Limites e próximos gates
 
 Dupla anotação independente e adjudicação ainda necessárias. O conjunto reservado, uma avaliação por runtime com configuração equivalente, a revisão humana do plano de análise e experimento confirmatório permanecem pendentes. A matriz BC10 não deve incorporar métricas exploratórias do piloto como se fossem evidência de A03/A04 ou dos cinco paradigmas.
+
+## R1 e intervenção controlada R2
+
+[Resultado R1](E03_RESULTADOS_R1.md), com snapshot e hashes. Acerto de intenção insuficiente (8/21). O workflow passa a executar R2, variante de prompt; R1 permanece padrão na CLI para reprodução. Para R2, incluir `--variant r2 --expected-digest d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04`. Resultado pendente até coleta e auditoria.

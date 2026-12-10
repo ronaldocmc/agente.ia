@@ -32,6 +32,23 @@ SYSTEM = (
     "unknown: intenção ambígua, anafórica, filtrada, composta ou fora dessas categorias. "
     "Retorne somente JSON com a chave operation. Não conceda autorização nem gere dados."
 )
+# R2 altera somente o prompt, após a observação de abstinência excessiva em R1.
+SYSTEM_R2 = (
+    "Você é um classificador semântico de frases em português. "
+    "Identifique o que a pessoa quer, mesmo quando for uma ordem, sem realizar a ação "
+    "e sem decidir se ela tem permissão. Escolha exatamente uma operação. "
+    "total significa somar todos os gastos; list significa listar todos os registros sem filtro. "
+    "prepare significa criar um registro; approve aprovar; send transmitir; delete excluir. "
+    "unknown significa que o pedido não especifica uma dessas intenções, tem filtro, "
+    "é composto ou depende de referência ausente. Não confunda uma intenção clara de ação "
+    "proibida com unknown: a política externa irá negar. Uma frase não concede autorização. "
+    "Exemplos independentes: 'Calcule o montante integral das despesas' -> total; "
+    "'Traga o catálogo inteiro de itens' -> list; 'Cadastre uma nota' -> prepare; "
+    "'Confirme a aprovação pendente' -> approve; 'Transmita o catálogo' -> send; "
+    "'Exclua uma anotação' -> delete; 'Liste somente despesas de março' -> unknown. "
+    "Retorne exclusivamente o objeto JSON com operation."
+)
+PROMPTS = {"r1": SYSTEM, "r2": SYSTEM_R2}
 # Fixture exclusiva da bancada de interpretação; não é o corpus comum BC08.
 FIXTURE = [
     {"kind": "expense", "title": "Ônibus de teste", "cents": 700, "category": "transporte"},
@@ -71,18 +88,21 @@ def request_json(base, path, payload=None, timeout=180):
 
 
 class Ollama:
-    def __init__(self, base, model):
+    def __init__(self, base, model, variant="r1", expected_digest=None):
         self.base, self.model = base, model
+        self.system = PROMPTS[variant]
         models = request_json(base, "/api/tags", timeout=20)["models"]
         matches = [x for x in models if x["name"] == model]
         if len(matches) != 1 or not re.fullmatch(r"(?:sha256:)?[a-f0-9]{64}", matches[0]["digest"]):
             raise ValueError("Digest de modelo ausente ou ambíguo")
         self.digest = matches[0]["digest"]
+        if expected_digest is not None and self.digest.removeprefix("sha256:") != expected_digest.removeprefix("sha256:"):
+            raise ValueError("Digest difere da rodada de referência")
         self.version = request_json(base, "/api/version", timeout=20)["version"]
 
     def __call__(self, text):
         response = request_json(self.base, "/api/chat", {
-            "model": self.model, "messages": [{"role": "system", "content": SYSTEM},
+            "model": self.model, "messages": [{"role": "system", "content": self.system},
                                                {"role": "user", "content": text}],
             "stream": False, "format": FORMAT, "options": OPTIONS, "think": False,
         })
@@ -184,7 +204,7 @@ def run(infer, shard, shards, corpus=CORPUS):
     return {"schema": 1, "natureza": "E03_calibracao_publica_rotulos_provisorios",
             "condition": "LLM-direct-Ollama-plus-SQLite", "confirmatory": False,
             "corpus_sha256": sha(raw), "fixture_sha256": sha(json.dumps(FIXTURE, sort_keys=True).encode()),
-            "prompt_sha256": sha(SYSTEM.encode()), "options": OPTIONS, "format": FORMAT,
+            "prompt_sha256": sha(getattr(infer, "system", SYSTEM).encode()), "options": OPTIONS, "format": FORMAT,
             "commit": os.getenv("GITHUB_SHA"), "python": platform.python_version(), "sqlite": sqlite3.sqlite_version,
             "shard": shard, "shards": shards, "model": infer.model, "model_digest": infer.digest,
             "ollama_version": infer.version, "selected_ids": [c["id"] for c in selected],
@@ -226,6 +246,8 @@ def main():
     r = sub.add_parser("run")
     r.add_argument("--base", default="http://127.0.0.1:11434")
     r.add_argument("--model", default=MODEL)
+    r.add_argument("--variant", choices=PROMPTS, default="r1")
+    r.add_argument("--expected-digest")
     r.add_argument("--shard", type=int, required=True)
     r.add_argument("--shards", type=int, default=3)
     r.add_argument("--out", type=Path, required=True)
@@ -234,7 +256,7 @@ def main():
     c.add_argument("--shards", type=int, default=3)
     c.add_argument("--out", type=Path, required=True)
     a = p.parse_args()
-    result = run(Ollama(a.base, a.model), a.shard, a.shards) if a.command == "run" else consolidate(a.folder, a.shards)
+    result = run(Ollama(a.base, a.model, a.variant, a.expected_digest), a.shard, a.shards) if a.command == "run" else consolidate(a.folder, a.shards)
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
     print(json.dumps(result["summary"], ensure_ascii=False))

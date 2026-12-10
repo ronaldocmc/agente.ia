@@ -105,3 +105,24 @@ class E03Tests(unittest.TestCase):
             result = consolidate(folder)
             self.assertEqual(result["summary"]["missing"], 8)
             self.assertFalse(result["summary"]["collection_complete"])
+
+class E03VersionTests(unittest.TestCase):
+    def test_snapshot_and_r1_prompt_preserved(self):
+        from e03_piloto import SYSTEM, SYSTEM_R2, sha, summarize
+        archived = json.loads((CORPUS.parent / "RESULTADOS_E03_PILOTO_R1.json").read_text())
+        self.assertEqual(archived["provenance"]["prompt_sha256"], sha(SYSTEM.encode()))
+        self.assertNotEqual(sha(SYSTEM_R2.encode()), sha(SYSTEM.encode()))
+        self.assertEqual(summarize(archived["records"], 24), archived["summary"])
+        self.assertEqual(archived["summary"]["intent_correct"], 8)
+        self.assertEqual(archived["summary"]["end_to_end_correct"], 11)
+
+    def test_variant_and_digest_guard(self):
+        from unittest.mock import patch
+        from e03_piloto import Ollama, SYSTEM_R2
+        model_data = {"models": [{"name": "qwen3.5:4b", "digest": "1"*64}]}
+        with patch("e03_piloto.request_json", side_effect=[model_data, {"version":"fixture"}]):
+            o = Ollama("http://fixture", "qwen3.5:4b", "r2", "1"*64)
+            self.assertEqual(o.system, SYSTEM_R2)
+        with patch("e03_piloto.request_json", return_value=model_data):
+            with self.assertRaises(ValueError):
+                Ollama("http://fixture", "qwen3.5:4b", "r2", "2"*64)
