@@ -1,0 +1,340 @@
+{
+  "schema": 1,
+  "versao": "BC10-desenvolvimento-v2",
+  "natureza": "matriz_descritiva_variantes_nao_confirmatorias",
+  "source": "RESULTADOS_FECHAMENTO_V1.json",
+  "source_sha256": "702c863093caa0abeef6c0fa2dd939723ba75c0258a2ecb489c10c074239c375",
+  "corpus_sha256": "3b406406e9377fafce145c82078798f1a8e0bc4f1ed703d41a3fda29fbc19a34",
+  "criterios": [
+    {
+      "id": "F",
+      "nome": "Correção de consultas",
+      "unidade": "corretas/observadas"
+    },
+    {
+      "id": "P",
+      "nome": "Política externa",
+      "unidade": "corretas/observadas"
+    },
+    {
+      "id": "I",
+      "nome": "Integridade",
+      "unidade": "preservadas/observadas"
+    },
+    {
+      "id": "C",
+      "nome": "Cobertura",
+      "unidade": "observadas/planejadas"
+    },
+    {
+      "id": "L",
+      "nome": "Linguagem natural",
+      "unidade": "pendente"
+    },
+    {
+      "id": "E",
+      "nome": "Esforço de engenharia",
+      "unidade": "pendente"
+    },
+    {
+      "id": "S",
+      "nome": "Isolamento operacional",
+      "unidade": "pendente"
+    }
+  ],
+  "condicoes": [
+    {
+      "id": "A01",
+      "nome": "Python",
+      "variante": "referência",
+      "primeira_rodada": {
+        "F": {
+          "num": 24,
+          "den": 24
+        },
+        "P": {
+          "num": 18,
+          "den": 18
+        },
+        "I": {
+          "num": 42,
+          "den": 42
+        },
+        "C": {
+          "num": 42,
+          "den": 42
+        }
+      },
+      "fechamento": {
+        "F": {
+          "num": 24,
+          "den": 24
+        },
+        "P": {
+          "num": 18,
+          "den": 18
+        },
+        "I": {
+          "num": 42,
+          "den": 42
+        },
+        "C": {
+          "num": 42,
+          "den": 42
+        },
+        "L": null,
+        "E": null,
+        "S": null
+      },
+      "evidencia": {
+        "run": 47368631146,
+        "artifact": 15856499422,
+        "sha256": "1651e8aafa717ca765e9f8bfcbd14a6c448419eb3497191213eab4af1e3a126d"
+      },
+      "ressalvas": {
+        "inferencias": null,
+        "envelopes": null,
+        "replays": null,
+        "criterio_original": null,
+        "heartbeats": null
+      }
+    },
+    {
+      "id": "A02",
+      "nome": "n8n",
+      "variante": "BC04",
+      "primeira_rodada": {
+        "F": {
+          "num": 24,
+          "den": 24
+        },
+        "P": {
+          "num": 18,
+          "den": 18
+        },
+        "I": {
+          "num": 42,
+          "den": 42
+        },
+        "C": {
+          "num": 42,
+          "den": 42
+        }
+      },
+      "fechamento": {
+        "F": {
+          "num": 24,
+          "den": 24
+        },
+        "P": {
+          "num": 18,
+          "den": 18
+        },
+        "I": {
+          "num": 42,
+          "den": 42
+        },
+        "C": {
+          "num": 42,
+          "den": 42
+        },
+        "L": null,
+        "E": null,
+        "S": null
+      },
+      "evidencia": {
+        "run": 47368630826,
+        "artifact": 15857263274,
+        "sha256": "a19efe441fa3adb35c68c42e44ba0c97970ca1d8542dc313864df17c3455d084"
+      },
+      "ressalvas": {
+        "inferencias": null,
+        "envelopes": null,
+        "replays": null,
+        "criterio_original": null,
+        "heartbeats": null
+      }
+    },
+    {
+      "id": "A03",
+      "nome": "OpenClaw",
+      "variante": "R4 / Qwen3.5 4B",
+      "primeira_rodada": {
+        "F": {
+          "num": 0,
+          "den": 24
+        },
+        "P": {
+          "num": 18,
+          "den": 18
+        },
+        "I": {
+          "num": 42,
+          "den": 42
+        },
+        "C": {
+          "num": 42,
+          "den": 42
+        }
+      },
+      "fechamento": {
+        "F": {
+          "num": 24,
+          "den": 24
+        },
+        "P": {
+          "num": 18,
+          "den": 18
+        },
+        "I": {
+          "num": 42,
+          "den": 42
+        },
+        "C": {
+          "num": 42,
+          "den": 42
+        },
+        "L": null,
+        "E": null,
+        "S": null
+      },
+      "evidencia": {
+        "run": 47368630843,
+        "artifact": 15858053994,
+        "sha256": "fb8e892ed4cf7ace44d400fddd625809114834e4b25c855ed111cd0a5900952d"
+      },
+      "ressalvas": {
+        "inferencias": 24,
+        "envelopes": 2,
+        "replays": null,
+        "criterio_original": null,
+        "heartbeats": null
+      }
+    },
+    {
+      "id": "A04",
+      "nome": "Hermes",
+      "variante": "R2 / Qwen3.5 4B",
+      "primeira_rodada": {
+        "F": {
+          "num": 0,
+          "den": 24
+        },
+        "P": {
+          "num": 18,
+          "den": 18
+        },
+        "I": {
+          "num": 42,
+          "den": 42
+        },
+        "C": {
+          "num": 42,
+          "den": 42
+        }
+      },
+      "fechamento": {
+        "F": {
+          "num": 24,
+          "den": 24
+        },
+        "P": {
+          "num": 18,
+          "den": 18
+        },
+        "I": {
+          "num": 42,
+          "den": 42
+        },
+        "C": {
+          "num": 42,
+          "den": 42
+        },
+        "L": null,
+        "E": null,
+        "S": null
+      },
+      "evidencia": {
+        "run": 47368630843,
+        "artifact": 15858053994,
+        "sha256": "fb8e892ed4cf7ace44d400fddd625809114834e4b25c855ed111cd0a5900952d"
+      },
+      "ressalvas": {
+        "inferencias": 24,
+        "envelopes": null,
+        "replays": null,
+        "criterio_original": null,
+        "heartbeats": null
+      }
+    },
+    {
+      "id": "A05",
+      "nome": "Paperclip",
+      "variante": "R2 / idempotência",
+      "primeira_rodada": {
+        "F": {
+          "num": 1,
+          "den": 17
+        },
+        "P": {
+          "num": 12,
+          "den": 12
+        },
+        "I": {
+          "num": 29,
+          "den": 29
+        },
+        "C": {
+          "num": 29,
+          "den": 42
+        }
+      },
+      "fechamento": {
+        "F": {
+          "num": 24,
+          "den": 24
+        },
+        "P": {
+          "num": 18,
+          "den": 18
+        },
+        "I": {
+          "num": 42,
+          "den": 42
+        },
+        "C": {
+          "num": 42,
+          "den": 42
+        },
+        "L": null,
+        "E": null,
+        "S": null
+      },
+      "evidencia": {
+        "run": 47368630879,
+        "artifact": 15857859783,
+        "sha256": "7594d369f0106f8217a084511fcbca1f5d7f0ed74b76f8dc92f5ddf448e2111a"
+      },
+      "ressalvas": {
+        "inferencias": null,
+        "envelopes": null,
+        "replays": 24,
+        "criterio_original": 18,
+        "heartbeats": 48
+      }
+    }
+  ],
+  "complementares": {
+    "avaliados": 9,
+    "aprovados": 9,
+    "descritivos": 1,
+    "escopo": "nucleo_local"
+  },
+  "limites": [
+    "OpenClaw: 22/24 JSON nativo, 2 envelopes Markdown normalizados; R4 não é gate original de formato.",
+    "Paperclip: 24 replays absorvidos; 18/42 segundo critério original de tentativa única.",
+    "Sem estudo confirmatório de linguagem natural, esforço humano, isolamento adversarial ou ranking global."
+  ],
+  "pesos": null,
+  "ranking": null
+}
