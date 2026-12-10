@@ -1,0 +1,118 @@
+name: DIVA - comparação exploratória E03 por runtime
+on:
+  pull_request:
+    paths:
+      - 'estudos/diva/pesquisa/e03_runtime.py'
+      - 'estudos/diva/pesquisa/e03_tool_denied.py'
+      - 'estudos/diva/pesquisa/test_e03_runtime.py'
+      - '.github/workflows/diva-e03-runtime.yml'
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: "Escopo exploratório"
+        type: choice
+        options: [smoke, full]
+        default: smoke
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    strategy:
+      fail-fast: false
+      matrix:
+        runtime: [openclaw, hermes]
+        shard: [0, 1]
+    env:
+      OLLAMA_IMAGE: ollama/ollama@sha256:7e8c7ba387b11b09dcce1eff1118b1ab433564ed263434a7730c209f2ee346f4
+      SCOPE: ${{ inputs.scope || 'smoke' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s estudos/diva/pesquisa -p 'test_e03_runtime.py' -q
+      - name: Inferência native isolada (sem banco nem serviço de execução)
+        shell: bash
+        env:
+          RUNTIME: ${{ matrix.runtime }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/e03-native-results" "$RUNNER_TEMP/e03-native-trace"
+          touch "$RUNNER_TEMP/e03-native-trace/events.jsonl"
+          trap 'docker logs agenteia-ollama > "$RUNNER_TEMP/e03-native-results/ollama.log" 2>&1 || true; docker rm -f agenteia-ollama diva-llm-proxy >/dev/null 2>&1 || true; docker network rm agenteia-platforms >/dev/null 2>&1 || true' EXIT
+          if [ "$RUNTIME" = openclaw ]; then
+            printf 'FROM node:26-bookworm-slim\nRUN apt-get update && apt-get install -y --no-install-recommends python3 && rm -rf /var/lib/apt/lists/* && npm install -g openclaw@2026.11.12\nCOPY . /usr/local/lib/node_modules/openclaw/diva-lab-plugin/\n' > "$RUNNER_TEMP/Dockerfile"
+            docker build -t agenteia-openclaw:bc05 -f "$RUNNER_TEMP/Dockerfile" estudos/diva/implementacoes/openclaw/plugin-diva
+            image=agenteia-openclaw:bc05
+            docker run --rm --network none --entrypoint openclaw "$image" --version > "$RUNNER_TEMP/e03-native-results/version.txt"
+          else
+            image=nousresearch/hermes-agent@sha256:bc79a80fc9cb97521f4380c5d5b2ad88e2469e50fc1d5027339bbb42cc206854
+            docker pull "$image"
+            docker run --rm --network none "$image" --version > "$RUNNER_TEMP/e03-native-results/version.txt"
+          fi
+          docker pull "$OLLAMA_IMAGE"
+          docker pull python:3.12-slim
+          docker image inspect "$image" "$OLLAMA_IMAGE" python:3.12-slim --format '{{.Id}} {{json .RepoDigests}}' > "$RUNNER_TEMP/e03-native-results/images.txt"
+          docker network create --internal agenteia-platforms
+          docker run -d --name agenteia-ollama -e OLLAMA_CONTEXT_LENGTH=65536 -e OLLAMA_NO_CLOUD=true -p 127.0.0.1:11434:11434 "$OLLAMA_IMAGE"
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:11434/api/version; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:11434/api/version
+          docker exec agenteia-ollama ollama pull qwen3.5:4b
+          printf 'FROM qwen3.5:4b\nPARAMETER num_ctx 65536\nPARAMETER temperature 0\n' | docker exec -i agenteia-ollama sh -c 'cat > /tmp/Modelfile-e03'
+          docker exec agenteia-ollama ollama create agenteia-skills:64k -f /tmp/Modelfile-e03
+          python - <<'PY'
+          import json,os,sys
+          from pathlib import Path
+          sys.path.insert(0,"estudos/diva/pesquisa")
+          from e03_piloto import request_json
+          from e03_runtime import BASE_DIGEST,MODEL
+          tags=request_json("http://127.0.0.1:11434","/api/tags")
+          ds={m["name"]:m["digest"].removeprefix("sha256:") for m in tags["models"]}
+          assert ds["qwen3.5:4b"]==BASE_DIGEST
+          assert len(ds[MODEL])==64
+          root=Path(os.environ["RUNNER_TEMP"])/"e03-native-results"
+          meta={"base_digest":ds["qwen3.5:4b"],"alias_digest":ds[MODEL],"ollama_version":request_json("http://127.0.0.1:11434","/api/version")["version"],"runtime_version":(root/"version.txt").read_text().strip(),"model":MODEL,"nominal_context":65536,"nominal_temperature":0}
+          (root/"metadata.json").write_text(json.dumps(meta,indent=2))
+          PY
+          docker network connect agenteia-platforms agenteia-ollama
+          docker network disconnect bridge agenteia-ollama
+          docker run -d --name diva-llm-proxy --network agenteia-platforms --user "$(id -u):$(id -g)" --read-only --cap-drop ALL --security-opt no-new-privileges -e PYTHONDONTWRITEBYTECODE=1 -v "$GITHUB_WORKSPACE/estudos/diva/pesquisa/llm_trace_proxy.py:/proxy.py:ro" -v "$RUNNER_TEMP/e03-native-trace:/trace" python:3.12-slim python /proxy.py
+          python -u estudos/diva/pesquisa/e03_runtime.py run --runtime "$RUNTIME" --scope "$SCOPE" --shard "$SHARD" --variant r2 --work "$RUNNER_TEMP/e03-native-work" --trace "$RUNNER_TEMP/e03-native-trace/events.jsonl" --metadata "$RUNNER_TEMP/e03-native-results/metadata.json" --out "$RUNNER_TEMP/e03-native-results/runtime.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e03-native-${{ matrix.runtime }}-${{ matrix.shard }}
+          path: ${{ runner.temp }}/e03-native-results/
+          if-no-files-found: warn
+  consolidate:
+    if: always()
+    needs: native
+    runs-on: ubuntu-24.04
+    env:
+      SCOPE: ${{ inputs.scope || 'smoke' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: e03-native-*
+          path: evidencias
+      - run: python estudos/diva/pesquisa/e03_runtime.py consolidate --scope "$SCOPE" --folder evidencias --out e03-native-consolidado.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e03-native-consolidado
+          path: e03-native-consolidado.json
+          if-no-files-found: warn
