@@ -9,3 +9,5 @@ Separar interpretação textual (intenção ou abstinência), política externa 
 
 ## Gate inicial
 Validação estrutural do corpus e política passa em CI; anotação independente, conjunto confirmatório, execução real e análise são pendentes. [Corpus](CORPUS_NL_DEV_V1.json).
+
+Instrumento executável para preparar fichas independentes e comparar concordância: [instruções](INSTRUMENTOS_FINALIZACAO.md#e03-dupla-anotação). Não substitui anotação e adjudicação humanas.

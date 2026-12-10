@@ -27,3 +27,6 @@ PR37 integrado e GitHub Pages confirmado. [Manuscrito preliminar](MANUSCRITO_PRE
 
 ## Fechamento funcional — 10/12/2026
 [Resultados finais verificados](FECHAMENTO_BANCADA.md). Cinco condições integradas; E04/E05 9/9 no núcleo local. As intervenções prioritárias acima são histórico da primeira rodada. E03, E06, matriz definitiva e revisão científica permanecem pendentes. Encerramento do incremento de engenharia, não conclusão confirmatória da pesquisa.
+
+## Instrumentação científica pós-fechamento
+[Instrumentos de finalização](INSTRUMENTOS_FINALIZACAO.md): matriz BC10 v2 regenerável; E03 fichas sem rótulos provisórios e cálculo de concordância; E06 ficha estruturada de coleta humana e validação. Os instrumentos não contêm coleta independente real. As pendências científicas permanecem explícitas.

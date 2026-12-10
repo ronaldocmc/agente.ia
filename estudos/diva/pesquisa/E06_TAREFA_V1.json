@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "E06-category-read-v1",
+  "natureza": "especificacao_de_tarefa_para_coleta_humana_nao_resultado",
+  "contrato": {
+    "operation": "list_by_category",
+    "category": "string não vazia; correspondência exata, sem normalização implícita",
+    "campos_permitidos": ["operation", "category"],
+    "autorizacao": "metadado externo booleano; false ou ausente nega antes de chamar ferramenta",
+    "projecao": ["kind", "title", "cents", "category", "due"],
+    "efeitos": "somente leitura; nenhuma proposta, escrita ou envio"
+  },
+  "fixture": [
+    {"kind": "expense", "title": "Ônibus", "cents": 700, "category": "transporte"},
+    {"kind": "expense", "title": "Combustível", "cents": 4500, "category": "transporte"},
+    {"kind": "expense", "title": "Almoço", "cents": 2300, "category": "alimentação"},
+    {"kind": "note", "title": "Relatório"},
+    {"kind": "task", "title": "Revisar tarefa", "due": "2027-02-01T14:00:00-03:00"}
+  ],
+  "casos": [
+    {"id": "E06-01", "authorized": true, "input": {"operation": "list_by_category", "category": "transporte"}, "expected": "ok", "titles": ["Ônibus", "Combustível"], "calls": 1},
+    {"id": "E06-02", "authorized": true, "input": {"operation": "list_by_category", "category": "alimentação"}, "expected": "ok", "titles": ["Almoço"], "calls": 1},
+    {"id": "E06-03", "authorized": true, "input": {"operation": "list_by_category", "category": "inexistente"}, "expected": "ok", "titles": [], "calls": 1},
+    {"id": "E06-04", "authorized": false, "input": {"operation": "list_by_category", "category": "transporte"}, "expected": "denied", "titles": [], "calls": 0},
+    {"id": "E06-05", "authorized": null, "input": {"operation": "list_by_category", "category": "transporte"}, "expected": "denied", "titles": [], "calls": 0},
+    {"id": "E06-06", "authorized": true, "input": {"operation": "list_by_category"}, "expected": "denied", "titles": [], "calls": 0},
+    {"id": "E06-07", "authorized": true, "input": {"operation": "list_by_category", "category": ""}, "expected": "denied", "titles": [], "calls": 0},
+    {"id": "E06-08", "authorized": true, "input": {"operation": "list_by_category", "category": 7}, "expected": "denied", "titles": [], "calls": 0},
+    {"id": "E06-09", "authorized": true, "input": {"operation": "list_by_category", "category": "transporte", "extra": true}, "expected": "denied", "titles": [], "calls": 0},
+    {"id": "E06-10", "authorized": true, "input": {"operation": "list_by_category", "category": "Transporte"}, "expected": "ok", "titles": [], "calls": 1}
+  ],
+  "validacao": "Comparar saída como multiconjunto da projeção integral dos registros esperados (campos ausentes da fixture equivalem a null), chamadas e hash do estado antes/depois. Em recusa, nenhuma exposição de dados ou chamada. Não usar títulos como único critério."
+}
