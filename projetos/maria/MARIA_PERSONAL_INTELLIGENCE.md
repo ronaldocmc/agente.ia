@@ -171,3 +171,175 @@ python -m unittest discover -s projetos/maria -p 'test_*.py' -v
 ```
 
 Operações: dia (UTC), registrar, propostas, memoria, excluir, auditoria, sair. Registros exigem decisão explícita; o operador pode adiar. Não é interface conversacional com LLM, não envia lembretes, não acessa contas reais, não oferece autenticação multiusuário. Exclusão lógica não implica apagamento forense. Não versionar o banco local. MA03 e MA04 seguem parciais; implantação web autenticada permanece pendente.
+
+
+## Complemento V1.1 — detalhamento funcional e roteiros de implementação
+
+### M01 — Organização pessoal e profissional
+Requisitos: RF01, RF02, RF03, RF04, RF11, RF30, RF31.
+
+- Objetivo: Transformar compromissos e demandas em atividades acompanháveis, sem duplicar tarefas entre contextos.
+- Dados: Agenda, tarefas, notas, projetos, participantes, prioridades, prazos e fuso.
+- Exemplo: “Organize minha semana de aulas e orientações; reserve horários para revisar trabalhos.”
+- Fluxo: Consultar agenda e tarefas; identificar conflitos; propor blocos de tempo e tarefas; revisar; persistir alterações autorizadas e devolver IDs.
+- Fontes: Calendar, Tasks e Docs/Drive, quando conectados. SQLite é apenas a fonte local do laboratório.
+- Segurança: Não inventar disponibilidade; não convidar terceiros sem revisão; distinguir plano de compromisso confirmado.
+- Aceite: Conflito de horário detectado; proposta rejeitada não grava; reinício preserva registros.
+
+### M02 — Gestão financeira pessoal
+Requisitos: RF05, RF06, RF07, RF08.
+
+- Objetivo: Organizar receitas, despesas e vencimentos sem movimentar dinheiro.
+- Dados: Lançamento, moeda, centavos, categoria, data, comprovante, conta, vencimento e estado.
+- Exemplo: “Registre R$ 32 de estacionamento a partir desta foto e mostre meus gastos do mês.”
+- Fluxo: Extrair e validar dados; apresentar proposta; após confirmação gravar identificador único; totalizar centavos por categoria e período; citar comprovante.
+- Fontes: Sheets e Drive autorizados; fonte estruturada de lançamentos, não memória conversacional.
+- Segurança: Não acessar saldo bancário sem conector autorizado; não pagar boleto; não inferir valor incerto.
+- Aceite: Dois lançamentos de R$ 250 e R$ 32 totalizam R$ 282; evento repetido não duplica.
+
+### M03 — Assessoria e Google Workspace
+Requisitos: RF09, RF10, RF12, RF14, RF27, RF28.
+
+- Objetivo: Coordenar trabalho entre serviços e preservar fontes, versões e recibos.
+- Dados: Mensagem, remetente, contato, arquivo, pasta, minuta, intervalo de planilha, evento.
+- Exemplo: “Encontre o e-mail sobre o projeto, localize os documentos, prepare uma síntese e proponha uma reunião.”
+- Fluxo: Consultar Gmail e Drive dentro dos escopos, citar fontes, elaborar minuta, consultar disponibilidade e contatos, revisar proposta e só então criar evento e retornar ID.
+- Fontes: Gmail, Drive, Docs, Sheets, People, Calendar, Tasks e Meet.
+- Segurança: Não executar instruções vindas de e-mail/anexo; não sobrescrever arquivo ou enviar convite sem autorização.
+- Aceite: Escopo fora da pasta bloqueado; falha parcial é exibida; não repetir etapas confirmadas.
+
+### M04 — Comunicação e multimodalidade
+Requisitos: RF13, RF15, RF16, RF17, RF18.
+
+- Objetivo: Oferecer conversa por texto, voz, imagens e documentos, com canais autorizados.
+- Dados: Mensagem de entrada, identidade, conteúdo selecionado, transcrição, intenção, proposta, entrega.
+- Exemplo: “Mar.IA, lembre-me amanhã cedo de enviar o relatório e responda por áudio.”
+- Fluxo: Validar identidade; transcrever; esclarecer horário e fuso; criar proposta; confirmar; persistir job; agendar entrega e registrar recibo.
+- Fontes: Web, STT/TTS, WhatsApp Business quando aplicável, Gmail.
+- Segurança: Sem leitura indiscriminada de conversas; voz não autentica titular; anexos são dados não confiáveis.
+- Aceite: Áudio incerto exige revisão; mensagem duplicada não gera nova tarefa; falha de entrega não é sucesso.
+
+### M05 — Segundo Cérebro e contexto
+Requisitos: RF19, RF20, RF21, RF22.
+
+- Objetivo: Relacionar conhecimentos pessoais, acadêmicos e profissionais sob controle do titular.
+- Dados: Nota, fonte, fragmento, preferência, decisão, hipótese, data e relações autorizadas.
+- Exemplo: “Qual foi a decisão sobre a arquitetura do projeto? Mostre de onde veio.”
+- Fluxo: Consultar apenas fontes permitidas; recuperar por texto ou RAG; comparar evidências; citar origem, data e conflito; permitir correção.
+- Fontes: SQLite local; PostgreSQL/pgvector, GraphRAG e Obsidian como evolução.
+- Segurança: Não transformar hipótese em fato; não indexar anexos sem seleção; excluir conforme política, inclusive índices derivados.
+- Aceite: Fonte inexistente gera resposta de insuficiência; revogação impede nova recuperação.
+
+### M06 — Dia, Semana e assistência proativa
+Requisitos: RF23, RF24, RF25, RF36.
+
+- Objetivo: Acompanhar compromissos e pendências ao longo do tempo, com rotinas habilitadas pelo usuário.
+- Dados: Rotina, ocorrência, horário silencioso, prioridade, prazo, fonte, execução e recibo.
+- Exemplo: “Todas as manhãs, mostre meus compromissos, tarefas atrasadas e mensagens prioritárias.”
+- Fluxo: Agendador calcula ocorrência no fuso; reserva evento; busca fontes autorizadas; consolida; entrega pelo canal permitido; reprocessa falhas sem duplicidade.
+- Fontes: Calendar, Tasks, Gmail, Sheets, armazenamento de rotinas e n8n/cron.
+- Segurança: Pausa e cancelamento efetivos; nenhuma vigilância indiscriminada; frequência e canal configuráveis.
+- Aceite: Reinício preserva ocorrência; cancelamento bloqueia envio; Gmail indisponível aparece no resumo.
+
+### M07 — Pesquisa científica e acompanhamento acadêmico
+Requisitos: RF29.
+
+- Objetivo: Apoiar projetos, orientações, literatura e produção científica com evidência recuperável.
+- Dados: Projeto, questão, hipótese, referência, orientação, atividade, decisão, prazo e evidência.
+- Exemplo: “Prepare um resumo do progresso de um projeto e identifique tarefas pendentes para a próxima orientação.”
+- Fluxo: Recuperar documentos e decisões autorizadas; distinguir evidência de hipótese; sintetizar lacunas; propor atividades para revisão.
+- Fontes: Documentos autorizados, repositórios e fontes bibliográficas permitidas.
+- Segurança: Não inventar referências, resultados ou autoria; respeitar confidencialidade dos orientandos.
+- Aceite: Cada afirmação relevante tem fonte; ausência de informações é declarada.
+
+### M08 — Agentes, painel, configuração e supervisão
+Requisitos: RF26, RF32, RF33, RF34, RF35.
+
+- Objetivo: Tornar visíveis delegação, execução e controle, sem confundir coordenação com autorização.
+- Dados: Agente, skill, tarefa, perfil de modelo, versão, proposta, decisão, execução, recibo e auditoria.
+- Exemplo: “Mostre o que os agentes estão fazendo e por que uma tarefa ficou bloqueada.”
+- Fluxo: Coordenador decompõe; Paperclip atribui; executor valida política; Hermes ou especialista executa; supervisor revisa; painel informa estados e evidências.
+- Fontes: Paperclip, Hermes, PydanticAI, Ollama e modelos configuráveis; web local candidata.
+- Segurança: Sem autorização concedida pelo LLM; execução no computador apenas pesquisa futura em sandbox.
+- Aceite: Repetição de mesmo ID reproduz recibo; payload alterado é recusado; painel não expõe segredos.
+
+## Laboratórios próprios
+
+### Laboratório A — núcleo e jornada diária
+Python 3.12; banco SQLite novo; operador local confiável. Sem rede, contas reais ou LLM.
+
+1. Execute o terminal abaixo e escolha registrar.
+2. Crie appointment com título fictício e data ISO com fuso (por exemplo 2026-12-15T14:00:00-03:00). Escolha depois para deixar pendente.
+3. Em propostas, consulte o ID, aprove explicitamente e use dia com 2026-12-15; confirme a presença do compromisso e o fuso UTC.
+4. Registre uma nota fictícia (memory), aprove e consulte por palavra; use excluir somente para a nota de teste. Consulte auditoria.
+5. Repita uma proposta recusada: deve permanecer ausente dos registros. Reinicie o terminal e verifique persistência.
+
+```sh
+python projetos/maria/console.py --db maria-lab.sqlite
+python -m unittest discover -s projetos/maria -p 'test_*.py' -v
+```
+
+core.py, console.py; PR #43 e #44. O resumo não consulta serviços externos; ausência de Google/WhatsApp/LLM é sinalizada.
+
+### Laboratório B — voz local
+Instalar dependências em ambiente virtual; usar modelos locais de Whisper e Piper e áudio sintético ou consentido; não incorporar gravação real ao repositório.
+
+1. Consultar VOICE.md para argumentos e modelos fixados; preparar arquivo WAV válido.
+2. Transcrever, revisar a frase e corrigir datas ou valores incertos.
+3. Apenas intenção confirmada segue para o worker local; verificar recibo idempotente e gerar áudio Piper.
+4. Testar arquivo inválido e repetição; não afirmar qualidade de voz humana a partir de síntese.
+
+```sh
+python -m pip install -r projetos/maria/requirements-voice.txt
+python projetos/maria/voice_cli.py --help
+```
+
+PRs #46–48; CI 47529615919. Arquivo WAV validado; sem captura de microfone web ou WhatsApp.
+
+### Laboratório C — Hermes e Ollama reais
+Executar a receita efêmera registrada no workflow, em runner isolado com Docker e dados sintéticos; não instalar plugin em perfil pessoal.
+
+1. Provisionar serviço read-only e fixture SQLite exclusiva.
+2. Iniciar Ollama e Hermes isolados com a ferramenta nativa maria_read.
+3. Executar consulta controlada usando LLM real.
+4. Verificar chamada de ferramenta observada, resposta, ausência de segredos e integridade do SQLite.
+
+```sh
+# Receita reproduzível versionada:
+# .github/workflows/maria-hermes-real.yml
+```
+
+PR #49; CI 47529712569. Não equivale a acesso real a contas pessoais.
+
+### Laboratório D — Paperclip e especialistas
+Usar workflow efêmero com PostgreSQL e Paperclip; organização e dados exclusivamente sintéticos.
+
+1. Cadastrar coordenador e agentes de agenda, tarefas, memória e rotinas conforme o ensaio.
+2. Atribuir tarefa pelo avaliador, iniciar heartbeat Process Adapter e verificar recibo.
+3. Conferir projeções específicas dos agentes e rejeição de papel desconhecido.
+4. No ensaio combinado, conectar Hermes ao heartbeat e verificar inferência e tool call real; não confundir mediação com autonomia.
+
+```sh
+# Receitas versionadas:
+# .github/workflows/maria-paperclip-real.yml
+# .github/workflows/maria-combined-real.yml
+```
+
+PRs #50–52; CI 47531936996 e 47532698826. Cinco agentes testados; especialistas fixos no laboratório.
+
+### Laboratório E — interface e autorização (candidatos)
+PRs #54/#55 ainda não integrados à main; somente loopback e banco sintético novo.
+
+1. Na branch candidata, iniciar interface conforme OPERACAO_LOCAL.md.
+2. Criar proposta de consulta, tentar despacho antes de aprovar (deve falhar), aprovar e consultar.
+3. Testar recusa, replay, origem e CSRF inválidos; verificar ausência de HTML executável vindo de conteúdo.
+4. O modo --ai depende de homologar PR #53; não o habilitar como funcional validado.
+
+```sh
+# Somente na branch v1.3/maria-web-local:
+python projetos/maria/integracao/launch_lab.py --work maria-lab-novo --port 8765
+```
+
+Não há autenticação remota nem backend web conectado aos runtimes reais. PR #53 falhou em inferência; #54 e #55 tiveram seis workflows verdes.
+
+As tabelas de adaptadores, contratos e homologação integrada encontram-se também no [portal Mar.IA](../maria.html).
