@@ -126,3 +126,10 @@ class E03VersionTests(unittest.TestCase):
         with patch("e03_piloto.request_json", return_value=model_data):
             with self.assertRaises(ValueError):
                 Ollama("http://fixture", "qwen3.5:4b", "r2", "2"*64)
+
+    def test_r3_does_not_modify_prior_prompts(self):
+        from e03_piloto import PROMPTS, sha
+        for variant, index in (("r1",1), ("r2",2)):
+            archive=json.loads((CORPUS.parent / f"RESULTADOS_E03_PILOTO_R{index}.json").read_text())
+            self.assertEqual(archive["provenance"]["prompt_sha256"],sha(PROMPTS[variant].encode()))
+        self.assertEqual(len({sha(p.encode()) for p in PROMPTS.values()}),3)

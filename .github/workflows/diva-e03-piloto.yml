@@ -42,7 +42,7 @@ jobs:
           docker exec diva-e03 ollama pull qwen3.5:4b
           docker image inspect "$OLLAMA_IMAGE" --format '{{.Id}} {{json .RepoDigests}}' > "$RUNNER_TEMP/e03-results/images.txt"
           docker exec diva-e03 ollama list > "$RUNNER_TEMP/e03-results/model.txt"
-          python -u estudos/diva/pesquisa/e03_piloto.py run --variant r2 --expected-digest d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04 --shard "${{ matrix.shard }}" --out "$RUNNER_TEMP/e03-results/pilot.json"
+          python -u estudos/diva/pesquisa/e03_piloto.py run --variant r3 --expected-digest d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04 --shard "${{ matrix.shard }}" --out "$RUNNER_TEMP/e03-results/pilot.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
