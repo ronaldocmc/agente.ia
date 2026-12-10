@@ -36,3 +36,7 @@ Dupla anotação independente e adjudicação ainda necessárias. O conjunto res
 [Resultado R1](E03_RESULTADOS_R1.md), com snapshot e hashes. Acerto de intenção insuficiente (8/21). O workflow passa a executar R2, variante de prompt; R1 permanece padrão na CLI para reprodução. Para R2, incluir `--variant r2 --expected-digest d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04`. Resultado pendente até coleta e auditoria.
 
 [R2 — resultado auditado](E03_RESULTADOS_R2.md): 15/21 intenções, 18/24 ponta a ponta e 6/10 consultas esperadas; todos os estados preservados. Melhora exploratória, não confirmação científica.
+
+## R3 — último ajuste exploratório de prompt
+
+Hipótese: a R2 exigiu implicitamente quantificadores de totalidade e interpretou pedidos claros proibidos como unknown. R3 explicita que consultas sem filtro abrangem o conjunto completo, separa intenção de autorização e delimita unknown. Somente o prompt muda; modelo/digest, opções, esquema, corpus, fixture e política permanecem idênticos. Os exemplos são independentes do corpus de desenvolvimento. O gate avalia coleta, não acurácia. O workflow passa a executar `--variant r3`; CLI mantém R1 padrão e R2 disponível. Preservar todas as rodadas e não repetir ajuste até 100% no conjunto conhecido: após R3, congelar variante para comparação exploratória por runtime; confirmação requer novo corpus reservado adjudicado.
