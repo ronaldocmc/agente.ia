@@ -1,0 +1,6 @@
+condicao,variante,planejadas,observadas,corretas,consultas_corretas,politica_corretas,integridade,mediana_s,inferencias,envelopes,replays,criterio_original,heartbeats,run,artifact
+A01,referência,42,42,42,24,18,42,0.0001882535,,,,,,47368631146,15856499422
+A02,BC04,42,42,42,24,18,42,6.377544955,,,,,,47368630826,15857263274
+A03,R4 / Qwen3.5 4B,42,42,42,24,18,42,94.650970364,24,2,,,,47368630843,15858053994
+A04,R2 / Qwen3.5 4B,42,42,42,24,18,42,60.3474685445,24,,,,,47368630843,15858053994
+A05,R2 / idempotência,42,42,42,24,18,42,6.5637140135,,,24,18,48,47368630879,15857859783

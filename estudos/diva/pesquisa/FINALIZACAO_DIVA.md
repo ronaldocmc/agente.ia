@@ -5,9 +5,9 @@ Não substituir evidências negativas por novas tentativas. CI reprovada não au
 |---|---|---|
 | BC01–03 | integrado | 42/42 baseline |
 | BC04 | integrado | 42/42 n8n, 24 chamadas |
-| BC05 | reprovado | 18/42, 0/24 consultas; PR33 |
-| BC06 | reprovado | 18/42, 0/24 consultas; PR34 |
-| BC07 | reprovado | 13/29, 13 ausentes; PR35 |
+| BC05 | R4 integrado | 42/42, 2 envelopes normalizados; PR42 |
+| BC06 | R2 integrado | 42/42; PR42 |
+| BC07 | R2 integrado | 42/42 por efeito único; 24 replays, 18/42 gate original; PR38 |
 | BC08 | integrado | snapshot BC08, PR36 |
 | BC09 | corpus dev integrado | CI estrutural, dupla anotação e avaliação real pendentes |
 | BC10 | matriz preliminar integrada | métricas incompletas; nenhuma classificação global |
@@ -24,3 +24,6 @@ Implementações reproduzíveis, resultados positivos e negativos arquivados com
 
 ## Fechamento da versão experimental
 PR37 integrado e GitHub Pages confirmado. [Manuscrito preliminar](MANUSCRITO_PRELIMINAR.md), [reprodução](REPRODUCAO.md), [experimentos complementares](E04_E05_E06.md). R1 Paperclip reprovada (47323771643); R2 submetida. Diagnóstico BC05/BC06 em CI (47324025131). Não confundir fechamento documental com homologação integral ou conclusão do artigo.
+
+## Fechamento funcional — 10/12/2026
+[Resultados finais verificados](FECHAMENTO_BANCADA.md). Cinco condições integradas; E04/E05 9/9 no núcleo local. As intervenções prioritárias acima são histórico da primeira rodada. E03, E06, matriz definitiva e revisão científica permanecem pendentes. Encerramento do incremento de engenharia, não conclusão confirmatória da pesquisa.
