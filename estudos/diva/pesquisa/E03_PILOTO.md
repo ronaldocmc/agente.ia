@@ -34,3 +34,5 @@ Dupla anotação independente e adjudicação ainda necessárias. O conjunto res
 ## R1 e intervenção controlada R2
 
 [Resultado R1](E03_RESULTADOS_R1.md), com snapshot e hashes. Acerto de intenção insuficiente (8/21). O workflow passa a executar R2, variante de prompt; R1 permanece padrão na CLI para reprodução. Para R2, incluir `--variant r2 --expected-digest d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04`. Resultado pendente até coleta e auditoria.
+
+[R2 — resultado auditado](E03_RESULTADOS_R2.md): 15/21 intenções, 18/24 ponta a ponta e 6/10 consultas esperadas; todos os estados preservados. Melhora exploratória, não confirmação científica.
