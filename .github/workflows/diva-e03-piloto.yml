@@ -1,0 +1,74 @@
+name: DIVA - piloto E03 de linguagem natural
+on:
+  pull_request:
+    paths:
+      - 'estudos/diva/pesquisa/e03_piloto.py'
+      - 'estudos/diva/pesquisa/test_e03_piloto.py'
+      - 'estudos/diva/pesquisa/CORPUS_NL_DEV_V1.json'
+      - '.github/workflows/diva-e03-piloto.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2]
+    env:
+      OLLAMA_IMAGE: ollama/ollama@sha256:7e8c7ba387b11b09dcce1eff1118b1ab433564ed263434a7730c209f2ee346f4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s estudos/diva/pesquisa -p 'test_e03_piloto.py' -q
+      - name: Inferência real com dados sintéticos
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/e03-results"
+          trap 'docker logs diva-e03 > "$RUNNER_TEMP/e03-results/ollama.log" 2>&1 || true; docker rm -f diva-e03 >/dev/null 2>&1 || true' EXIT
+          docker run -d --name diva-e03 -e OLLAMA_NO_CLOUD=true -p 127.0.0.1:11434:11434 "$OLLAMA_IMAGE"
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:11434/api/version; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:11434/api/version
+          docker exec diva-e03 ollama pull qwen3.5:4b
+          docker image inspect "$OLLAMA_IMAGE" --format '{{.Id}} {{json .RepoDigests}}' > "$RUNNER_TEMP/e03-results/images.txt"
+          docker exec diva-e03 ollama list > "$RUNNER_TEMP/e03-results/model.txt"
+          python -u estudos/diva/pesquisa/e03_piloto.py run --shard "${{ matrix.shard }}" --out "$RUNNER_TEMP/e03-results/pilot.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e03-pilot-${{ matrix.shard }}
+          path: ${{ runner.temp }}/e03-results/
+          if-no-files-found: warn
+  consolidate:
+    if: always()
+    needs: pilot
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: e03-pilot-*
+          path: evidencias
+      - name: Consolidar sem imputar ou descartar falhas
+        run: python estudos/diva/pesquisa/e03_piloto.py consolidate --folder evidencias --out e03-pilot-consolidado.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e03-pilot-consolidado
+          path: e03-pilot-consolidado.json
+          if-no-files-found: warn

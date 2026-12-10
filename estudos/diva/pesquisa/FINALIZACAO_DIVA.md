@@ -30,3 +30,6 @@ PR37 integrado e GitHub Pages confirmado. [Manuscrito preliminar](MANUSCRITO_PRE
 
 ## Instrumentação científica pós-fechamento
 [Instrumentos de finalização](INSTRUMENTOS_FINALIZACAO.md): matriz BC10 v2 regenerável; E03 fichas sem rótulos provisórios e cálculo de concordância; E06 ficha estruturada de coleta humana e validação. Os instrumentos não contêm coleta independente real. As pendências científicas permanecem explícitas.
+
+## Piloto E03 executable
+[Protocolo E03](E03_PILOTO.md): coleta de calibração pública com inferência real prevista no workflow dedicado. A coleta deve ser auditada antes de divulgar números; nenhuma inferência simulada constitui resultado.
