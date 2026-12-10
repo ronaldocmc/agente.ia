@@ -11,3 +11,6 @@ Separar interpretação textual (intenção ou abstinência), política externa 
 Validação estrutural do corpus e política passa em CI; anotação independente, conjunto confirmatório, execução real e análise são pendentes. [Corpus](CORPUS_NL_DEV_V1.json).
 
 Instrumento executável para preparar fichas independentes e comparar concordância: [instruções](INSTRUMENTOS_FINALIZACAO.md#e03-dupla-anotação). Não substitui anotação e adjudicação humanas.
+
+## Piloto E03 de calibração
+[Protocolo e execução](E03_PILOTO.md): interpretador direto Ollama, classificação de intenção, política externa, execução local real e registro por caso; não substitui anotação independente ou comparação confirmatória por runtime.
