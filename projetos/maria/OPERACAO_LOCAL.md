@@ -16,6 +16,10 @@ Abra http://127.0.0.1:8765. Escolha Tarefas, crie uma proposta, aprove e consult
 python projetos/maria/integracao/web_local.py --synthetic --db maria-lab-novo/core.db --ledger maria-lab-novo/ledger.db --gate maria-lab-novo/gate.db
 ```
 
+## Registros pessoais
+
+Na interface, use Novo registro pessoal para propor tarefa, compromisso, lembrete ou nota. Compromissos e lembretes exigem data ISO com fuso. Aprove ou recuse na seção Registros propostos; somente aprovação cria o item no banco local. Use Nova consulta para recuperar os registros. Esta operação não agenda entrega nem cria eventos externos.
+
 ## Linguagem natural (opcional)
 
 Após homologar MA11, em ambiente virtual instale requirements-agents.txt, inicie Ollama exclusivamente no loopback na porta 11434, com qwen3.5:4b disponível. Adicione --ai ao comando de inicialização. A classificação propõe um papel, não executa ou autoriza. Data e busca de memória são preenchidas explicitamente.
