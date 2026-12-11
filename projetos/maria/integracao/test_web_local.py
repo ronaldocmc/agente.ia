@@ -41,4 +41,17 @@ class WebTest(unittest.TestCase):
                     status,body=req("POST",data,h);self.assertEqual(status,200)
                     self.assertIn("&lt;script&gt;synthetic&lt;/script&gt;",body)
                     self.assertNotIn("<script>synthetic</script>",body)
+                    for kind in ("task","appointment","reminder","memory"):
+                        payload={"token":token,"action":"record_propose","kind":kind,"title":"novo "+kind,"due":"2026-12-15T14:00:00-03:00" if kind in ("appointment","reminder") else ""}
+                        status,body=req("POST",payload,h);self.assertEqual(status,200)
+                        rid=re.search(r'name="record_id" value="([0-9a-f]+)"',body)[1]
+                        with closing(connect(db)) as core:
+                            self.assertIsNone(core.execute("SELECT id FROM items WHERE id=?",(rid,)).fetchone())
+                        decision={"token":token,"record_id":rid,"action":"record_reject" if kind=="memory" else "record_approve"}
+                        self.assertEqual(req("POST",decision,h)[0],200)
+                        self.assertEqual(req("POST",decision,h)[0],200)
+                        with closing(connect(db)) as core:
+                            count=core.execute("SELECT count(*) FROM items WHERE id=?",(rid,)).fetchone()[0]
+                            self.assertEqual(count,0 if kind=="memory" else 1)
+                    self.assertEqual(req("POST",{"token":token,"action":"record_propose","kind":"appointment","title":"sem fuso","due":"2026-12-15T14:00:00"},h)[0],400)
                 finally:s.shutdown();t.join()
