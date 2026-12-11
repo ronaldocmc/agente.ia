@@ -54,4 +54,12 @@ class WebTest(unittest.TestCase):
                             count=core.execute("SELECT count(*) FROM items WHERE id=?",(rid,)).fetchone()[0]
                             self.assertEqual(count,0 if kind=="memory" else 1)
                     self.assertEqual(req("POST",{"token":token,"action":"record_propose","kind":"appointment","title":"sem fuso","due":"2026-12-15T14:00:00"},h)[0],400)
+                    payload={"token":token,"action":"finance_prepare","kind":"expense","cents":"3200","category":"transporte","description":"teste financeiro","day":"2026-12-11"}
+                    status,body=req("POST",payload,h);self.assertEqual(status,200)
+                    fid=re.search(r'name="finance_id" value="([0-9a-f]+)"',body)[1]
+                    report={"token":token,"action":"finance_report","start":"2026-12-01","end":"2026-12-31","category":""}
+                    self.assertIn("&quot;expense_cents&quot;: 0",req("POST",report,h)[1])
+                    self.assertEqual(req("POST",{"token":token,"action":"finance_approve","finance_id":fid},h)[0],200)
+                    self.assertIn("&quot;expense_cents&quot;: 3200",req("POST",report,h)[1])
+                    self.assertEqual(req("POST",{**payload,"cents":"3.2"},h)[0],400)
                 finally:s.shutdown();t.join()
